@@ -176,6 +176,7 @@ const App: React.FC = () => {
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
                   <Route path="/admin" element={<OwnerAdmin />} />
+                  <Route path="/admin/*" element={<OwnerAdmin />} />
                   
                   {/* Core Tools */}
                   <Route path="/tools/merge" element={<MergeTool />} />

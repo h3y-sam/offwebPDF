@@ -1,5 +1,5 @@
-// OffwebPDF Service Worker v5
-const CACHE_NAME = 'offwebpdf-v5';
+// OffwebPDF Service Worker v6
+const CACHE_NAME = 'offwebpdf-v6';
 const OFFLINE_FALLBACK = '/index.html';
 
 const ASSETS_TO_PRECACHE = [
@@ -49,7 +49,31 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
+  if (
+    request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/@') ||
+    url.pathname.startsWith('/node_modules/') ||
+    url.pathname.endsWith('.tsx') ||
+    url.pathname.endsWith('.ts')
+  ) {
+    return;
+  }
+
+  // Network-First for HTML navigations so new routes (/admin, /tools/*) load fresh when online
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => caches.match(request).then((c) => c || caches.match(OFFLINE_FALLBACK)))
+    );
     return;
   }
 

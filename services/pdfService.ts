@@ -387,18 +387,25 @@ export const repairPDF = async (file: File): Promise<Uint8Array> => {
 /**
  * Helper: convert canvas to ArrayBuffer via toBlob (avoids fetch(dataUrl) issues)
  */
-const canvasToJpegBuffer = (canvas: HTMLCanvasElement, quality: number): Promise<ArrayBuffer> => {
+const canvasToBuffer = (
+  canvas: HTMLCanvasElement,
+  mimeType: string,
+  quality?: number
+): Promise<ArrayBuffer> => {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
       async (blob) => {
         if (!blob) return reject(new Error('toBlob returned null'));
         resolve(await blob.arrayBuffer());
       },
-      'image/jpeg',
+      mimeType,
       quality
     );
   });
 };
+
+const canvasToJpegBuffer = (canvas: HTMLCanvasElement, quality: number): Promise<ArrayBuffer> =>
+  canvasToBuffer(canvas, 'image/jpeg', quality);
 
 export const compressPDF = async (
   file: File,
@@ -620,7 +627,7 @@ export const modifyPDF = async (
         if (!ctx) throw new Error('Could not initialize canvas context for redaction rasterization');
 
         await pdfJsPage.render({ canvasContext: ctx, viewport }).promise;
-        const imgBuffer = await canvasToArrayBuffer(canvas, 'image/png', 1.0);
+        const imgBuffer = await canvasToBuffer(canvas, 'image/png', 1.0);
         const embeddedImg = await outputDoc.embedPng(imgBuffer);
 
         const flatPage = outputDoc.addPage([width, height]);

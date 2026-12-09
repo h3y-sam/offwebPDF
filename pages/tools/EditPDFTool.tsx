@@ -63,7 +63,7 @@ const EditPDFTool: React.FC = () => {
   
   const title = isRedact ? "Redact PDF" : isSign ? "Sign PDF" : "Edit PDF";
   const description = isRedact 
-    ? "Permanently remove sensitive information from your PDF." 
+    ? "Mask sensitive information visually on PDF pages locally in your browser." 
     : isSign ? "Sign your PDF document." : "Add redactions, drawings, and signatures to your PDF.";
 
   // Set initial mode
@@ -287,6 +287,12 @@ const EditPDFTool: React.FC = () => {
 
   return (
     <ToolContainer title={title} description={description}>
+      {isRedact && (
+        <div className="mb-5 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+          <strong>Visual Redaction Notice:</strong> Redact boxes draw opaque black overlays on top of PDF pages. For irreversible removal of underlying selectable text, flatten the saved PDF via{' '}
+          <a href="/tools/pdf-to-img" className="underline font-bold">PDF to JPG</a> → <a href="/tools/img-to-pdf" className="underline font-bold">JPG to PDF</a>.
+        </div>
+      )}
       <SignatureModal 
         isOpen={isSignatureModalOpen} 
         onClose={() => setIsSignatureModalOpen(false)}

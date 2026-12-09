@@ -73,14 +73,14 @@ const Home: React.FC = () => {
 
           {/* Heading */}
           <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
-            All-In-One Document & PDF Suite <br />
+            Free Offline PDF Tools: <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-600 to-orange-500">
-              Without Limits
+              Merge, Compress, Edit &amp; Sign PDFs in Your Browser
             </span>
           </h1>
 
           <p className="text-base sm:text-xl text-slate-700 dark:text-slate-200 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
-            Merge, split, compress, edit, convert, and chat with your documents using browser-native AI & cryptographic tools.
+            Private, no-upload document tools powered by local browser WebAssembly. Work on contracts, tax forms, and passport photos without sending files to cloud servers.
           </p>
 
           {/* Live Search & Quick Launch Bar */}
@@ -267,6 +267,65 @@ const Home: React.FC = () => {
               <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                 No waiting in server queues. Download generated files immediately as memory blobs with 1 click.
               </p>
+            </div>
+          </div>
+
+          {/* Why PDFXpert vs Cloud Sites + Offline Verification */}
+          <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-4">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Why PDFXpert vs Cloud PDF Sites</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Traditional cloud PDF sites upload your unencrypted files to remote servers and enforce daily file limits. PDFXpert keeps documents inside local browser RAM—ideal for contracts, IDs, financial PDFs, and offline travel workflows.
+              </p>
+              <Link
+                to="/blog/ilovepdf-vs-smallpdf-vs-offline-alternatives"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
+              >
+                Read Cloud vs Offline Privacy Comparison <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+
+            <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-4">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Is It Really Offline? Verify in 30 Seconds</h3>
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                Open Browser DevTools (Network tab) before dropping a PDF into Merge or Compress—you will observe zero document upload POST requests. Read our transparent audit covering static CDN assets and first-run OCR language packs.
+              </p>
+              <Link
+                to="/how-it-works"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline"
+              >
+                See Step-by-Step DevTools Verification <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Homepage FAQ & Guides */}
+          <div className="mt-10 p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Frequently Asked Questions</h3>
+              <Link to="/blog" className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                Browse All PDF Guides &amp; Blog →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
+              <div className="space-y-1.5">
+                <h4 className="font-bold text-slate-900 dark:text-white">Do my PDFs leave my computer?</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  No. PDF merging, compressing, editing, comparing, and form building execute locally in your browser&apos;s RAM without uploading files.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <h4 className="font-bold text-slate-900 dark:text-white">Can I use PDFXpert without Wi-Fi?</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Yes. Once visited, PDFXpert caches its app shell via a Service Worker so core PDF tools continue working offline.
+                </p>
+              </div>
+              <div className="space-y-1.5">
+                <h4 className="font-bold text-slate-900 dark:text-white">How does AI PDF Chat stay private?</h4>
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                  It extracts text with PDF.js and runs local keyword-relevance matching inside your browser—no document text is sent to remote LLM APIs.
+                </p>
+              </div>
             </div>
           </div>
         </div>

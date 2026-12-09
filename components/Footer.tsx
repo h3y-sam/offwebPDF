@@ -71,11 +71,14 @@ const Footer: React.FC = () => {
             </div>
 
             <div>
-              <h4 className="font-bold text-white mb-6">Company</h4>
+              <h4 className="font-bold text-white mb-6">Company &amp; Trust</h4>
               <ul className="space-y-3 text-sm">
-                <FooterLink to="/" text="Home" />
-                <FooterLink to="/tools" text="All Tools" />
+                <FooterLink to="/about" text="About PDFXpert" />
+                <FooterLink to="/how-it-works" text="How It Works" />
+                <FooterLink to="/blog" text="Guides & Blog" />
                 <FooterLink to="/privacy" text="Privacy Policy" />
+                <FooterLink to="/terms" text="Terms of Service" />
+                <FooterLink to="/contact" text="Contact Us" />
               </ul>
             </div>
           </div>

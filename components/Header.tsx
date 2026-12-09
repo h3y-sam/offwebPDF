@@ -97,6 +97,8 @@ export default function Header({
                 {s.links.map(l => <DropLink key={l.to} to={l.to} text={l.text} />)}
               </Dropdown>
             ))}
+            <NavLink to="/blog" label="Guides" />
+            <NavLink to="/how-it-works" label="How It Works" />
           </nav>
 
           {/* Right Actions */}
@@ -210,7 +212,21 @@ export default function Header({
               </div>
             ))}
 
-            <div className="pt-2 border-t border-gray-100 dark:border-slate-800">
+            <div className="pt-2 border-t border-gray-100 dark:border-slate-800 space-y-1">
+              <Link
+                to="/blog"
+                onClick={closeMobile}
+                className="flex items-center px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 font-semibold hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
+              >
+                Guides &amp; Blog
+              </Link>
+              <Link
+                to="/how-it-works"
+                onClick={closeMobile}
+                className="flex items-center px-4 py-2.5 rounded-xl text-slate-700 dark:text-slate-200 font-semibold hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
+              >
+                How It Works
+              </Link>
               <Link
                 to="/tools"
                 onClick={closeMobile}

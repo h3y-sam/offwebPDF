@@ -1,14 +1,146 @@
 {
   "/": {
-    "title": "PDFXpert - Free Offline PDF Tools & AI PDF Editor",
-    "h1": "All-In-One Offline PDF & Document Suite Without Limits",
-    "description": "Free 100% offline PDF tools in your browser. Merge, split, compress, edit, convert, OCR, scan, and AI chat with PDFs privately with zero cloud uploads.",
+    "title": "Offline PDF Tools – Free & Private | PDFXpert",
+    "h1": "Free Offline PDF Tools: Merge, Compress, Edit & Sign PDFs in Your Browser",
+    "description": "Free offline PDF tools in your browser. Merge, compress, edit, redact, compare, sign, and convert PDFs privately with zero cloud uploads.",
     "canonical": "https://pdfxpert.pages.dev/",
     "inSitemap": true,
     "priority": "1.0",
     "changefreq": "daily",
     "category": "Suite",
     "summary": "PDFXpert is a 100% client-side, privacy-first PDF and document toolkit running directly inside your browser using WebAssembly and WebWorkers without uploading files to external servers."
+  },
+  "/about": {
+    "title": "About PDFXpert – Private Offline PDF Tools",
+    "h1": "About PDFXpert & Why We Built an Offline PDF Suite",
+    "description": "Learn who built PDFXpert, why we chose a 100% client-side zero-upload architecture, and the open-source libraries powering every offline PDF tool.",
+    "canonical": "https://pdfxpert.pages.dev/about",
+    "inSitemap": true,
+    "priority": "0.6",
+    "changefreq": "monthly",
+    "category": "Trust",
+    "summary": "PDFXpert was created by developer h3y.sam as an offline, client-side alternative to cloud PDF websites."
+  },
+  "/how-it-works": {
+    "title": "How PDFXpert Works Offline & DevTools Audit",
+    "h1": "How PDFXpert Works Offline & How to Verify Zero Uploads",
+    "description": "Verify zero uploads in Browser DevTools and read our transparent technical audit covering WebAssembly, WebWorkers, and first-run OCR assets.",
+    "canonical": "https://pdfxpert.pages.dev/how-it-works",
+    "inSitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "category": "Trust",
+    "summary": "Step-by-step Browser DevTools verification walkthrough and full audit of PDFXpert client-side execution."
+  },
+  "/contact": {
+    "title": "Contact Support & Feedback | PDFXpert",
+    "h1": "Contact PDFXpert Support & Maintainers",
+    "description": "Reach PDFXpert support via email or GitHub Issues for bug reports, feature requests, security disclosures, or licensing questions.",
+    "canonical": "https://pdfxpert.pages.dev/contact",
+    "inSitemap": true,
+    "priority": "0.5",
+    "changefreq": "monthly",
+    "category": "Trust",
+    "summary": "Direct support channels including email and public GitHub issue tracking."
+  },
+  "/terms": {
+    "title": "Terms of Service & Acceptable Use | PDFXpert",
+    "h1": "PDFXpert Terms of Service & Acceptable Use",
+    "description": "Read PDFXpert Terms of Service covering local client-side document processing, lawful usage, redaction verification, and warranty disclaimers.",
+    "canonical": "https://pdfxpert.pages.dev/terms",
+    "inSitemap": true,
+    "priority": "0.5",
+    "changefreq": "monthly",
+    "category": "Trust",
+    "summary": "Terms governing local browser use of PDFXpert document tools."
+  },
+  "/blog": {
+    "title": "Offline PDF Guides & Privacy Blog | PDFXpert",
+    "h1": "PDFXpert Blog & Practical Document Guides",
+    "description": "Step-by-step guides on merging confidential PDFs, hitting 1MB/100KB limits, verifying zero uploads in DevTools, redacting text, and passport photos.",
+    "canonical": "https://pdfxpert.pages.dev/blog",
+    "inSitemap": true,
+    "priority": "0.8",
+    "changefreq": "weekly",
+    "category": "Blog",
+    "summary": "Practical guides on offline PDF workflows, file size optimization, redaction safety, and browser privacy."
+  },
+  "/blog/is-it-safe-to-merge-confidential-pdfs-online": {
+    "title": "Is It Safe to Merge Confidential PDFs? | PDFXpert",
+    "h1": "Is It Safe to Merge Confidential PDFs Online?",
+    "description": "Learn the real privacy risks of uploading tax forms, contracts, and bank statements to cloud PDF mergers—and how offline browser merging stays private.",
+    "canonical": "https://pdfxpert.pages.dev/blog/is-it-safe-to-merge-confidential-pdfs-online",
+    "inSitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "Guide explaining cloud PDF merger risks and local client-side merging."
+  },
+  "/blog/how-to-compress-pdf-under-1mb": {
+    "title": "Compress a PDF Under 100KB, 1MB or 2MB | PDFXpert",
+    "h1": "How to Compress a PDF Under 100KB, 1MB, or 2MB Offline",
+    "description": "Step-by-step guide to shrinking oversized scanned PDFs under strict 100KB, 1MB, or 2MB portal upload caps without sending private files to cloud servers.",
+    "canonical": "https://pdfxpert.pages.dev/blog/how-to-compress-pdf-under-1mb",
+    "inSitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "Practical compression strategies for strict upload portals."
+  },
+  "/blog/how-to-check-pdf-tool-is-not-uploading-files": {
+    "title": "Verify a PDF Tool Isn't Uploading Files | PDFXpert",
+    "h1": "How to Check That a PDF Tool Isn't Uploading Your Files (DevTools Walkthrough)",
+    "description": "Follow this 60-second Browser DevTools Network inspection and airplane mode test to verify whether any PDF website uploads your documents.",
+    "canonical": "https://pdfxpert.pages.dev/blog/how-to-check-pdf-tool-is-not-uploading-files",
+    "inSitemap": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "Browser DevTools walkthrough to verify zero document uploads."
+  },
+  "/blog/offline-pdf-tools-without-internet": {
+    "title": "Offline PDF Tools Without Internet | PDFXpert",
+    "h1": "Offline PDF Tools That Work Without Internet in Your Browser",
+    "description": "How Progressive Web Apps and WebAssembly let you merge, split, compress, sign, compare, and create fillable PDF forms even in airplane mode.",
+    "canonical": "https://pdfxpert.pages.dev/blog/offline-pdf-tools-without-internet",
+    "inSitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "Using PWA caching for true offline PDF workflows."
+  },
+  "/blog/how-to-make-passport-photo-sheet-at-home": {
+    "title": "Make Passport Photo Sheet at Home | PDFXpert",
+    "h1": "How to Make a Passport Photo Sheet at Home (Sizes by Country)",
+    "description": "Exact US, UK, Schengen, India, and Canada passport photo dimensions plus 4x6 and A4 home printing tips without uploading face photos.",
+    "canonical": "https://pdfxpert.pages.dev/blog/how-to-make-passport-photo-sheet-at-home",
+    "inSitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "Country dimensions and 100% scale printing checklist for passport sheets."
+  },
+  "/blog/how-to-redact-a-pdf-properly": {
+    "title": "How to Redact a PDF Properly | PDFXpert",
+    "h1": "How to Redact a PDF Properly (And Why Black Boxes Often Fail)",
+    "description": "Learn why drawing black boxes over vector PDF text leaves hidden data selectable—and the exact two-step offline workflow to flatten redacted PDFs.",
+    "canonical": "https://pdfxpert.pages.dev/blog/how-to-redact-a-pdf-properly",
+    "inSitemap": true,
+    "priority": "0.8",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "How to avoid black-box redaction leaks using rasterization."
+  },
+  "/blog/ilovepdf-vs-smallpdf-vs-offline-alternatives": {
+    "title": "iLovePDF vs Smallpdf vs Offline Tools | PDFXpert",
+    "h1": "iLovePDF vs Smallpdf vs Offline Alternatives: Privacy & Speed Comparison",
+    "description": "Compare how cloud PDF platforms like iLovePDF and Smallpdf handle uploaded files against client-side browser alternatives like PDFXpert.",
+    "canonical": "https://pdfxpert.pages.dev/blog/ilovepdf-vs-smallpdf-vs-offline-alternatives",
+    "inSitemap": true,
+    "priority": "0.7",
+    "changefreq": "monthly",
+    "category": "Blog",
+    "summary": "Cloud upload PDF platforms compared against local browser tools."
   },
   "/tools": {
     "title": "All PDF & Document Tools Online Offline - PDFXpert",
@@ -33,7 +165,7 @@
     "summary": "PDFXpert processes every file locally in your browser memory without transmitting documents to external servers."
   },
   "/tools/merge": {
-    "title": "Merge PDF Files Offline & Free - PDFXpert",
+    "title": "Merge PDF Without Uploading – Free & Offline | PDFXpert",
     "h1": "Merge Multiple PDF Documents Into One File",
     "description": "Combine multiple PDF files in your browser with drag-and-drop page reordering and rotation. 100% offline client-side PDF merger with zero uploads.",
     "canonical": "https://pdfxpert.pages.dev/tools/merge",
@@ -44,7 +176,7 @@
     "summary": "Join contracts, reports, invoices, and scanned PDFs into a single organized PDF file directly on your device with visual reordering."
   },
   "/tools/split": {
-    "title": "Split PDF & Extract Pages Offline - PDFXpert",
+    "title": "Split PDF Offline – Extract Pages Free | PDFXpert",
     "h1": "Split PDF Files and Extract Selected Pages",
     "description": "Split large PDFs into individual pages or custom page ranges right in your browser. Fast, free, offline PDF splitter with zero server uploads.",
     "canonical": "https://pdfxpert.pages.dev/tools/split",
@@ -55,7 +187,7 @@
     "summary": "Separate multi-page PDF documents by range, interval, or selected pages directly in memory without size limits."
   },
   "/tools/compress": {
-    "title": "Compress PDF Size Offline Free - PDFXpert",
+    "title": "Compress PDF Offline – Free & Private | PDFXpert",
     "h1": "Compress & Reduce PDF File Size Locally",
     "description": "Shrink PDF file sizes in seconds while preserving crisp text and image clarity. 100% offline browser PDF compressor with customizable quality.",
     "canonical": "https://pdfxpert.pages.dev/tools/compress",
@@ -66,7 +198,7 @@
     "summary": "Optimize heavy PDF documents for email, web forms, and archiving using local raster and structure compression presets."
   },
   "/tools/edit-pdf": {
-    "title": "Edit PDF Text, Images & Shapes Free - PDFXpert",
+    "title": "Edit PDF in Browser – Free & Offline | PDFXpert",
     "h1": "Edit PDF Pages, Annotations & Signatures Offline",
     "description": "Add text, images, drawings, highlights, redactions, and signatures to any PDF directly in your browser without uploading confidential files.",
     "canonical": "https://pdfxpert.pages.dev/tools/edit-pdf",
@@ -99,7 +231,7 @@
     "summary": "Recognize printed text across scanned PDF pages and images locally via WebAssembly OCR engines."
   },
   "/tools/form-builder": {
-    "title": "Fillable PDF Form Builder Free - PDFXpert",
+    "title": "Create Fillable PDF Form Free – Offline | PDFXpert",
     "h1": "Build Interactive Fillable AcroForm PDFs",
     "description": "Design fillable PDF forms by placing interactive text fields, checkboxes, dropdown lists, dates, and signature boxes directly in your browser.",
     "canonical": "https://pdfxpert.pages.dev/tools/form-builder",
@@ -121,7 +253,7 @@
     "summary": "Automate repetitive PDF tasks across 10 to 50+ documents in parallel local WebWorkers with one-click ZIP packaging."
   },
   "/tools/passport-photo-maker": {
-    "title": "Passport Photo Sheet Maker Free - PDFXpert",
+    "title": "Passport Photo Sheet Maker – Free & Offline | PDFXpert",
     "h1": "Tile Passport & Visa Photos on Printable Sheets",
     "description": "Generate studio-ready passport and visa photo grids on A4 or 4x6 sheets with precision cut guides and instant PDF or image export.",
     "canonical": "https://pdfxpert.pages.dev/tools/passport-photo-maker",
@@ -132,7 +264,7 @@
     "summary": "Format standard passport, visa, and ID dimensions onto print-ready sheets locally without uploading personal photos."
   },
   "/tools/chat-pdf": {
-    "title": "Chat with PDF Using Local AI - PDFXpert",
+    "title": "Chat with PDF Privately – Free & Offline | PDFXpert",
     "h1": "Interactive AI PDF Chat & Document Q&A",
     "description": "Ask questions, extract insights, and search long PDF documents with in-browser semantic AI analysis. Fast, private, and completely client-side.",
     "canonical": "https://pdfxpert.pages.dev/tools/chat-pdf",
@@ -407,7 +539,7 @@
     "summary": "Adjust CropBox and MediaBox margins precisely for e-readers, printing, and clean document presentation."
   },
   "/tools/compare-pdf": {
-    "title": "Compare Two PDF Files Side-by-Side - PDFXpert",
+    "title": "Compare Two PDF Files Free – Offline | PDFXpert",
     "h1": "Visual & Text Diff Comparison for PDF Files",
     "description": "Compare two PDF revisions side-by-side to spot added, deleted, or modified text and layout changes offline in your browser.",
     "canonical": "https://pdfxpert.pages.dev/tools/compare-pdf",
@@ -418,8 +550,8 @@
     "summary": "Review contract revisions and document drafts privately with synchronized client-side diff inspection."
   },
   "/tools/redact-pdf": {
-    "title": "Redact Sensitive Info in PDF Free - PDFXpert",
-    "h1": "Permanently Black Out & Redact PDF Content",
+    "title": "Redact PDF Offline – Free & Private | PDFXpert",
+    "h1": "Black Out & Redact Sensitive PDF Content",
     "description": "Mask confidential names, numbers, and clauses in PDF documents directly in your browser before sharing externally.",
     "canonical": "https://pdfxpert.pages.dev/tools/redact-pdf",
     "inSitemap": true,

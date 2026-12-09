@@ -1,6 +1,33 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft, ShieldCheck, Home } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowLeft, ShieldCheck, Home, CheckCircle2, HelpCircle, BookOpen, ArrowRight } from 'lucide-react';
+import toolGuides from '../toolGuides.json';
+
+interface ToolGuideData {
+  intro: string;
+  howToTitle: string;
+  steps: string[];
+  useCases: string[];
+  limitsAndTips: string;
+  offlineVsCloud: string;
+  faqs: { q: string; a: string }[];
+  relatedTools: { to: string; label: string }[];
+  relatedGuides: { to: string; label: string }[];
+}
+
+const ALIAS_GUIDE_MAP: Record<string, string> = {
+  '/tools/sign-pdf': '/tools/edit-pdf',
+  '/tools/optimize-pdf': '/tools/compress',
+  '/tools/extract-pages': '/tools/split',
+  '/tools/diff-pdf': '/tools/compare-pdf',
+  '/tools/create-form': '/tools/form-builder',
+  '/tools/fillable-form': '/tools/form-builder',
+  '/tools/ai-assistant': '/tools/chat-pdf',
+  '/tools/summarize-pdf': '/tools/chat-pdf',
+  '/tools/translate-pdf': '/tools/chat-pdf',
+  '/tools/passport-photo': '/tools/passport-photo-maker',
+  '/tools/print-photo': '/tools/passport-photo-maker',
+};
 
 interface ToolContainerProps {
   title: string;
@@ -18,6 +45,11 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
   actionArea,
   maxWidth = '5xl',
 }) => {
+  const { pathname } = useLocation();
+  const normalizedPath = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+  const guideKey = ALIAS_GUIDE_MAP[normalizedPath] || normalizedPath;
+  const guide = (toolGuides as Record<string, ToolGuideData>)[guideKey];
+
   const maxWidthClass = {
     '4xl': 'max-w-4xl',
     '5xl': 'max-w-5xl',
@@ -60,13 +92,13 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
       {/* Tool Header */}
       <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-8 animate-slide-up px-2">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-[10px] sm:text-[11px] font-bold mb-3">
-          <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> 100% Client-Side Privacy Guaranteed
+          <ShieldCheck className="w-3.5 h-3.5 shrink-0" /> 100% Client-Side Privacy • Zero Cloud Uploads
         </div>
         <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2 sm:mb-3">
           {title}
         </h1>
-        <p className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mx-auto">
-          {description}
+        <p className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+          {guide ? guide.intro : description}
         </p>
       </div>
 
@@ -80,9 +112,108 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
           <div className="mt-6 sm:mt-8 flex justify-center">{actionArea}</div>
         )}
       </div>
+
+      {/* Tool Guide, Use Cases, Limits, Comparison & FAQs */}
+      {guide ? (
+        <section className={`${maxWidthClass} mx-auto mt-14 space-y-10 text-slate-700 dark:text-slate-300`}>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">{guide.howToTitle}</h2>
+              <ol className="list-decimal pl-5 space-y-2.5 text-sm leading-relaxed">
+                {guide.steps.map((step, i) => (
+                  <li key={i}>{step}</li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">Common Use Cases</h2>
+              <ul className="space-y-3 text-sm leading-relaxed">
+                {guide.useCases.map((uc, i) => (
+                  <li key={i} className="flex items-start gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
+                    <span>{uc}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-slate-100/80 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-3">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Limits, Browser Support &amp; Tips</h2>
+              <p className="text-sm leading-relaxed">{guide.limitsAndTips}</p>
+            </div>
+
+            <div className="bg-slate-100/80 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-3">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-white">Why Offline vs Cloud PDF Tools</h2>
+              <p className="text-sm leading-relaxed">{guide.offlineVsCloud}</p>
+              <Link to="/how-it-works" className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
+                Verify zero uploads in DevTools <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
+          </div>
+
+          <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-5">
+            <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <HelpCircle className="w-5 h-5 text-rose-500" /> Frequently Asked Questions
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {guide.faqs.map((faq, i) => (
+                <div key={i} className="space-y-1.5">
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">{faq.q}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{faq.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white">Related Offline PDF Tools</h2>
+              <ul className="space-y-2 text-sm">
+                {guide.relatedTools.map((rt) => (
+                  <li key={rt.to}>
+                    <Link to={rt.to} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
+                      → {rt.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 space-y-3">
+              <h2 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <BookOpen className="w-4 h-4 text-rose-500" /> Related Guides
+              </h2>
+              <ul className="space-y-2 text-sm">
+                {guide.relatedGuides.map((rg) => (
+                  <li key={rg.to}>
+                    <Link to={rg.to} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
+                      → {rg.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className={`${maxWidthClass} mx-auto mt-12 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4`}>
+          <div className="space-y-1">
+            <h2 className="text-base font-bold text-slate-900 dark:text-white">Local Browser Execution</h2>
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              {title} runs inside your browser memory without uploading documents to external servers.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3 text-xs font-bold shrink-0">
+            <Link to="/how-it-works" className="text-rose-600 dark:text-rose-400 hover:underline">How It Works →</Link>
+            <Link to="/blog" className="text-rose-600 dark:text-rose-400 hover:underline">Read Guides →</Link>
+          </div>
+        </section>
+      )}
     </div>
   );
 };
 
 export default ToolContainer;
-

@@ -8,8 +8,10 @@ import ToolContainer from '../ToolContainer';
 import FileUploader from '../../components/FileUploader';
 import { PDFFile, ProcessingState } from '../../types';
 import { imagesToPDF } from '../../services/pdfService';
+import { usePremium } from '../../context/PremiumContext';
 
 const ImageToPDFTool: React.FC = () => {
+  const { isPro, bulkLimit, openUpgradeModal } = usePremium();
   const [files, setFiles] = useState<PDFFile[]>([]);
   const [state, setState] = useState<ProcessingState>({
     isProcessing: false,
@@ -27,6 +29,11 @@ const ImageToPDFTool: React.FC = () => {
     : "Convert your images to PDF. Adjust orientation and margins.";
 
   const handleFilesSelected = (newFiles: File[]) => {
+    if (files.length + newFiles.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro for 10+ files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
     // Generate previews for images
     newFiles.forEach(f => {
       const reader = new FileReader();
@@ -54,6 +61,11 @@ const ImageToPDFTool: React.FC = () => {
 
   const handleConvert = async () => {
     if (files.length === 0) return;
+    if (files.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro to convert ${files.length} files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
 
     setState(prev => ({ ...prev, isProcessing: true, error: null }));
 

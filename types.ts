@@ -159,4 +159,8 @@ export interface LicenseInfo {
   expiresAt?: string; // 'lifetime' or ISO string
   signature?: string;
   discountApplied?: number;
+  source?: 'online' | 'owner';
+  deviceId?: string;
+  ownerToken?: string;
+  localGuardHash?: string;
 }

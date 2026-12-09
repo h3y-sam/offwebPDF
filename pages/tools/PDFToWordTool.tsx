@@ -7,8 +7,10 @@ import ToolContainer from '../ToolContainer';
 import FileUploader from '../../components/FileUploader';
 import { PDFFile, ProcessingState } from '../../types';
 import { extractTextFromPDF, generateZip } from '../../services/pdfService';
+import { usePremium } from '../../context/PremiumContext';
 
 const PDFToWordTool: React.FC = () => {
+  const { isPro, bulkLimit, openUpgradeModal } = usePremium();
   const [files, setFiles] = useState<PDFFile[]>([]);
   const [state, setState] = useState<ProcessingState>({
     isProcessing: false,
@@ -20,6 +22,11 @@ const PDFToWordTool: React.FC = () => {
 
   const handleFilesSelected = (newFiles: File[]) => {
     if (newFiles.length === 0) return;
+    if (files.length + newFiles.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro for 10+ files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
     const addedFiles = newFiles.map(f => ({
       id: uuidv4(),
       file: f,
@@ -36,6 +43,11 @@ const PDFToWordTool: React.FC = () => {
 
   const handleConvert = async () => {
     if (files.length === 0) return;
+    if (files.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro to convert ${files.length} files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
 
     setState(prev => ({ ...prev, isProcessing: true, error: null }));
     const processedFiles: {name: string, data: Blob}[] = [];

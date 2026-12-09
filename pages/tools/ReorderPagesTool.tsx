@@ -8,8 +8,10 @@ import FileUploader from '../../components/FileUploader';
 import SortablePageGrid, { PageItem } from '../../components/SortablePageGrid';
 import { PDFFile, ProcessingState } from '../../types';
 import { getPageCount, assemblePDF, renderPageToImage } from '../../services/pdfService';
+import { usePremium } from '../../context/PremiumContext';
 
 const ReorderPagesTool: React.FC = () => {
+  const { isPro, bulkLimit, openUpgradeModal } = usePremium();
   // We store source files to reference them later during assembly
   const [sourceFiles, setSourceFiles] = useState<Map<string, File>>(new Map());
   const [pages, setPages] = useState<PageItem[]>([]);
@@ -26,6 +28,11 @@ const ReorderPagesTool: React.FC = () => {
 
   const handleFilesSelected = async (newFiles: File[]) => {
     if (newFiles.length === 0) return;
+    if (sourceFiles.size + newFiles.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro for 10+ files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
     
     setIsGenerating(true);
     const newPages: PageItem[] = [];
@@ -74,6 +81,11 @@ const ReorderPagesTool: React.FC = () => {
 
   const handleAssemble = async () => {
     if (pages.length === 0) return;
+    if (sourceFiles.size > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro to assemble ${sourceFiles.size} files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
     setState(prev => ({ ...prev, isProcessing: true, error: null }));
 
     try {

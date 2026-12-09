@@ -26,7 +26,7 @@ export const TOOLS: ToolConfig[] = [
   {
     id: ToolType.BULK_PDF,
     title: 'Batch PDF Automation',
-    description: 'Process up to 10 PDF files free per batch (100+ with coupon): compress, watermark, rotate, and export as ZIP.',
+    description: 'Process up to 10 PDF files free per batch (100+ with Pro): compress, watermark, rotate, and export as ZIP.',
     icon: 'Package',
     color: 'text-indigo-500',
     path: '/tools/bulk-pdf',

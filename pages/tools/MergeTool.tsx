@@ -62,7 +62,7 @@ const MergeTool: React.FC = () => {
   const handleFilesSelected = (newFiles: File[]) => {
     if (files.length + newFiles.length > bulkLimit) {
       toast.error(
-        `Community Edition allows up to ${bulkLimit} files per batch. Apply an offline Pro coupon to merge up to 100 files.`,
+        `Free account allows up to ${bulkLimit} files per batch. Activate a Pro account to merge 10+ files (up to 100).`,
         { duration: 5000 }
       );
       if (!isPro) openUpgradeModal();
@@ -85,6 +85,11 @@ const MergeTool: React.FC = () => {
   const handleMerge = async () => {
     if (files.length < 2) {
       toast.error("Please select at least 2 PDF files to merge.");
+      return;
+    }
+    if (files.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro to merge ${files.length} files.`);
+      if (!isPro) openUpgradeModal();
       return;
     }
 
@@ -163,14 +168,14 @@ const MergeTool: React.FC = () => {
           <div className="flex items-center justify-between px-2">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              {files.length} of {bulkLimit} files loaded ({isPro ? `Pro (${bulkLimit} max)` : 'Community Tier'})
+              {files.length} of {bulkLimit} files loaded ({isPro ? `Pro (${bulkLimit} max)` : 'Free Limit: 10'})
             </span>
             {!isPro && files.length >= 5 && (
               <button
                 onClick={openUpgradeModal}
                 className="text-xs text-rose-500 hover:text-rose-600 font-bold flex items-center gap-1 hover:underline"
               >
-                <Sparkles className="w-3.5 h-3.5" /> Raise batch limit to 100 with coupon
+                <Sparkles className="w-3.5 h-3.5" /> Activate Pro to merge 10+ files
               </button>
             )}
           </div>

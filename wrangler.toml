@@ -1,0 +1,9 @@
+name = "offwebpdf"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-12-01"
+
+# Bind your Cloudflare KV namespace in the Cloudflare Pages Dashboard (Settings -> Bindings)
+# or uncomment below with your created KV Namespace ID for Wrangler CLI deploys:
+# [[kv_namespaces]]
+# binding = "LICENSES_KV"
+# id = "REPLACE_WITH_YOUR_CLOUDFLARE_KV_NAMESPACE_ID"

@@ -51,7 +51,7 @@ const BulkPDFTool: React.FC = () => {
     }
 
     if (items.length + pdfFiles.length > bulkLimit) {
-      toast.error(`Community Edition allows up to ${bulkLimit} files per batch. Apply an offline Pro coupon for up to 100 files.`);
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate a Pro key for 10+ files (up to 100).`);
       if (!isPro) openUpgradeModal();
       return;
     }
@@ -90,6 +90,12 @@ const BulkPDFTool: React.FC = () => {
   const runBulkProcess = async () => {
     if (items.length === 0) {
       toast.error('Please add PDF files to process.');
+      return;
+    }
+
+    if (items.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate a Pro account to process ${items.length} files.`);
+      if (!isPro) openUpgradeModal();
       return;
     }
 
@@ -214,7 +220,7 @@ const BulkPDFTool: React.FC = () => {
   return (
     <ToolContainer
       title="Batch Multi-File PDF Automation"
-      description="Process 10 to 50+ PDF files at once. Bulk compress, bulk watermark, bulk rotate, and download all as a ZIP package in seconds. 100% offline."
+      description="Process up to 10 PDF files free per batch (100+ with Pro Account). Bulk compress, watermark, rotate, and export as ZIP offline."
       maxWidth="6xl"
     >
       {items.length === 0 ? (
@@ -224,7 +230,7 @@ const BulkPDFTool: React.FC = () => {
             multiple={true}
             accept={{ 'application/pdf': ['.pdf'] }}
             title="Upload Multiple PDF Files"
-            subtitle="Drag & drop multiple PDFs (or click to select 5–50+ files)"
+            subtitle={isPro ? `Pro Active: Drop up to ${bulkLimit} PDF files at once` : 'Free Account: Up to 10 PDFs per batch (Pro unlocks 100+ files)'}
           />
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -384,10 +390,22 @@ const BulkPDFTool: React.FC = () => {
             <div className="bg-white dark:bg-slate-800 p-5 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
               <div>
                 <h3 className="font-bold text-slate-900 dark:text-white text-sm">
-                  Bulk Queue ({items.length} Document{items.length !== 1 ? 's' : ''})
+                  Bulk Queue ({items.length} / {bulkLimit} Document{items.length !== 1 ? 's' : ''})
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
                   {doneCount} of {items.length} completed
+                  {!isPro && (
+                    <>
+                      {' '}•{' '}
+                      <button
+                        type="button"
+                        onClick={openUpgradeModal}
+                        className="text-rose-500 font-bold hover:underline"
+                      >
+                        Activate Pro for 10+ files
+                      </button>
+                    </>
+                  )}
                   {totalSavedBytes > 0 && ` • Saved ${formatFileSize(totalSavedBytes)} space!`}
                 </p>
               </div>

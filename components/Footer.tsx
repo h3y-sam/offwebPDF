@@ -144,7 +144,7 @@ const Footer: React.FC = () => {
              Whether you're looking to <strong className="text-slate-200">combine multiple PDFs</strong> into a single file, <strong className="text-slate-200">reduce file size</strong> for easy sharing, 
              or <strong className="text-slate-200">convert documents</strong> between formats like Word, Excel, and JPG, our platform offers a fast, free, and secure solution.
              Unlike other online PDF editors that upload your files to a server, we process files locally on your device using advanced WebAssembly technology, ensuring your sensitive data never leaves your computer.
-             Single-file PDF tools are free to use without sign-up or app-added watermarks. Batch tools such as Merge PDF, Compress PDF, and Batch Automation support up to 10 files per run on the Community Edition (or 100–500 files with an optional offline coupon code).
+             Single-file PDF tools are free to use without sign-up or app-added watermarks. Batch tools such as Merge PDF, Compress PDF, and Batch Automation support up to 10 files per run on the Free account (or 100–500 files with an activated Pro license key).
            </p>
         </div>
 

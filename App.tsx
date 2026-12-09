@@ -50,6 +50,7 @@ const PDFConverterTool = lazy(() => import('./pages/tools/PDFConverterTool'));
 const PassportPhotoMakerTool = lazy(() => import('./pages/tools/PassportPhotoMakerTool'));
 const BulkPDFTool = lazy(() => import('./pages/tools/BulkPDFTool'));
 const FormBuilderTool = lazy(() => import('./pages/tools/FormBuilderTool'));
+const OwnerAdmin = lazy(() => import('./pages/OwnerAdmin'));
 const ComingSoon = lazy(() => import('./pages/tools/ComingSoon'));
 
 import { Toaster } from 'react-hot-toast';
@@ -107,6 +108,14 @@ const ScrollToTopAndMeta = () => {
       const el = document.querySelector(selector);
       if (el) el.setAttribute(attr, value);
     };
+
+    if (normalized === '/admin') {
+      document.title = `Owner Key Studio | ${formatSiteText('{{BRAND_NAME}}')}`;
+      setMeta('meta[name="robots"]', 'content', 'noindex, nofollow');
+      return;
+    } else {
+      setMeta('meta[name="robots"]', 'content', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+    }
 
     setMeta('meta[name="description"]', 'content', description);
     setMeta('link[rel="canonical"]', 'href', canonical);
@@ -166,6 +175,7 @@ const App: React.FC = () => {
                   <Route path="/how-it-works" element={<HowItWorks />} />
                   <Route path="/blog" element={<Blog />} />
                   <Route path="/blog/:slug" element={<BlogPost />} />
+                  <Route path="/admin" element={<OwnerAdmin />} />
                   
                   {/* Core Tools */}
                   <Route path="/tools/merge" element={<MergeTool />} />

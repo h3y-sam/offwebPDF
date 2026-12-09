@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { LicenseInfo, PremiumTier } from '../types';
-import { PremiumService, KNOWN_COUPONS } from '../services/premiumService';
+import { PremiumService } from '../services/premiumService';
 import toast from 'react-hot-toast';
 
 interface PremiumContextType {
@@ -11,10 +11,9 @@ interface PremiumContextType {
   isUpgradeModalOpen: boolean;
   openUpgradeModal: () => void;
   closeUpgradeModal: () => void;
-  redeemCoupon: (code: string) => Promise<{ success: boolean; message: string }>;
+  activateCode: (code: string) => Promise<{ success: boolean; message: string }>;
   resetLicense: () => void;
   bulkLimit: number;
-  availableCoupons: typeof KNOWN_COUPONS;
 }
 
 const PremiumContext = createContext<PremiumContextType | undefined>(undefined);
@@ -25,36 +24,49 @@ export const PremiumProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
 
   useEffect(() => {
-    // Check stored license on mount
-    PremiumService.getStoredLicense().then((savedLicense) => {
-      if (savedLicense) {
-        setLicense(savedLicense);
-        setTier(savedLicense.tier);
+    let active = true;
+    PremiumService.getStoredLicense().then(async (savedLicense) => {
+      if (!active || !savedLicense) return;
+      setLicense(savedLicense);
+      setTier(savedLicense.tier);
+
+      const onlineCheck = await PremiumService.verifyOnlineStatus(savedLicense);
+      if (!active) return;
+      if (!onlineCheck.valid) {
+        setLicense(null);
+        setTier('free');
+        toast.error(
+          onlineCheck.reason === 'revoked'
+            ? 'Your Pro activation code was revoked.'
+            : 'Your Pro session is no longer valid on this device.'
+        );
       }
     });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const openUpgradeModal = () => setIsUpgradeModalOpen(true);
   const closeUpgradeModal = () => setIsUpgradeModalOpen(false);
 
-  const redeemCoupon = async (code: string) => {
-    const result = await PremiumService.redeemCoupon(code);
+  const activateCode = async (code: string) => {
+    const result = await PremiumService.activateCode(code);
     if (result.success && result.license) {
       setLicense(result.license);
       setTier(result.license.tier);
       toast.success(result.message, { duration: 4000 });
       return { success: true, message: result.message };
-    } else {
-      toast.error(result.message, { duration: 4000 });
-      return { success: false, message: result.message };
     }
+    toast.error(result.message, { duration: 4500 });
+    return { success: false, message: result.message };
   };
 
   const resetLicense = () => {
     PremiumService.resetLicense();
     setLicense(null);
     setTier('free');
-    toast.success('License reset back to Free Tier.');
+    toast.success('Pro license removed. Account switched to Free Tier.');
   };
 
   const isPro = tier === 'pro' || tier === 'enterprise';
@@ -71,10 +83,9 @@ export const PremiumProvider: React.FC<{ children: React.ReactNode }> = ({ child
         isUpgradeModalOpen,
         openUpgradeModal,
         closeUpgradeModal,
-        redeemCoupon,
+        activateCode,
         resetLicense,
         bulkLimit,
-        availableCoupons: KNOWN_COUPONS,
       }}
     >
       {children}

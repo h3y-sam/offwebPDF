@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { usePremium } from '../context/PremiumContext';
 import { siteConfig } from '../utils/siteConfig';
 import {
@@ -6,7 +6,6 @@ import {
   ShieldCheck,
   Check,
   Zap,
-  Tag,
   Lock,
   Layers,
   FileCheck,
@@ -20,32 +19,40 @@ export default function UpgradeModal() {
     isPro,
     tier,
     license,
+    bulkLimit,
     isUpgradeModalOpen,
     closeUpgradeModal,
-    redeemCoupon,
+    activateCode,
     resetLicense,
-    availableCoupons,
   } = usePremium();
 
-  const [couponInput, setCouponInput] = useState('');
+  const [codeInput, setCodeInput] = useState('');
   const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState<'plans' | 'coupon'>('plans');
+  const [statusError, setStatusError] = useState<string | null>(null);
+  const [activeTab, setActiveTab] = useState<'plans' | 'activate'>(isPro ? 'plans' : 'activate');
+
+  useEffect(() => {
+    if (isUpgradeModalOpen) {
+      setStatusError(null);
+      setActiveTab(isPro ? 'plans' : 'activate');
+    }
+  }, [isUpgradeModalOpen, isPro]);
 
   if (!isUpgradeModalOpen) return null;
 
-  const handleApplyCoupon = async (e: React.FormEvent) => {
+  const handleActivate = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!couponInput.trim()) return;
+    if (!codeInput.trim()) return;
     setLoading(true);
-    await redeemCoupon(couponInput);
+    setStatusError(null);
+    const res = await activateCode(codeInput);
     setLoading(false);
-    setCouponInput('');
-  };
-
-  const handleQuickApply = async (code: string) => {
-    setLoading(true);
-    await redeemCoupon(code);
-    setLoading(false);
+    if (res.success) {
+      setCodeInput('');
+      setActiveTab('plans');
+    } else {
+      setStatusError(res.message);
+    }
   };
 
   return (
@@ -63,19 +70,19 @@ export default function UpgradeModal() {
 
           <div className="flex items-center gap-2 mb-2">
             <span className="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> {siteConfig.brandName} Pro Suite
+              <Sparkles className="w-3.5 h-3.5" /> {siteConfig.brandName} Pro Account
             </span>
             {isPro && (
               <span className="px-3 py-1 bg-emerald-500 text-white rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
-                <Check className="w-3.5 h-3.5" /> {tier.toUpperCase()} Active
+                <Check className="w-3.5 h-3.5" /> {tier.toUpperCase()} Active ({bulkLimit} Files/Batch)
               </span>
             )}
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Expand Local Batch File Limits
+            Unlock High-Volume Batch Processing (10+ PDFs)
           </h2>
           <p className="mt-2 text-sm sm:text-base text-rose-100 max-w-xl">
-            Single-file tools work free for everyone. Community Edition supports up to 10 files per batch; apply an offline coupon code to raise batch limits to 100 (Pro) or 500 (Enterprise) files.
+            Free accounts can process single PDFs and batches up to 10 files. Activate a Pro license key to process 100+ PDF files per batch across Bulk Automation, Merge, Compress, PDF-to-Word, Reorder, and Images-to-PDF.
           </p>
         </div>
 
@@ -89,17 +96,17 @@ export default function UpgradeModal() {
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
-            Features & Plans
+            Free vs Pro Features
           </button>
           <button
-            onClick={() => setActiveTab('coupon')}
+            onClick={() => setActiveTab('activate')}
             className={`pb-3 px-4 font-semibold text-sm border-b-2 transition-colors flex items-center gap-1.5 ${
-              activeTab === 'coupon'
+              activeTab === 'activate'
                 ? 'border-rose-500 text-rose-600 dark:text-rose-400'
                 : 'border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
             }`}
           >
-            <Tag className="w-4 h-4" /> Redeem Coupon / Promo Code
+            <KeyRound className="w-4 h-4" /> Enter Activation Code
           </button>
         </div>
 
@@ -107,26 +114,25 @@ export default function UpgradeModal() {
         <div className="p-6 sm:p-8 space-y-6">
           {activeTab === 'plans' && (
             <>
-              {/* Feature Comparison Cards */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Free Tier */}
                 <div className="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30">
                   <div className="flex justify-between items-center mb-3">
-                    <h3 className="font-bold text-slate-900 dark:text-white">Community Edition</h3>
+                    <h3 className="font-bold text-slate-900 dark:text-white">Free Account</h3>
                     <span className="text-xs font-semibold px-2 py-0.5 bg-slate-200 dark:bg-slate-700 rounded text-slate-700 dark:text-slate-300">
-                      Forever Free
+                      Default
                     </span>
                   </div>
                   <p className="text-2xl font-black text-slate-900 dark:text-white mb-4">$0</p>
                   <ul className="space-y-2.5 text-sm text-slate-600 dark:text-slate-300">
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> 100% Offline Processing
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> All single-file PDF tools included
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Up to 10 files per batch run
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Up to <b>10 files</b> per batch run
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> All single-PDF tools included
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> 100% client-side local privacy
                     </li>
                     <li className="flex items-center gap-2">
                       <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Self-hosted English Tesseract OCR
@@ -137,44 +143,38 @@ export default function UpgradeModal() {
                 {/* Pro Tier */}
                 <div className="p-5 rounded-2xl border-2 border-rose-500 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/20 relative shadow-sm">
                   <div className="absolute -top-3 right-4 px-2.5 py-0.5 bg-rose-600 text-white rounded-full text-xs font-bold uppercase tracking-wider">
-                    Batch Unlock
+                    Pro Only
                   </div>
                   <div className="flex justify-between items-center mb-3">
                     <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-rose-500" /> Pro Batch Tier
+                      <Sparkles className="w-4 h-4 text-rose-500" /> Pro Account
                     </h3>
                     <span className="text-xs font-semibold px-2 py-0.5 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 rounded">
-                      Coupon Unlock
+                      Activation Key
                     </span>
                   </div>
                   <div className="flex items-baseline gap-2 mb-4">
                     <span className="text-2xl font-black text-slate-900 dark:text-white">
-                      {isPro ? 'ACTIVATED' : 'Coupon'}
+                      {isPro ? `${tier.toUpperCase()} ACTIVE` : 'License Key'}
                     </span>
-                    {!isPro && (
-                      <span className="text-xs text-slate-500 font-medium">
-                        Use a community coupon below
-                      </span>
-                    )}
                   </div>
                   <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
                     <li className="flex items-center gap-2 font-medium">
-                      <Zap className="w-4 h-4 text-rose-500 shrink-0" /> <b>Up to 100 files per batch (500 Enterprise)</b>
+                      <Zap className="w-4 h-4 text-rose-500 shrink-0" /> <b>100+ files per batch</b> (500 Enterprise)
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Applies to Merge, Compress &amp; Bulk PDF
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Batch PDF Automation (10+ files &amp; ZIP)
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> One-click ZIP batch export
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Unlimited 10+ batch in Merge, Compress, Word, Images &amp; Reorder
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Real-time local Transparency Log
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Free + Paid tools unlocked in one account
                     </li>
                   </ul>
                 </div>
               </div>
 
-              {/* Status or Activate CTA */}
               {isPro ? (
                 <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -183,10 +183,11 @@ export default function UpgradeModal() {
                     </div>
                     <div>
                       <p className="font-bold text-emerald-900 dark:text-emerald-200 text-sm">
-                        You have Lifetime Pro Access
+                        {tier === 'enterprise' ? 'Enterprise / Owner Access Active' : 'Pro Account Active'} — Up to {bulkLimit} files per batch
                       </p>
-                      <p className="text-xs text-emerald-700 dark:text-emerald-400">
-                        Code: {license?.couponCode || 'PRO_ACTIVATED'} • Activated: {license?.activatedAt ? new Date(license.activatedAt).toLocaleDateString() : 'Active'}
+                      <p className="text-xs text-emerald-700 dark:text-emerald-400 font-mono">
+                        Key ID: {license?.couponCode || 'ACTIVE'} • Activated:{' '}
+                        {license?.activatedAt ? new Date(license.activatedAt).toLocaleDateString() : 'Active'}
                       </p>
                     </div>
                   </div>
@@ -194,92 +195,69 @@ export default function UpgradeModal() {
                     onClick={resetLicense}
                     className="px-3 py-1.5 text-xs text-slate-500 hover:text-red-500 dark:text-slate-400 hover:underline flex items-center gap-1 self-start sm:self-auto"
                   >
-                    <RefreshCw className="w-3.5 h-3.5" /> Reset License
+                    <RefreshCw className="w-3.5 h-3.5" /> Deactivate Key
                   </button>
                 </div>
               ) : (
                 <div className="flex flex-col sm:flex-row items-center gap-3">
                   <button
-                    onClick={() => setActiveTab('coupon')}
+                    onClick={() => setActiveTab('activate')}
                     className="w-full sm:flex-1 py-3 px-6 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 text-white font-bold shadow-lg shadow-rose-500/20 transition-all flex items-center justify-center gap-2"
                   >
-                    <Tag className="w-4 h-4" /> Have a Coupon Code? Redeem Now
+                    <KeyRound className="w-4 h-4" /> Enter Pro Activation Code
                   </button>
                 </div>
               )}
             </>
           )}
 
-          {activeTab === 'coupon' && (
-            <div className="space-y-6">
-              {/* Coupon Form */}
-              <form onSubmit={handleApplyCoupon} className="space-y-3">
+          {activeTab === 'activate' && (
+            <div className="space-y-5">
+              <form onSubmit={handleActivate} className="space-y-3">
                 <label className="block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                  Enter Coupon or Promo Code
+                  Enter Your Activation Code
                 </label>
-                <div className="flex gap-2">
+                <div className="flex flex-col sm:flex-row gap-2">
                   <div className="relative flex-1">
                     <KeyRound className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input
                       type="text"
-                      value={couponInput}
-                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      placeholder={`e.g. ${siteConfig.brandName.toUpperCase()}_PRO`}
-                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono uppercase tracking-wider text-sm focus:ring-2 focus:ring-rose-500 outline-none"
+                      value={codeInput}
+                      onChange={(e) => {
+                        setCodeInput(e.target.value);
+                        if (statusError) setStatusError(null);
+                      }}
+                      placeholder="OWP-PRO-XXXX-XXXX-XXXX"
+                      className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono text-sm focus:ring-2 focus:ring-rose-500 outline-none"
                     />
                   </div>
                   <button
                     type="submit"
-                    disabled={loading || !couponInput.trim()}
-                    className="px-6 py-3 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition-all text-sm flex items-center gap-2 shrink-0"
+                    disabled={loading || !codeInput.trim()}
+                    className="px-6 py-3 bg-gradient-to-r from-rose-500 to-orange-500 hover:from-rose-600 hover:to-orange-600 disabled:opacity-50 text-white font-bold rounded-xl shadow-md transition-all text-sm flex items-center justify-center gap-2 shrink-0"
                   >
                     {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
-                    Apply Code
+                    Activate Pro
                   </button>
                 </div>
+
+                {statusError && (
+                  <p className="text-xs font-semibold text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800 px-3 py-2 rounded-xl">
+                    {statusError}
+                  </p>
+                )}
               </form>
 
-              {/* Quick test coupons list for easy verification */}
-              <div className="border border-slate-200 dark:border-slate-800 rounded-2xl p-4 bg-slate-50/50 dark:bg-slate-800/30">
-                <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-3 flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-rose-500" /> Available Test & Launch Coupons:
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {Object.entries(availableCoupons).map(([code, def]) => (
-                    <div
-                      key={code}
-                      className="p-3 rounded-xl border border-slate-200 dark:border-slate-700/60 bg-white dark:bg-slate-800 flex items-center justify-between gap-2 shadow-sm hover:border-rose-300 transition-colors"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2">
-                          <code className="text-xs font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 px-1.5 py-0.5 rounded">
-                            {code}
-                          </code>
-                          <span className="text-[10px] font-bold px-1.5 py-0.5 bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 rounded">
-                            {def.discount}% OFF
-                          </span>
-                        </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
-                          {def.name}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() => handleQuickApply(code)}
-                        className="px-2.5 py-1 text-xs bg-slate-100 hover:bg-rose-50 dark:bg-slate-700 dark:hover:bg-rose-900/40 text-slate-700 hover:text-rose-600 dark:text-slate-200 dark:hover:text-rose-300 font-semibold rounded-lg transition-colors shrink-0"
-                      >
-                        Redeem
-                      </button>
-                    </div>
-                  ))}
+              <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex items-start gap-3">
+                <Lock className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
+                <div className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed space-y-1">
+                  <p>
+                    <b>Single-Use Device Binding:</b> Customer activation codes (`OWP-PRO-...` / `OWP-ENT-...`) are verified against our license service and bound to one browser installation to prevent unauthorized sharing.
+                  </p>
+                  <p className="text-slate-500 dark:text-slate-400">
+                    All PDF processing remains 100% local in your browser—activation checks only the license key and anonymous installation ID, never your documents.
+                  </p>
                 </div>
-              </div>
-
-              {/* Cryptographic Protection Badge */}
-              <div className="p-3.5 rounded-xl bg-blue-50/50 dark:bg-blue-950/20 border border-blue-200/60 dark:border-blue-800/40 flex items-start gap-3">
-                <Lock className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0 mt-0.5" />
-                <p className="text-xs text-blue-800 dark:text-blue-300 leading-relaxed">
-                  <b>Production Offline Security:</b> Coupons and license keys are verified via Web Crypto SHA-256 signatures with client-side anti-tamper checksums and brute-force rate limiting. No telemetry or file transmission occurs.
-                </p>
               </div>
             </div>
           )}
@@ -287,13 +265,13 @@ export default function UpgradeModal() {
           {/* Footer Security Badges */}
           <div className="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
             <div className="flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" /> 100% Client-Side Private
+              <ShieldCheck className="w-4 h-4 text-emerald-500" /> 100% Client-Side PDF Processing
             </div>
             <div className="flex items-center gap-1.5">
-              <Layers className="w-4 h-4 text-blue-500" /> High-Performance WebWorkers
+              <Layers className="w-4 h-4 text-blue-500" /> Up to 100–500 Files Per Batch in Pro
             </div>
             <div className="flex items-center gap-1.5">
-              <FileCheck className="w-4 h-4 text-orange-500" /> Zero File Size Limits in Pro
+              <FileCheck className="w-4 h-4 text-orange-500" /> Single-Use License Protection
             </div>
           </div>
         </div>

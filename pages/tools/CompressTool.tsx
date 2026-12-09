@@ -37,7 +37,7 @@ const CompressTool: React.FC = () => {
   const handleFilesSelected = (newFiles: File[]) => {
     if (newFiles.length === 0) return;
     if (files.length + newFiles.length > bulkLimit) {
-      toast.error(`Community Edition allows up to ${bulkLimit} files per batch. Apply an offline Pro coupon for up to 100 files.`);
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate a Pro account for 10+ files (up to 100).`);
       if (!isPro) openUpgradeModal();
       return;
     }
@@ -57,6 +57,11 @@ const CompressTool: React.FC = () => {
 
   const handleCompress = async () => {
     if (files.length === 0) return;
+    if (files.length > bulkLimit) {
+      toast.error(`Free account allows up to ${bulkLimit} files per batch. Activate Pro to compress ${files.length} files.`);
+      if (!isPro) openUpgradeModal();
+      return;
+    }
 
     const tracker = new TransparencyTracker(
       [
@@ -152,9 +157,20 @@ const CompressTool: React.FC = () => {
           <div className="bg-white dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700 space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-500 pb-2 border-b border-slate-100 dark:border-slate-700">
               <span className="flex items-center gap-1.5">
-                <ShieldCheck className="w-4 h-4 text-emerald-500" /> {files.length} file(s) selected
+                <ShieldCheck className="w-4 h-4 text-emerald-500" /> {files.length} / {bulkLimit} file(s) selected
               </span>
-              <span>Total: {(totalOriginalSize / (1024 * 1024)).toFixed(2)} MB</span>
+              <div className="flex items-center gap-3">
+                {!isPro && (
+                  <button
+                    type="button"
+                    onClick={openUpgradeModal}
+                    className="text-rose-500 hover:underline font-bold"
+                  >
+                    Pro for 10+ files
+                  </button>
+                )}
+                <span>Total: {(totalOriginalSize / (1024 * 1024)).toFixed(2)} MB</span>
+              </div>
             </div>
             <div className="max-h-40 overflow-y-auto space-y-1.5 pr-1">
               {files.map((file) => (

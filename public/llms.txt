@@ -1,27 +1,27 @@
-# PDFXpert - 100% Offline PDF & Document Tools Suite
+# OffwebPDF - Offline Browser PDF & Document Tools Suite
 
-> PDFXpert is an open, client-side web application providing 40+ document utilities including PDF merging, compression, AI semantic chat, OCR, splitting, signing, scanning, and universal format conversions running completely in-browser without server transmission.
+> OffwebPDF is a client-side web application providing 40+ document utilities including PDF merging, compression, local keyword search, self-hosted Tesseract OCR, splitting, signing, scanning, and format conversions running in-browser without uploading user documents.
 
 ## Core Features & Tool Endpoints
 
-- [Merge PDF](https://pdfxpert.pages.dev/tools/merge): Combine multiple PDF documents into a single file with custom page rotation and re-ordering.
-- [Compress PDF](https://pdfxpert.pages.dev/tools/compress): Optimize and compress PDF documents in memory with selectable compression quality presets.
-- [Split PDF](https://pdfxpert.pages.dev/tools/split): Extract specific pages or split documents into multiple PDF ranges.
-- [AI PDF Chat](https://pdfxpert.pages.dev/tools/chat-pdf): In-browser semantic search, question-answering, and content synthesis over PDF documents.
-- [AI PDF Summarizer](https://pdfxpert.pages.dev/tools/summarize-pdf): Extract key bullet points, concise executive summaries, or comprehensive overviews.
-- [PDF Scanner](https://pdfxpert.pages.dev/tools/scan): Capture document photos via webcam or camera with document enhancement filters and compile to PDF.
-- [PDF OCR](https://pdfxpert.pages.dev/tools/ocr): Extract searchable text from scanned documents using in-browser neural OCR.
-- [PDF Converter](https://pdfxpert.pages.dev/tools/pdf-converter): Convert PDFs to Word, Excel, PowerPoint, JPG, PNG, HTML, or plain text.
-- [Protect PDF](https://pdfxpert.pages.dev/tools/protect): Encrypt PDF files with client-side standard AES password protection.
-- [Unlock PDF](https://pdfxpert.pages.dev/tools/unlock): Remove password protection from authenticated PDF files.
-- [Watermark PDF](https://pdfxpert.pages.dev/tools/watermark): Apply customizable text or image watermarks with opacity and rotation controls.
-- [Passport Photo Sheet Maker](https://pdfxpert.pages.dev/tools/passport-photo-maker): Tile passport and visa photos onto A4 / 4x6 sheets with cutting guides and 1-click studio printing.
-- [Batch PDF Automation](https://pdfxpert.pages.dev/tools/bulk-pdf): Process 10 to 50+ PDF files simultaneously (bulk compress, watermark, rotate) and export as ZIP package.
-- [Fillable PDF Form Builder](https://pdfxpert.pages.dev/tools/form-builder): Create official fillable AcroForm PDFs by placing text boxes, checkboxes, dropdowns, dates, and signature areas.
-- [Sign & Edit PDF](https://pdfxpert.pages.dev/tools/edit-pdf): Draw signatures, place text annotations, shapes, and redact sensitive information.
+- [Merge PDF](https://YOURDOMAIN/tools/merge): Combine up to 10 PDFs free per batch (100+ with coupon) with custom page rotation and re-ordering.
+- [Compress PDF](https://YOURDOMAIN/tools/compress): Optimize and compress PDF documents in memory with selectable quality presets.
+- [Split PDF](https://YOURDOMAIN/tools/split): Extract specific pages or split documents into multiple PDF ranges.
+- [PDF Keyword Q&A](https://YOURDOMAIN/tools/chat-pdf): In-browser keyword search, matching line extraction, and basic sentence summaries.
+- [PDF Sentence Summarizer](https://YOURDOMAIN/tools/summarize-pdf): Extract key bulleted sentences from PDF documents locally.
+- [PDF Scanner](https://YOURDOMAIN/tools/scan): Capture document photos via webcam or camera with enhancement filters and compile to PDF.
+- [PDF OCR](https://YOURDOMAIN/tools/ocr): Extract searchable text from scanned documents using self-hosted Tesseract WebAssembly OCR.
+- [PDF Converter](https://YOURDOMAIN/tools/pdf-converter): Convert PDFs to Word, Excel, PowerPoint, JPG, PNG, HTML, or plain text.
+- [Protect PDF](https://YOURDOMAIN/tools/protect): Encrypt PDF files with client-side password protection.
+- [Unlock PDF](https://YOURDOMAIN/tools/unlock): Remove password protection from authorized PDF files.
+- [Watermark PDF](https://YOURDOMAIN/tools/watermark): Apply customizable text or image watermarks with opacity and rotation controls.
+- [Passport Photo Sheet Maker](https://YOURDOMAIN/tools/passport-photo-maker): Tile passport and visa photos onto A4 / 4x6 sheets with cutting guides and 1-click printing.
+- [Batch PDF Automation](https://YOURDOMAIN/tools/bulk-pdf): Process up to 10 PDFs free per batch (100–500 with coupon) and export as a ZIP package.
+- [Fillable PDF Form Builder](https://YOURDOMAIN/tools/form-builder): Create interactive AcroForm PDFs by placing text boxes, checkboxes, dropdowns, dates, and signature areas.
+- [Redact PDF](https://YOURDOMAIN/tools/redact-pdf): Black out sensitive info and rasterize masked pages by default so text cannot be copied or searched.
 
 ## Security & Architecture
 
-- **Execution Model**: 100% Client-Side WebAssembly (WASM) and isolated WebWorkers.
-- **Data Privacy**: Zero cloud uploads. Documents are processed in RAM memory and never leave the user device.
-- **Licensing**: Free Community Edition and Offline Cryptographic Pro Licensing.
+- **Execution Model**: Client-Side JavaScript, WebAssembly (WASM), and self-hosted PDF.js / Tesseract workers under /assets/.
+- **Data Privacy**: Zero user document uploads. Documents are processed in RAM memory and never leave the user device.
+- **Tiers**: Free Community Edition (all single-file tools free, up to 10 files/batch) and coupon-unlocked Batch Pro/Enterprise (100–500 files/batch).

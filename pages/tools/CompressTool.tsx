@@ -37,7 +37,7 @@ const CompressTool: React.FC = () => {
   const handleFilesSelected = (newFiles: File[]) => {
     if (newFiles.length === 0) return;
     if (files.length + newFiles.length > bulkLimit) {
-      toast.error(`Free tier allows up to ${bulkLimit} files. Upgrade to Pro for unlimited bulk compression!`);
+      toast.error(`Community Edition allows up to ${bulkLimit} files per batch. Apply an offline Pro coupon for up to 100 files.`);
       if (!isPro) openUpgradeModal();
       return;
     }

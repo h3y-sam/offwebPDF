@@ -60,10 +60,11 @@ const EditPDFTool: React.FC = () => {
   const location = useLocation();
   const isRedact = location.pathname.includes('redact');
   const isSign = location.pathname.includes('sign');
-  
+  const [burnInRedactions, setBurnInRedactions] = useState<boolean>(isRedact);
+
   const title = isRedact ? "Redact PDF" : isSign ? "Sign PDF" : "Edit PDF";
   const description = isRedact 
-    ? "Mask sensitive information visually on PDF pages locally in your browser." 
+    ? "Black out and rasterize sensitive pages locally so masked text cannot be copied or searched." 
     : isSign ? "Sign your PDF document." : "Add redactions, drawings, and signatures to your PDF.";
 
   // Set initial mode
@@ -71,6 +72,7 @@ const EditPDFTool: React.FC = () => {
     if (isRedact) {
       setMode('redact');
       setColor('#000000');
+      setBurnInRedactions(true);
     } else if (isSign) {
       setMode('pan');
     }
@@ -249,11 +251,14 @@ const EditPDFTool: React.FC = () => {
     if (!file || !imageDims) return;
     setState(prev => ({ ...prev, isProcessing: true }));
     try {
-      const newBytes = await modifyPDF(file.file, mods, imageDims.width);
+      const newBytes = await modifyPDF(file.file, mods, imageDims.width, {
+        rasterizeRedactions: burnInRedactions,
+      });
       const blob = new Blob([newBytes], { type: 'application/pdf' });
       const url = URL.createObjectURL(blob);
-      setState({ isProcessing: false, progress: 100, error: null, resultUrl: url, resultName: `edited_${file.name}` });
-      toast.success("PDF Saved!");
+      const outPrefix = isRedact ? 'redacted_' : 'edited_';
+      setState({ isProcessing: false, progress: 100, error: null, resultUrl: url, resultName: `${outPrefix}${file.name}` });
+      toast.success(burnInRedactions ? "Redacted & rasterized PDF saved!" : "PDF Saved!");
     } catch(e) {
       console.error(e);
       setState(prev => ({ ...prev, isProcessing: false }));
@@ -289,8 +294,7 @@ const EditPDFTool: React.FC = () => {
     <ToolContainer title={title} description={description}>
       {isRedact && (
         <div className="mb-5 p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
-          <strong>Visual Redaction Notice:</strong> Redact boxes draw opaque black overlays on top of PDF pages. For irreversible removal of underlying selectable text, flatten the saved PDF via{' '}
-          <a href="/tools/pdf-to-img" className="underline font-bold">PDF to JPG</a> → <a href="/tools/img-to-pdf" className="underline font-bold">JPG to PDF</a>.
+          <strong>True Redaction Enabled by Default:</strong> Redacted pages are rasterized with boxes burned into pixels so masked text is permanently destroyed. <strong>Note:</strong> Text on redacted pages becomes unsearchable and cannot be copied.
         </div>
       )}
       <SignatureModal 
@@ -463,7 +467,20 @@ const EditPDFTool: React.FC = () => {
           </div>
 
           {!state.resultUrl ? (
-             <div className="flex justify-center mt-4">
+             <div className="flex flex-col items-center gap-3 mt-4">
+               {(isRedact || mods.some(m => m.type === 'rectangle' && (m.color || '#000000').toLowerCase() !== '#ffffff')) && (
+                 <label className="inline-flex items-center gap-2 text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 cursor-pointer">
+                   <input
+                     type="checkbox"
+                     checked={burnInRedactions}
+                     onChange={(e) => setBurnInRedactions(e.target.checked)}
+                     className="rounded border-slate-300 text-rose-600 focus:ring-rose-500"
+                   />
+                   <span>
+                     <strong>Burn in redactions &amp; rasterize pages</strong> (irreversible—text on redacted pages becomes unsearchable)
+                   </span>
+                 </label>
+               )}
                <button onClick={handleSave} disabled={state.isProcessing} className="px-8 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 flex items-center gap-2 shadow-lg">
                  {state.isProcessing ? <Loader2 className="animate-spin" /> : <>Save & Download <ArrowRight /></>}
                </button>

@@ -8,6 +8,7 @@ import ToolContainer from '../ToolContainer';
 import FileUploader from '../../components/FileUploader';
 import { PDFDocument, rgb } from 'pdf-lib';
 import toast from 'react-hot-toast';
+import { siteConfig } from '../../utils/siteConfig';
 
 interface PhotoSizePreset {
   id: string;
@@ -229,7 +230,7 @@ const PassportPhotoMakerTool: React.FC = () => {
     ctx.font = '24px Inter, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText(
-      `PDFXpert Studio Print Sheet • ${selectedPhotoSize.name} (${selectedPhotoSize.country}) • ${effectiveCount} Photos • 100% Offline & Private`,
+      `${siteConfig.brandName} Studio Print Sheet • ${selectedPhotoSize.name} (${selectedPhotoSize.country}) • ${effectiveCount} Photos • 100% Offline & Private`,
       paperWidthPx / 2,
       paperHeightPx - 30
     );
@@ -291,7 +292,7 @@ const PassportPhotoMakerTool: React.FC = () => {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>Print Passport Photos - PDFXpert</title>
+          <title>Print Passport Photos - ${siteConfig.brandName}</title>
           <style>
             @page {
               size: ${selectedPaper.widthMm}mm ${selectedPaper.heightMm}mm;

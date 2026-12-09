@@ -1,0 +1,14 @@
+{
+  "brandName": "OffwebPDF",
+  "brandPrefix": "Offweb",
+  "brandSuffix": "PDF",
+  "pwaShortName": "OffwebPDF",
+  "baseUrl": "https://YOURDOMAIN",
+  "supportEmail": "YOUR_EMAIL",
+  "authorName": "Sachin Kumar",
+  "linkedinLabel": "Sachin Kumar on LinkedIn",
+  "linkedinUrl": "https://www.linkedin.com/in/YOUR_LINKEDIN_SLUG",
+  "tagline": "Private, Offline, No-Upload PDF Tools in Your Browser",
+  "ogImagePath": "/og-image.png",
+  "lastModified": "2026-12-09"
+}

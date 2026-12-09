@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { BookOpen, ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 import blogPosts from '../blogPosts.json';
+import { siteConfig, formatSiteText } from '../utils/siteConfig';
 
 const Blog: React.FC = () => {
   return (
@@ -11,7 +12,7 @@ const Blog: React.FC = () => {
           <BookOpen className="w-3.5 h-3.5" /> Offline PDF Guides &amp; Security Walkthroughs
         </div>
         <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-          PDFXpert Blog &amp; Practical Document Guides
+          {siteConfig.brandName} Blog &amp; Practical Document Guides
         </h1>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
           Learn how to merge confidential files safely, hit strict 1MB or 100KB PDF limits, verify zero-upload claims in DevTools, redact documents properly, and print passport photos at home.
@@ -35,11 +36,11 @@ const Blog: React.FC = () => {
               </div>
               <h2 className="text-xl font-bold text-slate-900 dark:text-white leading-snug">
                 <Link to={`/blog/${post.slug}`} className="hover:text-rose-600 dark:hover:text-rose-400 transition-colors">
-                  {post.h1}
+                  {formatSiteText(post.h1)}
                 </Link>
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                {post.description}
+                {formatSiteText(post.description)}
               </p>
             </div>
 
@@ -54,7 +55,7 @@ const Blog: React.FC = () => {
                 to={post.primaryTool.to}
                 className="text-slate-600 dark:text-slate-300 hover:text-rose-500 transition-colors"
               >
-                {post.primaryTool.label}
+                {formatSiteText(post.primaryTool.label)}
               </Link>
             </div>
           </article>
@@ -65,7 +66,7 @@ const Blog: React.FC = () => {
         <div className="flex items-center gap-3">
           <ShieldCheck className="w-6 h-6 text-emerald-500 shrink-0" />
           <p className="text-sm text-slate-700 dark:text-slate-200 font-medium">
-            Want to inspect how PDFXpert keeps documents in local browser memory?
+            Want to inspect how {siteConfig.brandName} keeps documents in local browser memory?
           </p>
         </div>
         <Link

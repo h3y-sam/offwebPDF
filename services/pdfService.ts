@@ -3,8 +3,8 @@ import { PDFDocument, rgb, degrees, StandardFonts, grayscale } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import JSZip from 'jszip';
 
-// Configure PDF.js worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs`;
+// Configure self-hosted PDF.js worker
+pdfjsLib.GlobalWorkerOptions.workerSrc = `/assets/pdfjs/pdf.worker.min.mjs`;
 
 /**
  * Generates a ZIP file from multiple blobs/buffers
@@ -486,10 +486,16 @@ export interface PDFModification {
   strokeWidth?: number;
 }
 
+export interface ModifyPDFOptions {
+  rasterizeRedactions?: boolean;
+  rasterScale?: number;
+}
+
 export const modifyPDF = async (
     file: File, 
     mods: PDFModification[], 
     referenceWidth?: number,
+    options?: ModifyPDFOptions,
 ): Promise<Uint8Array> => {
     const arrayBuffer = await file.arrayBuffer();
     const pdfDoc = await PDFDocument.load(arrayBuffer);
@@ -568,5 +574,63 @@ export const modifyPDF = async (
       }
     }
 
-    return await pdfDoc.save();
+    const intermediateBytes = await pdfDoc.save();
+
+    if (!options?.rasterizeRedactions) {
+      return intermediateBytes;
+    }
+
+    // Determine pages that contain redaction rectangles (or any modifications when rasterizing)
+    const redactedPageIndices = new Set<number>();
+    for (const mod of mods) {
+      if (mod.type === 'rectangle' && (mod.color || '#000000').toLowerCase() !== '#ffffff') {
+        redactedPageIndices.add(mod.pageIndex);
+      }
+    }
+
+    if (redactedPageIndices.size === 0) {
+      return intermediateBytes;
+    }
+
+    // Burn redaction boxes into flat bitmap images so zero underlying text remains
+    const scale = options.rasterScale ?? 2.0;
+    const loadingTask = pdfjsLib.getDocument({ data: intermediateBytes.slice() });
+    const renderedPdf = await loadingTask.promise;
+    try {
+      const sourceDoc = await PDFDocument.load(intermediateBytes);
+      const outputDoc = await PDFDocument.create();
+      const totalPages = sourceDoc.getPageCount();
+
+      for (let i = 0; i < totalPages; i++) {
+        if (!redactedPageIndices.has(i)) {
+          const [copied] = await outputDoc.copyPages(sourceDoc, [i]);
+          outputDoc.addPage(copied);
+          continue;
+        }
+
+        const sourcePage = sourceDoc.getPage(i);
+        const { width, height } = sourcePage.getSize();
+        const pdfJsPage = await renderedPdf.getPage(i + 1);
+        const viewport = pdfJsPage.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(viewport.width));
+        canvas.height = Math.max(1, Math.round(viewport.height));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Could not initialize canvas context for redaction rasterization');
+
+        await pdfJsPage.render({ canvasContext: ctx, viewport }).promise;
+        const imgBuffer = await canvasToArrayBuffer(canvas, 'image/png', 1.0);
+        const embeddedImg = await outputDoc.embedPng(imgBuffer);
+
+        const flatPage = outputDoc.addPage([width, height]);
+        flatPage.drawImage(embeddedImg, { x: 0, y: 0, width, height });
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+
+      return await outputDoc.save();
+    } finally {
+      await renderedPdf.destroy();
+    }
 };

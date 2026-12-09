@@ -1,8 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail, MessageSquare, ShieldCheck, ArrowLeft, Bug } from 'lucide-react';
+import { Mail, MessageSquare, ShieldCheck, ArrowLeft, Linkedin } from 'lucide-react';
+import { siteConfig } from '../utils/siteConfig';
 
 const Contact: React.FC = () => {
+  const hasRealEmail = siteConfig.supportEmail.includes('@');
+
   return (
     <div className="min-h-[80vh] py-12 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
       <div className="mb-8">
@@ -20,10 +23,10 @@ const Contact: React.FC = () => {
             <Mail className="w-4 h-4" /> Support &amp; Inquiries
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Contact PDFXpert Support &amp; Maintainers
+            Contact {siteConfig.brandName} Support &amp; Maintainer
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Have a bug report, feature request, licensing question, or privacy audit inquiry? Reach out directly using the channels below.
+            Have a bug report, feature request, licensing question, or privacy audit inquiry? Reach out directly to <strong>{siteConfig.authorName}</strong> using the channels below.
           </p>
         </header>
 
@@ -35,9 +38,13 @@ const Contact: React.FC = () => {
               For general inquiries, security disclosures, takedown requests, or Pro license assistance:
             </p>
             <p className="text-sm font-bold text-slate-900 dark:text-white">
-              <a href="mailto:support@pdfxpert.pages.dev" className="text-rose-600 dark:text-rose-400 underline">
-                support@pdfxpert.pages.dev
-              </a>
+              {hasRealEmail ? (
+                <a href={`mailto:${siteConfig.supportEmail}`} className="text-rose-600 dark:text-rose-400 underline">
+                  {siteConfig.supportEmail}
+                </a>
+              ) : (
+                <span className="text-rose-600 dark:text-rose-400">{siteConfig.supportEmail}</span>
+              )}
             </p>
             <p className="text-xs text-slate-500 dark:text-slate-400">
               Please do not attach confidential PDFs to support emails—describe the browser version and error steps instead.
@@ -45,19 +52,19 @@ const Contact: React.FC = () => {
           </div>
 
           <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-3">
-            <Bug className="w-6 h-6 text-emerald-500" />
-            <h2 className="font-bold text-slate-900 dark:text-white text-lg">GitHub Issues &amp; Bug Reports</h2>
+            <Linkedin className="w-6 h-6 text-blue-600" />
+            <h2 className="font-bold text-slate-900 dark:text-white text-lg">Connect on LinkedIn</h2>
             <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              Report rendering issues, request new offline tools, or inspect source commits directly on our public GitHub repository:
+              Message the creator ({siteConfig.authorName}) directly on LinkedIn for partnerships, feedback, or technical questions:
             </p>
             <p className="text-sm font-bold">
               <a
-                href="https://github.com/h3y-sam/PDFXpert/issues"
+                href={siteConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-rose-600 dark:text-rose-400 underline"
               >
-                github.com/h3y-sam/PDFXpert/issues
+                {siteConfig.linkedinLabel}
               </a>
             </p>
           </div>
@@ -68,13 +75,13 @@ const Contact: React.FC = () => {
             <ShieldCheck className="w-4 h-4" /> Reminder About Document Privacy
           </div>
           <p className="text-xs sm:text-sm text-emerald-900/80 dark:text-emerald-200/80 leading-relaxed">
-            Because PDFXpert never uploads or stores files on a server, we cannot recover deleted or unsaved PDFs from past browser sessions. Review our <Link to="/how-it-works" className="underline font-semibold">How It Works</Link> and <Link to="/privacy" className="underline font-semibold">Privacy Policy</Link> pages for full architectural details.
+            Because {siteConfig.brandName} never uploads or stores files on a server, we cannot recover deleted or unsaved PDFs from past browser sessions. Review our <Link to="/how-it-works" className="underline font-semibold">How It Works</Link> and <Link to="/privacy" className="underline font-semibold">Privacy Policy</Link> pages for full architectural details.
           </p>
         </section>
 
         <div className="flex items-center gap-4 text-xs font-bold text-slate-600 dark:text-slate-300">
           <MessageSquare className="w-4 h-4 text-slate-400" />
-          <Link to="/about" className="hover:text-rose-500 underline">About PDFXpert</Link>
+          <Link to="/about" className="hover:text-rose-500 underline">About {siteConfig.brandName}</Link>
           <Link to="/terms" className="hover:text-rose-500 underline">Terms of Service</Link>
           <Link to="/blog" className="hover:text-rose-500 underline">Read Our Guides</Link>
         </div>

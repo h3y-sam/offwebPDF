@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Download, X, Laptop, Smartphone, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
+import { siteConfig } from '../utils/siteConfig';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -106,9 +107,9 @@ const InstallPwaBanner: React.FC = () => {
               <span className="text-xs font-bold uppercase tracking-wider text-rose-400">Install Desktop App</span>
               <Sparkles className="w-3 h-3 text-amber-400" />
             </div>
-            <h4 className="text-sm font-bold text-white">Get PDFXpert for Offline Use</h4>
+            <h4 className="text-sm font-bold text-white">Get {siteConfig.brandName} for Offline Use</h4>
             <p className="text-xs text-slate-300 leading-relaxed">
-              Install PDFXpert onto your PC, Mac, or phone to edit and convert PDFs without an internet connection.
+              Install {siteConfig.brandName} onto your PC, Mac, or phone to edit and convert PDFs without an internet connection.
             </p>
           </div>
         </div>

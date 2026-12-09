@@ -10,8 +10,8 @@ import FileUploader from '../../components/FileUploader';
 import * as pdfjsLib from 'pdfjs-dist';
 import toast from 'react-hot-toast';
 
-// Setup pdfjs worker
-pdfjsLib.GlobalWorkerOptions.workerSrc = `https://aistudiocdn.com/pdfjs-dist@4.8.69/build/pdf.worker.min.mjs`;
+// Setup self-hosted pdfjs worker
+pdfjsLib.GlobalWorkerOptions.workerSrc = `/assets/pdfjs/pdf.worker.min.mjs`;
 
 type CompareMode = 'slider' | 'diff-overlay' | 'side-by-side' | 'text-diff';
 

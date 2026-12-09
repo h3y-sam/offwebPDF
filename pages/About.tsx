@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Cpu, Code2, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { siteConfig } from '../utils/siteConfig';
 
 const About: React.FC = () => {
   return (
@@ -17,13 +18,13 @@ const About: React.FC = () => {
       <article className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-10 shadow-sm space-y-8">
         <header className="space-y-3 border-b border-slate-200 dark:border-slate-800 pb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-300 text-xs font-bold">
-            <ShieldCheck className="w-4 h-4" /> Private, Offline, No-Upload PDF Tools
+            <ShieldCheck className="w-4 h-4" /> {siteConfig.tagline}
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            About PDFXpert &amp; Why We Built an Offline PDF Suite
+            About {siteConfig.brandName} &amp; Why We Built an Offline PDF Suite
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            PDFXpert is an open, browser-native PDF and document toolkit created by developer <strong>h3y.sam</strong> to give everyday users, students, freelancers, and privacy-conscious teams a reliable alternative to upload-based PDF websites.
+            {siteConfig.brandName} is an open, browser-native PDF and document toolkit created by developer <strong>{siteConfig.authorName}</strong> to give everyday users, students, freelancers, and privacy-conscious teams a reliable alternative to upload-based PDF websites.
           </p>
         </header>
 
@@ -33,7 +34,7 @@ const About: React.FC = () => {
             Most popular PDF web utilities work by uploading your tax returns, employment contracts, ID scans, or medical paperwork to remote cloud servers, running command-line conversions in a data center, and asking you to trust automated deletion timers.
           </p>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            Modern web browsers no longer need a server to manipulate PDFs. Using client-side JavaScript, WebAssembly, HTML5 Canvas, and WebWorkers, PDFXpert runs PDF merging, splitting, compression, page organization, form creation, visual comparison, and passport photo tiling directly inside your browser&apos;s sandboxed memory.
+            Modern web browsers no longer need a server to manipulate PDFs. Using client-side JavaScript, WebAssembly, HTML5 Canvas, and WebWorkers, {siteConfig.brandName} runs PDF merging, splitting, compression, page organization, form creation, visual comparison, and passport photo tiling directly inside your browser&apos;s sandboxed memory.
           </p>
         </section>
 
@@ -65,7 +66,7 @@ const About: React.FC = () => {
           <div className="pt-2 flex flex-wrap gap-4 text-xs font-bold">
             <Link to="/how-it-works" className="text-rose-600 dark:text-rose-400 hover:underline">How It Works (DevTools Check) →</Link>
             <Link to="/privacy" className="text-rose-600 dark:text-rose-400 hover:underline">Privacy Policy →</Link>
-            <Link to="/contact" className="text-rose-600 dark:text-rose-400 hover:underline">Contact Support →</Link>
+            <Link to="/contact" className="text-rose-600 dark:text-rose-400 hover:underline">Contact {siteConfig.authorName} →</Link>
           </div>
         </section>
       </article>

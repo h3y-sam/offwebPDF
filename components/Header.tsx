@@ -15,6 +15,7 @@ import {
 import Logo from "./Logo";
 import { usePremium } from '../context/PremiumContext';
 import { usePwaInstall } from './InstallPwaBanner';
+import { siteConfig } from '../utils/siteConfig';
 
 export default function Header({
   darkMode,
@@ -85,7 +86,7 @@ export default function Header({
               <Logo className="w-10 h-10" />
             </div>
             <span className="text-xl font-bold text-slate-800 dark:text-white tracking-tight flex items-baseline">
-              PDF<span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-orange-500">Xpert</span>
+              {siteConfig.brandPrefix}<span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 to-orange-500">{siteConfig.brandSuffix}</span>
             </span>
           </Link>
 
@@ -107,7 +108,7 @@ export default function Header({
               <button
                 onClick={triggerInstall}
                 className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors border border-slate-200 dark:border-slate-700"
-                title="Install PDFXpert to Desktop / Home Screen"
+                title={`Install ${siteConfig.brandName} to Desktop / Home Screen`}
               >
                 <Download className="w-3.5 h-3.5 text-rose-500" />
                 <span>Install App</span>
@@ -170,7 +171,7 @@ export default function Header({
               >
                 <div className="flex items-center gap-2">
                   <Download className="w-4 h-4" />
-                  <span>Install PDFXpert PWA App</span>
+                  <span>Install {siteConfig.brandName} PWA App</span>
                 </div>
                 <span className="text-[11px] uppercase bg-rose-500 text-white px-2 py-0.5 rounded-full">Offline</span>
               </button>

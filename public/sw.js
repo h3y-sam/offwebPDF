@@ -1,5 +1,5 @@
-// PDFXpert Robust Service Worker v3
-const CACHE_NAME = 'pdfxpert-v3';
+// OffwebPDF Service Worker v5
+const CACHE_NAME = 'offwebpdf-v5';
 const OFFLINE_FALLBACK = '/index.html';
 
 const ASSETS_TO_PRECACHE = [
@@ -9,10 +9,17 @@ const ASSETS_TO_PRECACHE = [
   '/robots.txt',
   '/sitemap.xml',
   '/ai-catalog.json',
-  '/llms.txt'
+  '/llms.txt',
+  '/assets/pdfjs/pdf.worker.min.mjs',
+  '/assets/tesseract/worker.min.js',
+  '/assets/tesseract/tesseract-core-simd-lstm.wasm.js',
+  '/assets/tesseract/tesseract-core-simd-lstm.wasm',
+  '/assets/tesseract/tesseract-core-lstm.wasm.js',
+  '/assets/tesseract/tesseract-core-lstm.wasm',
+  '/assets/tesseract/lang/eng.traineddata.gz'
 ];
 
-// Install: Precache core shell and skip waiting immediately
+// Install: Precache core shell + self-hosted WASM/OCR assets
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
@@ -22,14 +29,13 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Activate: Delete ALL old caches (v1, v2) and claim clients
+// Activate: Delete old caches and claim clients
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((name) => {
           if (name !== CACHE_NAME) {
-            console.log('Cleaning old cache:', name);
             return caches.delete(name);
           }
         })
@@ -43,12 +49,28 @@ self.addEventListener('fetch', (event) => {
   const request = event.request;
   const url = new URL(request.url);
 
-  // 1. Only handle same-origin GET requests; let analytics, beacons & CDNs bypass safely
   if (request.method !== 'GET' || url.origin !== self.location.origin) {
     return;
   }
 
-  // 2. Network-First for JS chunks and CSS assets
+  // Cache-first for large immutable self-hosted Tesseract / PDF.js worker assets
+  if (url.pathname.startsWith('/assets/tesseract/') || url.pathname.startsWith('/assets/pdfjs/')) {
+    event.respondWith(
+      caches.match(request).then((cachedResponse) => {
+        if (cachedResponse) return cachedResponse;
+        return fetch(request).then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const responseToCache = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, responseToCache));
+          }
+          return networkResponse;
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-First for JS chunks and CSS assets
   if (url.pathname.endsWith('.js') || url.pathname.endsWith('.css') || url.pathname.includes('/assets/')) {
     event.respondWith(
       fetch(request)
@@ -59,14 +81,12 @@ self.addEventListener('fetch', (event) => {
           }
           return networkResponse;
         })
-        .catch(() => {
-          return caches.match(request);
-        })
+        .catch(() => caches.match(request))
     );
     return;
   }
 
-  // 3. Cache-First with immediate clone for other static assets
+  // Cache-First with fallback for navigation and other static assets
   event.respondWith(
     caches.match(request).then((cachedResponse) => {
       if (cachedResponse) {

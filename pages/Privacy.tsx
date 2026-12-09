@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Lock, Cpu, EyeOff, ArrowLeft } from 'lucide-react';
+import { siteConfig } from '../utils/siteConfig';
 
 const Privacy: React.FC = () => {
   return (
@@ -20,10 +21,10 @@ const Privacy: React.FC = () => {
             <ShieldCheck className="w-4 h-4" /> 100% Client-Side Document Handling
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            PDFXpert Privacy Policy &amp; Zero-Upload Guarantee
+            {siteConfig.brandName} Privacy Policy &amp; Zero-Upload Guarantee
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            PDFXpert processes every user document locally inside your web browser. Your PDFs, images, and extracted text never leave your device and are never transmitted to or stored on any PDFXpert server.
+            {siteConfig.brandName} processes every user document locally inside your web browser. Your PDFs, images, and extracted text never leave your device and are never transmitted to or stored on any {siteConfig.brandName} server.
           </p>
         </header>
 
@@ -38,9 +39,9 @@ const Privacy: React.FC = () => {
 
           <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 space-y-2">
             <Cpu className="w-5 h-5 text-emerald-500" />
-            <h2 className="font-bold text-slate-900 dark:text-white text-base">Static Assets &amp; OCR Downloads</h2>
+            <h2 className="font-bold text-slate-900 dark:text-white text-base">Self-Hosted Workers &amp; OCR</h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-              To run locally, your browser fetches static scripts, fonts, PDF.js worker files, and—only when you open OCR PDF—Tesseract&apos;s English language model. Your files themselves are never uploaded.
+              PDF.js workers and Tesseract WASM + English traineddata models are self-hosted on this domain under <code>/assets/</code> and cached locally for offline use—your files never leave your browser.
             </p>
           </div>
 

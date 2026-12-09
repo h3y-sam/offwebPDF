@@ -10,6 +10,7 @@ import { PDFDocument, rgb, degrees, StandardFonts } from 'pdf-lib';
 import JSZip from 'jszip';
 import toast from 'react-hot-toast';
 import { usePremium } from '../../context/PremiumContext';
+import { siteConfig } from '../../utils/siteConfig';
 
 type BulkActionType = 'compress' | 'protect' | 'watermark' | 'rotate' | 'strip-metadata';
 
@@ -25,7 +26,7 @@ interface ProcessedFileItem {
 }
 
 const BulkPDFTool: React.FC = () => {
-  const { isPro, openUpgradeModal, maxBulkFiles } = usePremium();
+  const { isPro, openUpgradeModal, bulkLimit } = usePremium();
   const [items, setItems] = useState<ProcessedFileItem[]>([]);
   const [selectedAction, setSelectedAction] = useState<BulkActionType>('compress');
   const [isProcessing, setIsProcessing] = useState<boolean>(false);
@@ -49,8 +50,8 @@ const BulkPDFTool: React.FC = () => {
       return;
     }
 
-    if (items.length + pdfFiles.length > maxBulkFiles) {
-      toast.error(`Free tier allows up to ${maxBulkFiles} files in bulk. Upgrade to Pro for unlimited files!`);
+    if (items.length + pdfFiles.length > bulkLimit) {
+      toast.error(`Community Edition allows up to ${bulkLimit} files per batch. Apply an offline Pro coupon for up to 100 files.`);
       if (!isPro) openUpgradeModal();
       return;
     }
@@ -116,8 +117,8 @@ const BulkPDFTool: React.FC = () => {
         if (selectedAction === 'compress') {
           // Flatten unnecessary objects & optimize stream structures
           pdfDoc.setTitle('');
-          pdfDoc.setAuthor('PDFXpert Optimized');
-          pdfDoc.setProducer('PDFXpert High-Efficiency Engine');
+          pdfDoc.setAuthor(`${siteConfig.brandName} Optimized`);
+          pdfDoc.setProducer(`${siteConfig.brandName} High-Efficiency Engine`);
         } else if (selectedAction === 'watermark') {
           const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
           const pages = pdfDoc.getPages();
@@ -193,7 +194,7 @@ const BulkPDFTool: React.FC = () => {
     const zipBlob = await zip.generateAsync({ type: 'blob' });
     const link = document.createElement('a');
     link.href = URL.createObjectURL(zipBlob);
-    link.download = `PDFXpert_Bulk_${selectedAction}_${doneItems.length}files.zip`;
+    link.download = `${siteConfig.brandName}_Bulk_${selectedAction}_${doneItems.length}files.zip`;
     link.click();
     toast.success('ZIP package downloaded successfully!');
   };

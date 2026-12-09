@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { FileText, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { siteConfig } from '../utils/siteConfig';
 
 const Terms: React.FC = () => {
   return (
@@ -20,7 +21,7 @@ const Terms: React.FC = () => {
             <FileText className="w-4 h-4" /> Terms of Service
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            PDFXpert Terms of Service &amp; Acceptable Use
+            {siteConfig.brandName} Terms of Service &amp; Acceptable Use
           </h1>
           <p className="text-xs text-slate-500 dark:text-slate-400 font-semibold">
             Last updated: December 9, 2026
@@ -30,14 +31,14 @@ const Terms: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">1. Client-Side Software Scope</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            PDFXpert provides browser-based document manipulation tools executed locally on your device. By accessing or using PDFXpert, you agree to these Terms of Service. Because documents are processed locally in your browser memory, you retain sole ownership, custody, and backup responsibility for your files.
+            {siteConfig.brandName} provides browser-based document manipulation tools executed locally on your device. By accessing or using {siteConfig.brandName}, you agree to these Terms of Service. Because documents are processed locally in your browser memory, you retain sole ownership, custody, and backup responsibility for your files.
           </p>
         </section>
 
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">2. Lawful &amp; Authorized Document Use</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            You agree to use tools such as Unlock PDF, Redact PDF, Sign PDF, and OCR PDF only on documents you own or are legally authorized to modify. You must not use PDFXpert to infringe intellectual property rights, forge signatures, or bypass unauthorized security controls.
+            You agree to use tools such as Unlock PDF, Redact PDF, Sign PDF, and OCR PDF only on documents you own or are legally authorized to modify. You must not use {siteConfig.brandName} to infringe intellectual property rights, forge signatures, or bypass unauthorized security controls.
           </p>
         </section>
 
@@ -51,7 +52,7 @@ const Terms: React.FC = () => {
         <section className="space-y-2">
           <h2 className="text-lg font-bold text-slate-900 dark:text-white">4. Disclaimer of Warranties &amp; Liability</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-            PDFXpert is provided &ldquo;as is&rdquo; without warranties of uninterrupted availability, fitness for a particular regulatory standard, or freedom from browser memory constraints on very large files. Always keep original backups of important documents prior to editing, repairing, or compressing.
+            {siteConfig.brandName} is provided &ldquo;as is&rdquo; without warranties of uninterrupted availability, fitness for a particular regulatory standard, or freedom from browser memory constraints on very large files. Always keep original backups of important documents prior to editing, repairing, or compressing.
           </p>
         </section>
 
@@ -65,7 +66,7 @@ const Terms: React.FC = () => {
         <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300">
           <ShieldCheck className="w-4 h-4 text-emerald-500" />
           <Link to="/privacy" className="hover:text-rose-500 underline">Privacy Policy</Link>
-          <Link to="/about" className="hover:text-rose-500 underline">About PDFXpert</Link>
+          <Link to="/about" className="hover:text-rose-500 underline">About {siteConfig.brandName}</Link>
         </div>
       </article>
     </div>

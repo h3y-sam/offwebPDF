@@ -15,6 +15,7 @@ import BlogPost from './pages/BlogPost';
 import NotFound from './pages/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
 import seoRoutes from './seoRoutes.json';
+import { formatSiteText } from './utils/siteConfig';
 
 // Lazy-Loaded Tools for Optimal First Contentful Paint & Mobile Performance
 const MergeTool = lazy(() => import('./pages/tools/MergeTool'));
@@ -96,22 +97,25 @@ const ScrollToTopAndMeta = () => {
     const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
     const lookupKey = ALIAS_CANONICAL_MAP[normalized] || normalized;
     const meta = (seoRoutes as Record<string, { title: string; description: string; canonical: string }>)[lookupKey] || seoRoutes['/'];
+    const title = formatSiteText(meta.title);
+    const description = formatSiteText(meta.description);
+    const canonical = formatSiteText(meta.canonical);
 
-    document.title = meta.title;
+    document.title = title;
 
     const setMeta = (selector: string, attr: string, value: string) => {
       const el = document.querySelector(selector);
       if (el) el.setAttribute(attr, value);
     };
 
-    setMeta('meta[name="description"]', 'content', meta.description);
-    setMeta('link[rel="canonical"]', 'href', meta.canonical);
-    setMeta('meta[property="og:title"]', 'content', meta.title);
-    setMeta('meta[property="og:description"]', 'content', meta.description);
-    setMeta('meta[property="og:url"]', 'content', meta.canonical);
-    setMeta('meta[name="twitter:title"]', 'content', meta.title);
-    setMeta('meta[name="twitter:description"]', 'content', meta.description);
-    setMeta('meta[name="twitter:url"]', 'content', meta.canonical);
+    setMeta('meta[name="description"]', 'content', description);
+    setMeta('link[rel="canonical"]', 'href', canonical);
+    setMeta('meta[property="og:title"]', 'content', title);
+    setMeta('meta[property="og:description"]', 'content', description);
+    setMeta('meta[property="og:url"]', 'content', canonical);
+    setMeta('meta[name="twitter:title"]', 'content', title);
+    setMeta('meta[name="twitter:description"]', 'content', description);
+    setMeta('meta[name="twitter:url"]', 'content', canonical);
   }, [pathname]);
   return null;
 };

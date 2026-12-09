@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Offline PDF Tools – Free &amp; Private | PDFXpert</title>
+    <title>Offline PDF Tools – Free &amp; Private | {{BRAND_NAME}}</title>
     <meta name="description" content="Free offline PDF tools in your browser. Merge, compress, edit, redact, compare, sign, and convert PDFs privately with zero cloud uploads." />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="author" content="PDFXpert" />
+    <meta name="author" content="{{BRAND_NAME}}" />
     <meta name="google-site-verification" content="qhCQ9XsKsByeOe3yo2rMZ7rIGhzUdiuN3aOkB" />
-    <link rel="canonical" href="https://pdfxpert.pages.dev/" />
+    <link rel="canonical" href="{{BASE_URL}}/" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pdfxpert.pages.dev/" />
-    <meta property="og:title" content="Offline PDF Tools – Free &amp; Private | PDFXpert" />
+    <meta property="og:url" content="{{BASE_URL}}/" />
+    <meta property="og:title" content="Offline PDF Tools – Free &amp; Private | {{BRAND_NAME}}" />
     <meta property="og:description" content="Free offline PDF tools in your browser. Merge, compress, edit, redact, compare, sign, and convert PDFs privately with zero cloud uploads." />
-    <meta property="og:image" content="https://pdfxpert.pages.dev/og-image.png" />
-    <meta property="og:site_name" content="PDFXpert" />
+    <meta property="og:image" content="{{BASE_URL}}/og-image.png" />
+    <meta property="og:site_name" content="{{BRAND_NAME}}" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://pdfxpert.pages.dev/" />
-    <meta name="twitter:title" content="Offline PDF Tools – Free &amp; Private | PDFXpert" />
+    <meta name="twitter:url" content="{{BASE_URL}}/" />
+    <meta name="twitter:title" content="Offline PDF Tools – Free &amp; Private | {{BRAND_NAME}}" />
     <meta name="twitter:description" content="Free offline PDF tools in your browser. Merge, compress, edit, redact, compare, sign, and convert PDFs privately with zero cloud uploads." />
-    <meta name="twitter:image" content="https://pdfxpert.pages.dev/og-image.png" />
+    <meta name="twitter:image" content="{{BASE_URL}}/og-image.png" />
 
     <!-- Schema.org JSON-LD Structured Data -->
     <script type="application/ld+json">
@@ -32,19 +32,24 @@
       "@graph": [
         {
           "@type": "Organization",
-          "name": "PDFXpert",
-          "url": "https://pdfxpert.pages.dev/",
-          "logo": "https://pdfxpert.pages.dev/og-image.png"
+          "@id": "{{BASE_URL}}/#organization",
+          "name": "{{BRAND_NAME}}",
+          "url": "{{BASE_URL}}/",
+          "logo": "{{BASE_URL}}/og-image.png",
+          "founder": {
+            "@type": "Person",
+            "name": "{{AUTHOR_NAME}}"
+          }
         },
         {
           "@type": "WebSite",
-          "name": "PDFXpert",
-          "url": "https://pdfxpert.pages.dev/"
+          "name": "{{BRAND_NAME}}",
+          "url": "{{BASE_URL}}/"
         },
         {
           "@type": "WebApplication",
-          "name": "PDFXpert Offline PDF Suite",
-          "url": "https://pdfxpert.pages.dev/",
+          "name": "{{BRAND_NAME}} Offline PDF Suite",
+          "url": "{{BASE_URL}}/",
           "description": "Private, offline client-side suite of PDF tools including merge, compress, split, redact, compare, form builder, passport photo maker, and format conversions.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Any (browser)",
@@ -72,7 +77,7 @@
     <meta name="theme-color" content="#f43f5e" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="PDFXpert" />
+    <meta name="apple-mobile-web-app-title" content="{{BRAND_NAME}}" />
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23F43F5E'/%3E%3Cpath d='M48 56c0-4.4 3.6-8 8-8h48l40 40v56c0 4.4-3.6 8-8 8H56c-4.4 0-8-3.6-8-8V56z' fill='white' fill-opacity='.2'/%3E%3Cpath d='M104 48v40h40l-40-40z' fill='white' fill-opacity='.4'/%3E%3Cpath d='M72 72l48 48M120 72L72 120' stroke='white' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E" />
 
     <!-- Legacy Hash URL Redirect to Clean BrowserRouter Paths -->
@@ -90,7 +95,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
 
-    <!-- Custom Favicon (New PDFXpert Icon) -->
+    <!-- Custom Favicon ({{BRAND_NAME}} Icon) -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='url(%23g)'/%3E%3Cpath d='M10 12c0-1.1.9-2 2-2h10l8 8v10c0 1.1-.9 2-2 2H12c-1.1 0-2-.9-2-2V12z' fill='white' fill-opacity='.2'/%3E%3Cpath d='M22 10v8h8l-8-8z' fill='white' fill-opacity='.4'/%3E%3Cpath d='M15 15l10 10M25 15L15 25' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='40' y2='40' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%23F43F5E'/%3E%3Cstop offset='1' stop-color='%23FB923C'/%3E%3C/linearGradient%3E%3C/defs%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -206,7 +211,7 @@
     <!-- PRERENDER_ROOT_START -->
     <div id="root">
       <header class="max-w-7xl mx-auto px-4 py-5 flex items-center justify-between border-b border-slate-200">
-        <a href="/" class="text-xl font-bold text-slate-900">PDFXpert</a>
+        <a href="/" class="text-xl font-bold text-slate-900">{{BRAND_NAME}}</a>
         <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
           <a href="/tools">All PDF Tools</a>
           <a href="/tools/merge">Merge PDF</a>
@@ -221,13 +226,13 @@
       </header>
       <main class="max-w-5xl mx-auto px-4 py-12 space-y-10">
         <section class="text-center space-y-4">
-          <p class="text-xs font-bold uppercase tracking-wider text-rose-600">Private, Offline, No-Upload PDF Tools</p>
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-600">{{TAGLINE}}</p>
           <h1 class="text-4xl font-black text-slate-900">Free Offline PDF Tools: Merge, Compress, Edit &amp; Sign PDFs in Your Browser</h1>
           <p class="text-base text-slate-700 max-w-2xl mx-auto">
-            PDFXpert provides over 40 browser-based PDF tools that process documents locally on your device using WebAssembly and WebWorkers without uploading your files to remote servers.
+            {{BRAND_NAME}} provides over 40 browser-based PDF tools that process documents locally on your device using WebAssembly and WebWorkers without uploading your files to remote servers.
           </p>
           <p class="text-sm text-slate-600 max-w-2xl mx-auto">
-            You can verify our zero-upload claim yourself in Browser DevTools Network inspection, or install PDFXpert as an offline Progressive Web App to merge, compress, compare, redact, and convert PDFs even without an active internet connection.
+            You can verify our zero-upload claim yourself in Browser DevTools Network inspection, or install {{BRAND_NAME}} as an offline Progressive Web App to merge, compress, compare, redact, and convert PDFs even without an active internet connection.
           </p>
         </section>
 
@@ -242,14 +247,14 @@
             <li><a href="/tools/compress" class="font-bold text-rose-600">Compress PDF</a> — Reduce PDF file size locally with configurable quality controls for email and web sharing.</li>
             <li><a href="/tools/edit-pdf" class="font-bold text-rose-600">Edit PDF</a> — Add text, images, annotations, shapes, and redactions directly in your browser.</li>
             <li><a href="/tools/sign-pdf" class="font-bold text-rose-600">Sign PDF</a> — Draw, type, or upload handwritten electronic signatures and place them on contracts.</li>
-            <li><a href="/tools/ocr" class="font-bold text-rose-600">OCR PDF</a> — Extract searchable text from scanned documents and images using neural WebAssembly OCR.</li>
+            <li><a href="/tools/ocr" class="font-bold text-rose-600">OCR PDF</a> — Extract searchable text from scanned documents and images using self-hosted Tesseract WebAssembly OCR.</li>
             <li><a href="/tools/form-builder" class="font-bold text-rose-600">Fillable Form Builder</a> — Design interactive AcroForm PDFs with text boxes, checkboxes, dropdowns, and signature fields.</li>
-            <li><a href="/tools/bulk-pdf" class="font-bold text-rose-600">Batch PDF Automation</a> — Bulk compress, watermark, and rotate up to dozens of PDF files and export as a ZIP package.</li>
+            <li><a href="/tools/bulk-pdf" class="font-bold text-rose-600">Batch PDF Automation</a> — Bulk compress, watermark, and rotate up to 10 PDFs free (100+ with coupon) and export as a ZIP package.</li>
             <li><a href="/tools/passport-photo-maker" class="font-bold text-rose-600">Passport Photo Sheet Maker</a> — Tile standard passport and visa photos onto printable A4 or 4x6 sheets with cut guides.</li>
-            <li><a href="/tools/chat-pdf" class="font-bold text-rose-600">AI PDF Chat</a> — Ask questions and explore long documents with local semantic search and Q&amp;A.</li>
-            <li><a href="/tools/ai-assistant" class="font-bold text-rose-600">AI PDF Assistant</a> — Analyze, study, and synthesize key takeaways across uploaded PDFs privately.</li>
-            <li><a href="/tools/summarize-pdf" class="font-bold text-rose-600">AI PDF Summarizer</a> — Generate concise summaries and bulleted highlights from lengthy reports.</li>
-            <li><a href="/tools/translate-pdf" class="font-bold text-rose-600">AI PDF Translator</a> — Extract and translate multilingual document passages inside your browser.</li>
+            <li><a href="/tools/chat-pdf" class="font-bold text-rose-600">PDF Keyword Q&amp;A &amp; Search</a> — Search long documents locally in browser memory using keyword matching.</li>
+            <li><a href="/tools/ai-assistant" class="font-bold text-rose-600">Local PDF Text Analyzer</a> — Extract passages, study prompts, and key sentences across PDFs privately.</li>
+            <li><a href="/tools/summarize-pdf" class="font-bold text-rose-600">PDF Sentence Summarizer</a> — Extract concise bulleted sentences from lengthy reports offline.</li>
+            <li><a href="/tools/translate-pdf" class="font-bold text-rose-600">PDF Text Preview</a> — Inspect and extract document text snippets locally inside your browser.</li>
             <li><a href="/tools/scan" class="font-bold text-rose-600">Camera Document Scanner</a> — Capture paper documents via webcam or phone camera and save clean multi-page PDFs.</li>
             <li><a href="/tools/pdf-reader" class="font-bold text-rose-600">PDF Reader</a> — Open, inspect, search, and read PDF documents offline with fast page thumbnails.</li>
             <li><a href="/tools/pdf-converter" class="font-bold text-rose-600">Universal PDF Converter</a> — Convert between PDF, Word, Excel, PowerPoint, JPG, PNG, HTML, and plain text.</li>
@@ -277,9 +282,9 @@
         </section>
 
         <section class="space-y-3 border-t border-slate-200 pt-8">
-          <h2 class="text-xl font-bold text-slate-900">Why PDFXpert vs Cloud PDF Sites &amp; How to Verify Offline Mode</h2>
+          <h2 class="text-xl font-bold text-slate-900">Why {{BRAND_NAME}} vs Cloud PDF Sites &amp; How to Verify Offline Mode</h2>
           <p class="text-sm text-slate-600">
-            Traditional online PDF websites transmit your files to remote cloud servers, queue jobs, and require trusting third-party retention policies. PDFXpert keeps your PDFs in local browser memory. Open Browser DevTools (Network tab) before dropping a file into any tool—you will see zero document POST uploads. Learn full details on our <a href="/how-it-works" class="text-rose-600 underline">How It Works</a>, <a href="/about" class="text-rose-600 underline">About</a>, <a href="/privacy" class="text-rose-600 underline">Privacy Policy</a>, <a href="/terms" class="text-rose-600 underline">Terms of Service</a>, and <a href="/blog" class="text-rose-600 underline">Guides &amp; Blog</a> pages.
+            Traditional online PDF websites transmit your files to remote cloud servers, queue jobs, and require trusting third-party retention policies. {{BRAND_NAME}} keeps your PDFs in local browser memory. Open Browser DevTools (Network tab) before dropping a file into any tool—you will see zero document POST uploads. Learn full details on our <a href="/how-it-works" class="text-rose-600 underline">How It Works</a>, <a href="/about" class="text-rose-600 underline">About</a>, <a href="/privacy" class="text-rose-600 underline">Privacy Policy</a>, <a href="/terms" class="text-rose-600 underline">Terms of Service</a>, and <a href="/blog" class="text-rose-600 underline">Guides &amp; Blog</a> pages.
           </p>
         </section>
       </main>
@@ -291,7 +296,7 @@
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('/sw.js')
-            .then((reg) => console.log('PDFXpert PWA Service Worker Registered', reg))
+            .then((reg) => console.log('{{BRAND_NAME}} PWA Service Worker Registered', reg))
             .catch((err) => console.warn('PWA SW registration failed:', err));
         });
       }

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ShieldCheck, Cpu, WifiOff, Eye, Terminal, AlertTriangle, ArrowLeft } from 'lucide-react';
+import { siteConfig } from '../utils/siteConfig';
 
 const HowItWorks: React.FC = () => {
   return (
@@ -20,10 +21,10 @@ const HowItWorks: React.FC = () => {
             <Cpu className="w-4 h-4" /> Technical Verification &amp; Architecture
           </div>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            How PDFXpert Works Offline &amp; How to Verify Zero Uploads
+            How {siteConfig.brandName} Works Offline &amp; How to Verify Zero Uploads
           </h1>
           <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            Don&apos;t take any website&apos;s privacy claim on faith. Here is the exact technical architecture powering PDFXpert, how to verify in Browser DevTools that zero files leave your device, and a complete audit of every external request the app can make.
+            Don&apos;t take any website&apos;s privacy claim on faith. Here is the exact technical architecture powering {siteConfig.brandName}, how to verify in Browser DevTools that zero files leave your device, and a complete audit of every external request the app can make.
           </p>
         </header>
 
@@ -69,11 +70,10 @@ const HowItWorks: React.FC = () => {
             A credible privacy guarantee requires stating both what stays local and what static assets the browser fetches:
           </p>
           <ul className="list-disc pl-5 space-y-2 text-sm text-amber-900/90 dark:text-amber-100/90 leading-relaxed">
-            <li><strong>User documents never leave your device:</strong> No PDF, image, password, signature, or text extracted from your document is sent to any PDFXpert server or third-party AI API.</li>
-            <li><strong>Static code &amp; font assets:</strong> When loading pages online, your browser downloads static UI scripts, Tailwind styling, Google Fonts, and the <code>pdf.worker.min.mjs</code> worker bundle from CDNs so the code can execute locally.</li>
-            <li><strong>OCR language model download (first OCR run only):</strong> The <Link to="/tools/ocr" className="underline font-semibold">OCR PDF</Link> tool uses <code>Tesseract.js</code>, which downloads its WebAssembly core and English traineddata model (<code>eng.traineddata</code>) from CDN on first use, then recognizes text locally inside your browser without uploading your scanned pages.</li>
-            <li><strong>AI PDF Chat, Summarize &amp; Translate tools:</strong> The <Link to="/tools/chat-pdf" className="underline font-semibold">AI PDF Chat</Link> and <Link to="/tools/summarize-pdf" className="underline font-semibold">AI PDF Summarizer</Link> run deterministic local text extraction and keyword/sentence scoring inside your browser—no external OpenAI or Gemini API calls are made, and translation mode runs as a local client-side simulation rather than a remote translation API.</li>
-            <li><strong>Visual Redaction boxes:</strong> Drawing black boxes in <Link to="/tools/redact-pdf" className="underline font-semibold">Redact PDF</Link> adds opaque rectangle overlays on top of PDF content. If your PDF contains selectable vector text underneath and requires irreversible compliance redaction, rasterize/flatten the exported PDF (for example via PDF to JPG → JPG to PDF or Compress PDF raster mode).</li>
+            <li><strong>User documents never leave your device:</strong> No PDF, image, password, signature, or text extracted from your document is sent to any {siteConfig.brandName} server or third-party AI API.</li>
+            <li><strong>Self-hosted PDF &amp; OCR workers:</strong> Both <code>pdf.worker.min.mjs</code> and the Tesseract OCR WASM core + English language model (<code>eng.traineddata.gz</code>) are self-hosted under <code>/assets/</code> and cached by the Service Worker, so OCR and PDF rendering make zero external CDN requests.</li>
+            <li><strong>Local PDF Keyword Q&amp;A, Summarizer &amp; Text Preview:</strong> The <Link to="/tools/chat-pdf" className="underline font-semibold">PDF Keyword Q&amp;A</Link> and <Link to="/tools/summarize-pdf" className="underline font-semibold">Sentence Summarizer</Link> tools perform deterministic local text extraction and keyword/sentence matching inside your browser—no external OpenAI or Gemini API calls are made, and Text Preview extracts a local snippet without calling a remote translation API.</li>
+            <li><strong>True Rasterized Redaction (Default):</strong> In <Link to="/tools/redact-pdf" className="underline font-semibold">Redact PDF</Link>, rasterizing pages with redaction boxes burned in is enabled by default so masked text is permanently converted to flat pixels and cannot be copied or searched.</li>
           </ul>
         </section>
 

@@ -16,7 +16,7 @@
       "Bundle employee badge and school ID portraits onto standardized A4 sheets for batch office printing."
     ],
     "limitsAndTips": "All rendering runs via HTML5 Canvas at high print DPI inside your browser memory, so very large 40+ MP RAW/JPEG photos from DSLR cameras may take a second to scale. Export at 100% actual size (disable 'Fit to Page' in your printer dialog) so exact millimeter or inch dimensions stay compliant. Free tier exports cleanly; batch studio options are available directly in the workspace.",
-    "offlineVsCloud": "Cloud passport photo generators ask you to upload high-resolution biometric face photos to third-party servers, often storing selfies for model training or watermarking downloads until you pay. PDFXpert crops, color-adjusts, and tiles your biometric portrait locally in RAM—nothing is uploaded, and you can verify zero network uploads in Browser DevTools.",
+    "offlineVsCloud": "Cloud passport photo generators ask you to upload high-resolution biometric face photos to third-party servers, often storing selfies for model training or watermarking downloads until you pay. {{BRAND_NAME}} crops, color-adjusts, and tiles your biometric portrait locally in RAM—nothing is uploaded, and you can verify zero network uploads in Browser DevTools.",
     "faqs": [
       {
         "q": "How many passport photos fit on a 4x6 or A4 sheet?",
@@ -32,11 +32,11 @@
       },
       {
         "q": "Does this tool automatically remove photo backgrounds?",
-        "a": "PDFXpert provides crop, zoom, rotation, brightness, and contrast tools locally so you keep natural skin tones and sharp edges without uploading photos to cloud background-removal APIs."
+        "a": "{{BRAND_NAME}} provides crop, zoom, rotation, brightness, and contrast tools locally so you keep natural skin tones and sharp edges without uploading photos to cloud background-removal APIs."
       },
       {
         "q": "Can I use it offline when traveling?",
-        "a": "Yes. Once loaded, PDFXpert caches its app shell via a Service Worker so you can prepare passport sheets even in airplane mode."
+        "a": "Yes. Once loaded, {{BRAND_NAME}} caches its app shell via a Service Worker so you can prepare passport sheets even in airplane mode."
       }
     ],
     "relatedTools": [
@@ -55,7 +55,7 @@
     "howToTitle": "How to Merge PDF Files Without Uploading",
     "steps": [
       "Click the dropzone or drag and drop two or more PDF files from your computer, phone, or tablet.",
-      "Wait a moment while PDFXpert generates local page thumbnails for each file inside browser memory.",
+      "Wait a moment while {{BRAND_NAME}} generates local page thumbnails for each file inside browser memory.",
       "Drag and drop file cards into your desired sequence and rotate any sideways PDF 90, 180, or 270 degrees if needed.",
       "Enter a clean output filename for your combined document (default: merged_document.pdf).",
       "Click Merge PDFs to assemble every page vector-cleanly using pdf-lib, then click Download to save the result straight from RAM."
@@ -66,8 +66,8 @@
       "Assemble signed contract addendums, NDAs, and exhibits in legal discovery order without cloud exposure.",
       "Join lecture slides, homework sheets, and lab reports before submitting to an academic portal."
     ],
-    "limitsAndTips": "Free mode supports merging up to the session bulk limit simultaneously, and Pro unlocks unlimited batch files. Because merging runs inside your browser's memory heap, combining several 100 MB+ image-heavy PDFs works best on desktop browsers with at least 4 GB RAM. Password-encrypted PDFs must be unlocked first using the Unlock PDF tool before merging. Bookmark trees and hyperlinks inside individual pages remain intact during vector page copying, and you can reorder individual pages afterward with Reorder PDF Pages.",
-    "offlineVsCloud": "Cloud PDF mergers require uploading every confidential page over your internet connection, waiting in server queues, and trusting unknown retention policies. Even services claiming automatic one-hour deletion still store copies on remote disks and log request metadata. PDFXpert copies PDF page trees locally using pdf-lib in JavaScript—preserving sharp vector fonts, hyperlinks, and crisp vector graphics with zero network transmission and instant local blob download.",
+    "limitsAndTips": "Community Edition supports merging up to 10 PDFs per batch, while an optional offline Pro coupon raises the limit to 100 files (500 for Enterprise). Because merging runs inside your browser's memory heap, combining several 100 MB+ image-heavy PDFs works best on desktop browsers with at least 4 GB RAM. Password-encrypted PDFs must be unlocked first using the Unlock PDF tool before merging. Bookmark trees and hyperlinks inside individual pages remain intact during vector page copying, and you can reorder individual pages afterward with Reorder PDF Pages.",
+    "offlineVsCloud": "Cloud PDF mergers require uploading every confidential page over your internet connection, waiting in server queues, and trusting unknown retention policies. Even services claiming automatic one-hour deletion still store copies on remote disks and log request metadata. {{BRAND_NAME}} copies PDF page trees locally using pdf-lib in JavaScript—preserving sharp vector fonts, hyperlinks, and crisp vector graphics with zero network transmission and instant local blob download.",
     "faqs": [
       {
         "q": "Is it safe to merge confidential contracts or bank statements here?",
@@ -75,7 +75,7 @@
       },
       {
         "q": "Does merging reduce PDF text or image quality?",
-        "a": "No. PDFXpert copies original vector pages and embedded images directly using pdf-lib without re-encoding or compressing your content."
+        "a": "No. {{BRAND_NAME}} copies original vector pages and embedded images directly using pdf-lib without re-encoding or compressing your content."
       },
       {
         "q": "Can I rotate or reorder pages before merging?",
@@ -87,7 +87,7 @@
       },
       {
         "q": "Can I merge PDFs without an internet connection?",
-        "a": "Yes. Once PDFXpert is cached by your browser's Service Worker, Merge PDF works completely offline."
+        "a": "Yes. Once {{BRAND_NAME}} is cached by your browser's Service Worker, Merge PDF works completely offline."
       }
     ],
     "relatedTools": [
@@ -117,12 +117,12 @@
       "Batch-reduce dozens of archived PDF statements into a compact ZIP package for local backup.",
       "Minimize mobile data usage when sharing signed paperwork over cellular connections."
     ],
-    "limitsAndTips": "PDFXpert's compressor rasterizes pages at calibrated quality levels to guarantee dramatic byte reductions on scan-heavy and image-rich PDFs. If your PDF is already pure tiny vector text (for example 40 KB), aggressive rasterization may not shrink it further—always compare the reported output size against your original file before downloading. For multi-page scans hitting strict 100 KB or 1 MB portal limits, remove blank pages first with Delete Pages, then adjust the compression slider until the output fits comfortably.",
-    "offlineVsCloud": "Cloud compression services transmit full unencrypted documents to remote servers just to run Ghostscript or ImageMagick on someone else's CPU, often throttling free users to two files per hour. PDFXpert runs canvas compression locally on your own hardware, keeping private tax forms, passport copies, and medical scans completely off external servers while giving you real-time byte-savings visibility.",
+    "limitsAndTips": "{{BRAND_NAME}}'s compressor rasterizes pages at calibrated quality levels to guarantee dramatic byte reductions on scan-heavy and image-rich PDFs. If your PDF is already pure tiny vector text (for example 40 KB), aggressive rasterization may not shrink it further—always compare the reported output size against your original file before downloading. For multi-page scans hitting strict 100 KB or 1 MB portal limits, remove blank pages first with Delete Pages, then adjust the compression slider until the output fits comfortably.",
+    "offlineVsCloud": "Cloud compression services transmit full unencrypted documents to remote servers just to run Ghostscript or ImageMagick on someone else's CPU, often throttling free users to two files per hour. {{BRAND_NAME}} runs canvas compression locally on your own hardware, keeping private tax forms, passport copies, and medical scans completely off external servers while giving you real-time byte-savings visibility.",
     "faqs": [
       {
         "q": "How can I compress a PDF under 1 MB or 200 KB?",
-        "a": "Lower the quality slider toward strong compression. Because scanned PDFs store large embedded bitmap images, reducing JPEG quality and resolution inside PDFXpert typically cuts file size by 60% to 85%."
+        "a": "Lower the quality slider toward strong compression. Because scanned PDFs store large embedded bitmap images, reducing JPEG quality and resolution inside {{BRAND_NAME}} typically cuts file size by 60% to 85%."
       },
       {
         "q": "Does compressing a PDF make text blurry?",
@@ -130,7 +130,7 @@
       },
       {
         "q": "Can I compress multiple PDF files at once?",
-        "a": "Yes. Select multiple PDFs and PDFXpert compresses each one locally and bundles them into a downloadable ZIP file."
+        "a": "Yes. Select multiple PDFs and {{BRAND_NAME}} compresses each one locally and bundles them into a downloadable ZIP file."
       },
       {
         "q": "Why did a 50 KB text PDF barely shrink?",
@@ -153,14 +153,14 @@
     ]
   },
   "/tools/redact-pdf": {
-    "intro": "Mask confidential names, account numbers, SSNs, and private clauses inside PDF documents directly in your browser. Understand exactly how visual redaction overlays work and how to flatten pages when irreversible text removal is required.",
+    "intro": "Mask confidential names, account numbers, SSNs, and private clauses inside PDF documents directly in your browser. True Rasterized Redaction is enabled by default so masked pages are converted to flat pixels and underlying text is permanently removed.",
     "howToTitle": "How to Redact a PDF Offline Safely",
     "steps": [
       "Drop the PDF document you need to mask into the Redact PDF editor.",
       "Navigate to the page containing sensitive information—the Redact Box tool is pre-selected automatically.",
       "Click and drag black redaction rectangles cleanly over confidential names, ID numbers, signatures, or financial figures.",
-      "Review every page thumbnail and adjust or delete any misaligned boxes before exporting.",
-      "Click Save & Download PDF. For legal or compliance documents containing selectable vector text underneath, run the exported file through PDF to JPG and JPG to PDF (or Compress PDF raster mode) so no hidden text layer remains."
+      "Keep 'True Redaction (Rasterize & burn in)' enabled (on by default) so pages containing boxes are flattened to images with zero selectable text left underneath.",
+      "Click Save & Download PDF and verify with Ctrl+A copy-paste in your PDF viewer that redacted text is unsearchable and gone."
     ],
     "useCases": [
       "Hide Social Security numbers, bank routing details, and home addresses on proof-of-income PDFs for rental applications.",
@@ -168,28 +168,28 @@
       "Obscure sensitive medical record identifiers before emailing lab summaries.",
       "Prepare public records or HR exhibits cleanly on an air-gapped or offline workstation."
     ],
-    "limitsAndTips": "Important technical honesty: drawing a black rectangle on top of a vector PDF page hides the content visually in viewers, just like placing opaque ink over paper, but selectable text objects can still exist underneath in the raw PDF content stream. Whenever true irreversible redaction is required against copy-paste or text extraction, always rasterize the redacted PDF (for instance via PDF to JPG followed by JPG to PDF) and verify that text can no longer be highlighted.",
-    "offlineVsCloud": "Uploading an unredacted document containing your SSN, passport number, or trade secrets to an online redaction server exposes the exact unmasked data you are trying to protect. PDFXpert keeps the unredacted original strictly inside local browser memory.",
+    "limitsAndTips": "When True Redaction mode is enabled (default on Redact PDF), any page containing edits is rendered at 2x resolution onto an HTML5 Canvas with redaction boxes burned into the bitmap and saved as a flattened image PDF. As a result, text on redacted pages becomes unsearchable and cannot be copied or extracted. If you specifically want lightweight vector overlays instead, uncheck the rasterize toggle before saving.",
+    "offlineVsCloud": "Uploading an unredacted document containing your SSN, passport number, or trade secrets to an online redaction server exposes the exact unmasked data you are trying to protect. {{BRAND_NAME}} keeps the unredacted original strictly inside local browser memory.",
     "faqs": [
       {
-        "q": "Does drawing a black box remove underlying selectable text automatically?",
-        "a": "In standard vector PDF overlay editing, a black rectangle covers content visually without scrubbing underlying text operators. For irreversible removal where nobody can copy-paste text from under the box, convert the redacted PDF to images and back to PDF using PDF to JPG and JPG to PDF."
+        "q": "Does Redact PDF remove underlying selectable text?",
+        "a": "Yes, when True Redaction (rasterize & burn in) is enabled—which is the default on Redact PDF. Masked pages are flattened into bitmap images so hidden text is permanently destroyed and unsearchable."
       },
       {
-        "q": "How can I test if my redaction actually removed hidden text?",
-        "a": "Open the finished PDF in your browser or Adobe Reader, press Ctrl+A / Cmd+A to select all text, copy, and paste into Notepad. If the redacted words do not appear, the text has been flattened away."
+        "q": "Why does text on redacted pages become unsearchable?",
+        "a": "To guarantee that nobody can copy-paste text from underneath black boxes, rasterizing converts the entire masked page into pixels, removing the selectable vector text layer."
       },
       {
-        "q": "Is the unredacted PDF uploaded to PDFXpert servers?",
-        "a": "No. Editing happens entirely in browser memory on your computer or phone."
+        "q": "How can I double-check that my redaction actually removed hidden text?",
+        "a": "Open the finished PDF in your browser or Adobe Reader, press Ctrl+A / Cmd+A to select all text, copy, and paste into Notepad. Nothing on rasterized pages can be selected."
       },
       {
-        "q": "Can I also add text or signatures after redacting?",
+        "q": "Is the unredacted PDF uploaded to {{BRAND_NAME}} servers?",
+        "a": "No. Editing and rasterization happen entirely in browser memory on your computer or phone."
+      },
+      {
+        "q": "Can I also add text or signatures while redacting?",
         "a": "Yes. Switch to the Add Text, Draw, or Signature buttons in the same toolbar before exporting."
-      },
-      {
-        "q": "What if my original PDF is already a scanned image?",
-        "a": "Scanned PDFs have no underlying text layer (unless OCR'd), so opaque redaction boxes combined with rasterization leave zero text data behind."
       }
     ],
     "relatedTools": [
@@ -208,7 +208,7 @@
     "howToTitle": "How to Compare Two PDF Files Free Offline",
     "steps": [
       "Upload your original PDF version into the first slot and your revised PDF into the second slot.",
-      "Wait for PDFXpert to render matching pages locally using PDF.js inside your browser.",
+      "Wait for {{BRAND_NAME}} to render matching pages locally using PDF.js inside your browser.",
       "Choose between Side-by-Side view, interactive Overlay/Slider inspection, or Visual Diff highlighting.",
       "Step through pages sequentially to inspect pixel differences, moved paragraphs, altered figures, or missing signatures.",
       "Verify every revision privately without sending contract drafts to third-party diff servers."
@@ -220,11 +220,11 @@
       "Check translated or reformatted reports against the original master PDF layout."
     ],
     "limitsAndTips": "Visual diff compares rendered page bitmaps pixel-for-pixel, so minor page-size or margin shifts between two exports can highlight large areas even if wording is identical. Align page dimensions or use Side-by-Side mode when comparing exports created by different word processors. Large 100+ page documents are compared page-by-page to keep browser RAM usage smooth across Chrome, Edge, Firefox, and Safari. Always inspect critical contract signature blocks at full zoom before signing.",
-    "offlineVsCloud": "Contract drafts, employment offers, and M&A term sheets are among the highest-risk documents to upload to public diff websites because two sensitive versions are transmitted at once. PDFXpert renders both PDFs locally on HTML5 Canvas inside browser memory—keeping proprietary clauses, pricing tables, and legal redlines completely off external networks while delivering instant page-by-page comparison.",
+    "offlineVsCloud": "Contract drafts, employment offers, and M&A term sheets are among the highest-risk documents to upload to public diff websites because two sensitive versions are transmitted at once. {{BRAND_NAME}} renders both PDFs locally on HTML5 Canvas inside browser memory—keeping proprietary clauses, pricing tables, and legal redlines completely off external networks while delivering instant page-by-page comparison.",
     "faqs": [
       {
         "q": "Can I compare two scanned PDFs that don't have selectable text?",
-        "a": "Yes. Because PDFXpert performs pixel-level visual rendering comparison, it works on both vector text PDFs and scanned image PDFs."
+        "a": "Yes. Because {{BRAND_NAME}} performs pixel-level visual rendering comparison, it works on both vector text PDFs and scanned image PDFs."
       },
       {
         "q": "Are either of my two contract PDFs uploaded?",
@@ -271,11 +271,11 @@
       "Add structured signature and date boxes to vendor agreements before sending them out."
     ],
     "limitsAndTips": "Generated AcroForm fields follow standard PDF interactive specifications compatible with Chrome, Edge, Firefox, macOS Preview, and Adobe Acrobat Reader. Keep field names unique if you plan to export or parse submitted form data programmatically later. Very dense multi-page forms perform best on desktop displays where precise drag positioning is easier. Once a recipient fills out the exported PDF, you can lock answers permanently using Flatten PDF.",
-    "offlineVsCloud": "Desktop PDF form editors charge steep monthly licenses, while online form builders require uploading internal company templates, HR onboarding packets, and client agreements to remote servers. PDFXpert builds genuine interactive AcroForm fields locally in JavaScript with zero subscription fees, zero watermarks, and zero cloud uploads.",
+    "offlineVsCloud": "Desktop PDF form editors charge steep monthly licenses, while online form builders require uploading internal company templates, HR onboarding packets, and client agreements to remote servers. {{BRAND_NAME}} builds genuine interactive AcroForm fields locally in JavaScript with zero subscription fees, zero watermarks, and zero cloud uploads.",
     "faqs": [
       {
         "q": "Will people be able to type into the PDF in Chrome or Adobe Reader?",
-        "a": "Yes. PDFXpert generates native PDF AcroForm widgets, not fake visual rectangles, so recipients can click, type, check boxes, and save filled values in standard PDF viewers."
+        "a": "Yes. {{BRAND_NAME}} generates native PDF AcroForm widgets, not fake visual rectangles, so recipients can click, type, check boxes, and save filled values in standard PDF viewers."
       },
       {
         "q": "Do I need Adobe Acrobat Pro to create a fillable PDF?",
@@ -302,53 +302,53 @@
     ],
     "relatedGuides": [
       { "to": "/blog/offline-pdf-tools-without-internet", "label": "Offline PDF Tools That Work Without Internet" },
-      { "to": "/how-it-works", "label": "How PDFXpert Works Locally" }
+      { "to": "/how-it-works", "label": "How {{BRAND_NAME}} Works Locally" }
     ]
   },
   "/tools/chat-pdf": {
-    "intro": "Search, summarize, and ask questions about your PDF documents directly inside browser memory with zero remote LLM API calls. Built with transparent local text extraction and semantic keyword matching so confidential documents never leave your computer.",
-    "howToTitle": "How to Chat With a PDF Privately Offline",
+    "intro": "Search PDF text by keyword, extract matching sentences, and generate basic study prompts directly inside browser memory with zero remote API calls. Built with deterministic local text extraction and keyword matching so confidential documents never leave your computer.",
+    "howToTitle": "How to Search & Summarize a PDF Locally Offline",
     "steps": [
-      "Drop a text-based PDF (report, manual, contract, or study packet) into the Chat with PDF workspace.",
-      "PDFXpert extracts and indexes every page's text locally inside your browser using PDF.js—no external server sees your document.",
-      "Type specific questions in the Chat tab to surface the highest-matching clauses, paragraphs, and facts from your file.",
-      "Switch to Summarize mode for concise, detailed, or bullet-point takeaways extracted straight from document sentences.",
-      "Use Quiz/Questions mode to generate study flashcards or review prompts locally from key sections."
+      "Drop a text-based PDF (report, manual, contract, or study packet) into the Local PDF Search workspace.",
+      "{{BRAND_NAME}} extracts and indexes every page's text locally inside your browser using PDF.js—no external server sees your document.",
+      "Type keywords or a question in Keyword Q&A to surface the highest-matching lines and excerpts from your file.",
+      "Switch to Sentence Summarizer for concise, detailed, or bullet-point sentences extracted straight from the document.",
+      "Use Study Prompts to pull key sentences into review flashcards locally, or Text Preview to inspect extracted snippets."
     ],
     "useCases": [
       "Quickly locate payment terms, termination clauses, or renewal dates inside 50-page vendor contracts.",
-      "Pull bullet-point study summaries and review flashcards from lecture slides and textbook PDFs.",
+      "Pull bullet-point sentence excerpts and study cards from lecture slides and textbook PDFs.",
       "Search technical manuals and compliance handbooks offline while working on-site or traveling.",
       "Review sensitive legal, HR, or financial filings where sending text to cloud AI chatbots is prohibited."
     ],
-    "limitsAndTips": "Transparency note: PDFXpert's Chat with PDF runs 100% locally in your browser using deterministic text indexing and keyword-relevance scoring—it does NOT transmit your document to OpenAI, Google Gemini, or any external AI server. Because it runs locally without a cloud LLM, answers quote and synthesize matching passages directly from your PDF, and Translation tab outputs run as a local client-side simulation. If your PDF is a scanned image without selectable text, run OCR PDF first.",
-    "offlineVsCloud": "Cloud 'Chat with PDF' sites upload your entire document to remote vector databases and third-party LLM APIs, often retaining text for abuse monitoring or model improvement. PDFXpert keeps 100% of extracted text in local browser memory.",
+    "limitsAndTips": "Transparency note: This tool runs 100% locally in your browser using deterministic text extraction and keyword matching—it is NOT a generative LLM and does NOT transmit your document to OpenAI, Google Gemini, or any external API. Answers quote matching sentences directly from your PDF, and Text Preview extracts a local snippet without calling an external translation API. If your PDF is a scanned image without selectable text, run OCR PDF first.",
+    "offlineVsCloud": "Cloud 'Chat with PDF' sites upload your entire document to remote vector databases and third-party LLM APIs, often retaining text for abuse monitoring or model improvement. {{BRAND_NAME}} keeps 100% of extracted text in local browser memory.",
     "faqs": [
       {
-        "q": "Does Chat with PDF send my file or questions to OpenAI or Gemini?",
-        "a": "No. PDFXpert extracts text locally with PDF.js and uses an in-browser keyword and sentence relevance engine. Zero document data is sent to any external AI API."
+        "q": "Does this tool send my PDF or queries to OpenAI or Gemini?",
+        "a": "No. {{BRAND_NAME}} extracts text locally with PDF.js and uses an in-browser keyword and sentence matcher. Zero document data is sent to any external API."
       },
       {
         "q": "Why does it say my scanned PDF has no text?",
         "a": "Scanned PDFs store pictures of pages instead of selectable text. Run your file through OCR PDF first to extract text, or use a text-native PDF."
       },
       {
-        "q": "Can I summarize long PDFs offline?",
-        "a": "Yes. The Summarize tab extracts key sentences into concise, detailed, or bullet formats entirely offline."
+        "q": "How does the Sentence Summarizer work offline?",
+        "a": "It splits extracted text into clean sentences and outputs concise, detailed, or bullet-point excerpts entirely inside your browser."
       },
       {
-        "q": "How does the Translate tab work offline?",
-        "a": "To preserve strict zero-upload privacy without calling external translation APIs, the Translate tab currently provides a local client-side text preview rather than remote machine translation."
+        "q": "Does the Text Preview tab translate documents via an API?",
+        "a": "No. To preserve strict zero-upload privacy without calling external translation servers, Text Preview extracts a local text snippet only."
       },
       {
-        "q": "Can I use Chat with PDF on confidential company policies?",
-        "a": "Yes—because zero bytes leave your browser, it avoids third-party AI data leakage risks."
+        "q": "Can I search confidential company policies here?",
+        "a": "Yes—because zero bytes leave your browser, it avoids third-party cloud data leakage risks."
       }
     ],
     "relatedTools": [
       { "to": "/tools/ocr", "label": "OCR Scanned PDFs First" },
       { "to": "/tools/pdf-to-text", "label": "Extract Plain Text from PDF" },
-      { "to": "/tools/summarize-pdf", "label": "AI PDF Summarizer" },
+      { "to": "/tools/summarize-pdf", "label": "PDF Sentence Summarizer" },
       { "to": "/tools/pdf-reader", "label": "Offline PDF Reader" }
     ],
     "relatedGuides": [
@@ -373,14 +373,14 @@
       "Cover outdated phone numbers or logos cleanly with the whiteout eraser and updated text."
     ],
     "limitsAndTips": "Edits are applied cleanly across PDF coordinate space scaled to each page's dimensions. Note that visual whiteout or black redaction rectangles draw opaque shapes over existing vector content rather than deleting underlying text operators—if you need irreversible redaction, flatten or rasterize the exported PDF afterward via PDF to JPG and JPG to PDF. Very high page counts render one page at a time so editing stays responsive on laptops and tablets.",
-    "offlineVsCloud": "Online PDF editors upload your entire document to remote rendering servers and often lock downloads behind surprise paywalls or intrusive watermarks only after you finish placing annotations. PDFXpert lets you annotate, sign, draw, and save unlimited pages locally in browser memory with no account registration, no watermarks, and verifiable zero uploads.",
+    "offlineVsCloud": "Online PDF editors upload your entire document to remote rendering servers and often lock downloads behind surprise paywalls or intrusive watermarks only after you finish placing annotations. {{BRAND_NAME}} lets you annotate, sign, draw, and export single documents locally in browser memory with no account registration, no app-added watermarks, and verifiable zero uploads.",
     "faqs": [
       {
         "q": "Can I edit and sign a PDF without creating an account?",
         "a": "Yes. Open Edit PDF, drop your file, make your annotations or add a signature, and download immediately with no login or email required."
       },
       {
-        "q": "Does PDFXpert add a watermark to edited PDFs?",
+        "q": "Does {{BRAND_NAME}} add a watermark to edited PDFs?",
         "a": "No. Your exported PDF contains only the document and edits you placed."
       },
       {

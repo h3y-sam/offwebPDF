@@ -1,9 +1,9 @@
 [
   {
     "slug": "is-it-safe-to-merge-confidential-pdfs-online",
-    "title": "Is It Safe to Merge Confidential PDFs Online? – Privacy Guide | PDFXpert",
+    "title": "Is It Safe to Merge Confidential PDFs? | {{BRAND_NAME}}",
     "h1": "Is It Safe to Merge Confidential PDFs Online?",
-    "description": "Learn the real privacy risks of uploading tax forms, contracts, and bank statements to cloud PDF mergers—and how browser-native offline merging keeps files private.",
+    "description": "Learn the privacy risks of uploading tax forms and contracts to cloud PDF mergers—and how browser-native offline merging keeps files private.",
     "publishedAt": "2026-12-09",
     "readTime": "5 min read",
     "category": "PDF Privacy",
@@ -26,7 +26,7 @@
       {
         "heading": "How Client-Side Browser Merging Eliminates Server Risk",
         "paragraphs": [
-          "Modern browsers include WebAssembly, FileReader APIs, and WebWorkers powerful enough to manipulate PDF structures locally on your own CPU. Instead of uploading files across the internet, PDFXpert reads selected PDFs into local browser RAM, copies page trees via pdf-lib, and creates a downloadable blob URL right on your device.",
+          "Modern browsers include WebAssembly, FileReader APIs, and WebWorkers powerful enough to manipulate PDF structures locally on your own CPU. Instead of uploading files across the internet, {{BRAND_NAME}} reads selected PDFs into local browser RAM, copies page trees via pdf-lib, and creates a downloadable blob URL right on your device.",
           "Because nothing travels over the network, merging works just as fast on slow Wi-Fi or even in airplane mode—and there is no server-side retention window to worry about."
         ]
       },
@@ -40,14 +40,14 @@
     "relatedLinks": [
       { "to": "/tools/merge", "label": "Merge PDF Without Uploading" },
       { "to": "/blog/how-to-check-pdf-tool-is-not-uploading-files", "label": "How to Verify Any PDF Tool Isn't Uploading Your Files" },
-      { "to": "/how-it-works", "label": "PDFXpert Technical Architecture" }
+      { "to": "/how-it-works", "label": "{{BRAND_NAME}} Technical Architecture" }
     ]
   },
   {
     "slug": "how-to-compress-pdf-under-1mb",
-    "title": "How to Compress a PDF Under 100KB, 1MB or 2MB | PDFXpert",
+    "title": "How to Compress a PDF Under 100KB, 1MB or 2MB | {{BRAND_NAME}}",
     "h1": "How to Compress a PDF Under 100KB, 1MB, or 2MB Offline",
-    "description": "Step-by-step guide to shrinking oversized scanned PDFs under strict 100KB, 1MB, or 2MB portal upload caps without sending private documents to cloud servers.",
+    "description": "Step-by-step guide to shrinking oversized scanned PDFs under strict 100KB, 1MB, or 2MB portal caps without sending private files to cloud servers.",
     "publishedAt": "2026-12-09",
     "readTime": "6 min read",
     "category": "Optimization",
@@ -63,7 +63,7 @@
       {
         "heading": "Target Guide: Hitting 2MB, 1MB, or Under 100KB",
         "paragraphs": [
-          "For a 2 MB limit (5–15 pages): use a balanced compression preset in PDFXpert's Compress PDF tool. Pages remain sharp enough for small signatures and tables while cutting unnecessary image resolution.",
+          "For a 2 MB limit (5–15 pages): use a balanced compression preset in {{BRAND_NAME}}'s Compress PDF tool. Pages remain sharp enough for small signatures and tables while cutting unnecessary image resolution.",
           "For a 1 MB limit (multi-page scans): step the quality slider down toward medium-high compression so bitmap pages are re-encoded cleanly as compact JPEGs.",
           "For strict 100 KB–200 KB limits (1–2 page IDs or certificates): remove any unnecessary blank pages first with Delete Pages, then run strong compression. If a portal also accepts cropped single pages, split out only the required pages with Split PDF before compressing."
         ]
@@ -71,7 +71,7 @@
       {
         "heading": "Avoid Over-Compressing Text-Only PDFs",
         "paragraphs": [
-          "If your PDF is already 80 KB of vector text, raster-based compression can occasionally make it larger because converting crisp font outlines into pixels adds bitmap bytes. Always check the before-and-after byte savings readout inside PDFXpert before downloading."
+          "If your PDF is already 80 KB of vector text, raster-based compression can occasionally make it larger because converting crisp font outlines into pixels adds bitmap bytes. Always check the before-and-after byte savings readout inside {{BRAND_NAME}} before downloading."
         ]
       },
       {
@@ -89,13 +89,13 @@
   },
   {
     "slug": "how-to-check-pdf-tool-is-not-uploading-files",
-    "title": "How to Check a PDF Tool Isn't Uploading Files | PDFXpert",
+    "title": "How to Check a PDF Tool Isn't Uploading Files | {{BRAND_NAME}}",
     "h1": "How to Check That a PDF Tool Isn't Uploading Your Files (DevTools Walkthrough)",
-    "description": "Don't trust marketing claims blindly. Follow this 60-second Browser DevTools Network inspection and offline test to verify whether any PDF website uploads your documents.",
+    "description": "Follow this 60-second Browser DevTools Network inspection and offline test to verify whether any PDF website uploads your documents.",
     "publishedAt": "2026-12-09",
     "readTime": "5 min read",
     "category": "Security Audit",
-    "primaryTool": { "to": "/how-it-works", "label": "See PDFXpert Technical Audit" },
+    "primaryTool": { "to": "/how-it-works", "label": "See {{BRAND_NAME}} Technical Audit" },
     "sections": [
       {
         "heading": "Why 'Privacy Guaranteed' Banners Aren't Proof",
@@ -109,7 +109,7 @@
         "paragraphs": [
           "Open the PDF tool page in Chrome, Edge, Firefox, or Safari. Press F12 (or Ctrl+Shift+I on Windows / Cmd+Option+I on macOS) and switch to the Network tab.",
           "Check 'Preserve log' and click the Clear icon so you start with a clean slate after the page finishes loading. Now select a small dummy PDF and click Merge, Compress, or Convert.",
-          "Watch the Network list closely. If you see a POST or PUT request to an API endpoint showing hundreds of kilobytes or megabytes transferred—or Request Payload containing multipart/form-data—the site is uploading your PDF to a remote server. On a true client-side tool like PDFXpert, zero document upload requests appear, and your output downloads from a local blob: URL."
+          "Watch the Network list closely. If you see a POST or PUT request to an API endpoint showing hundreds of kilobytes or megabytes transferred—or Request Payload containing multipart/form-data—the site is uploading your PDF to a remote server. On a true client-side tool like {{BRAND_NAME}}, zero document upload requests appear, and your output downloads from a local blob: URL."
         ]
       },
       {
@@ -127,14 +127,14 @@
       }
     ],
     "relatedLinks": [
-      { "to": "/how-it-works", "label": "PDFXpert Technical Architecture & Audit" },
+      { "to": "/how-it-works", "label": "{{BRAND_NAME}} Technical Architecture & Audit" },
       { "to": "/tools/merge", "label": "Test Merge PDF in DevTools" },
       { "to": "/blog/ilovepdf-vs-smallpdf-vs-offline-alternatives", "label": "iLovePDF vs Smallpdf vs Offline Alternatives" }
     ]
   },
   {
     "slug": "offline-pdf-tools-without-internet",
-    "title": "Offline PDF Tools That Work Without Internet | PDFXpert",
+    "title": "Offline PDF Tools That Work Without Internet | {{BRAND_NAME}}",
     "h1": "Offline PDF Tools That Work Without Internet in Your Browser",
     "description": "How Progressive Web Apps and WebAssembly let you merge, split, compress, sign, compare, and create fillable PDF forms even in airplane mode.",
     "publishedAt": "2026-12-09",
@@ -151,7 +151,7 @@
       {
         "heading": "How Browser PWAs Run Without Wi-Fi",
         "paragraphs": [
-          "PDFXpert ships with a Progressive Web App (PWA) Service Worker and Web App Manifest. Once you visit the site or click Install App in Chrome or Edge, your browser caches the application shell locally.",
+          "{{BRAND_NAME}} ships with a Progressive Web App (PWA) Service Worker and Web App Manifest. Once you visit the site or click Install App in Chrome or Edge, your browser caches the application shell locally.",
           "From that point forward, PDF assembly, splitting, rotation, compression, page deletion, metadata editing, form building, visual diff comparison, and local PDF reading execute inside browser RAM without requiring an active connection."
         ]
       },
@@ -170,7 +170,7 @@
   },
   {
     "slug": "how-to-make-passport-photo-sheet-at-home",
-    "title": "How to Make a Passport Photo Sheet at Home | PDFXpert",
+    "title": "How to Make a Passport Photo Sheet at Home | {{BRAND_NAME}}",
     "h1": "How to Make a Passport Photo Sheet at Home (Sizes by Country)",
     "description": "Save money and keep biometric photos off cloud servers: exact US, UK, Schengen, India, and Canada passport photo dimensions plus 4x6 and A4 printing tips.",
     "publishedAt": "2026-12-09",
@@ -190,7 +190,7 @@
         "heading": "Step-by-Step: Lighting, Framing, and Tiling on 4x6 or A4",
         "paragraphs": [
           "Stand about 1–2 feet in front of a plain white or light wall facing a bright window during daytime so light hits your face evenly without harsh flash shadows.",
-          "Open PDFXpert's Passport Photo Sheet Maker, select your country preset, and align your head using the on-screen framing guides. Choose a 4x6 inch sheet if printing at a pharmacy photo kiosk, or A4 if printing at home on glossy photo paper.",
+          "Open {{BRAND_NAME}}'s Passport Photo Sheet Maker, select your country preset, and align your head using the on-screen framing guides. Choose a 4x6 inch sheet if printing at a pharmacy photo kiosk, or A4 if printing at home on glossy photo paper.",
           "Enable subtle cut lines so you can trim each photo cleanly with a paper trimmer or sharp scissors."
         ]
       },
@@ -209,9 +209,9 @@
   },
   {
     "slug": "how-to-redact-a-pdf-properly",
-    "title": "How to Redact a PDF Properly (Avoid Black Box Mistakes) | PDFXpert",
+    "title": "How to Redact a PDF Properly | {{BRAND_NAME}}",
     "h1": "How to Redact a PDF Properly (And Why Black Boxes Often Fail)",
-    "description": "Learn why drawing black rectangles over vector PDF text leaves hidden data selectable—and the exact two-step offline workflow to permanently flatten redacted PDFs.",
+    "description": "Learn why drawing black rectangles over vector PDF text leaves hidden data selectable—and how to permanently flatten redacted PDFs offline.",
     "publishedAt": "2026-12-09",
     "readTime": "5 min read",
     "category": "PDF Security",
@@ -225,10 +225,10 @@
         ]
       },
       {
-        "heading": "How to Redact Safely in PDFXpert (Two-Step Flatten Workflow)",
+        "heading": "How to Redact Safely in {{BRAND_NAME}} (True Rasterized Redaction)",
         "paragraphs": [
-          "Step 1: Open Redact PDF locally in your browser and draw opaque black boxes accurately over every sensitive line, signature, or identifier, then save the masked PDF.",
-          "Step 2 (Critical for Vector PDFs): If your original PDF contained selectable text, convert the saved redacted PDF into page images using PDF to JPG, then immediately re-assemble those images back into a PDF using JPG to PDF (or run raster compression via Compress PDF). Rasterizing flattens the black box and background pixels together into a single image layer, permanently destroying the underlying vector text stream."
+          "Open Redact PDF locally in your browser and draw opaque black boxes accurately over every sensitive line, signature, or identifier.",
+          "By default, {{BRAND_NAME}} enables True Redaction (burn-in & rasterize): every masked page is rendered onto a high-DPI HTML5 Canvas with the redaction boxes baked directly into the pixels and saved as a flattened image PDF. As a result, underlying selectable text is permanently destroyed and becomes unsearchable."
         ]
       },
       {
@@ -247,13 +247,13 @@
   },
   {
     "slug": "ilovepdf-vs-smallpdf-vs-offline-alternatives",
-    "title": "iLovePDF vs Smallpdf vs Offline PDF Tools | PDFXpert",
+    "title": "iLovePDF vs Smallpdf vs Offline PDF Tools | {{BRAND_NAME}}",
     "h1": "iLovePDF vs Smallpdf vs Offline Alternatives: Privacy & Speed Comparison",
-    "description": "Compare how cloud PDF platforms like iLovePDF and Smallpdf handle uploaded files against client-side browser alternatives like PDFXpert.",
+    "description": "Compare how cloud PDF platforms like iLovePDF and Smallpdf handle uploaded files against client-side browser alternatives like {{BRAND_NAME}}.",
     "publishedAt": "2026-12-09",
     "readTime": "6 min read",
     "category": "Comparisons",
-    "primaryTool": { "to": "/tools", "label": "Explore PDFXpert Offline Suite" },
+    "primaryTool": { "to": "/tools", "label": "Explore {{BRAND_NAME}} Offline Suite" },
     "sections": [
       {
         "heading": "Cloud Convenience vs Local Data Custody",
@@ -265,7 +265,7 @@
       {
         "heading": "When Offline Browser Tools Win",
         "paragraphs": [
-          "Client-side tools like PDFXpert flip the execution model: your browser downloads the lightweight JavaScript and WebAssembly logic once, and every document operation runs locally on your own CPU.",
+          "Client-side tools like {{BRAND_NAME}} flip the execution model: your browser downloads the lightweight JavaScript and WebAssembly logic once, and every document operation runs locally on your own CPU.",
           "Benefits include zero network upload wait times for large PDFs, full functionality on planes or restricted intranets, and verifiable zero-upload privacy for financial, legal, medical, and ID documents."
         ]
       },

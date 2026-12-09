@@ -23,40 +23,47 @@ interface CouponDefinition {
 }
 
 export const KNOWN_COUPONS: Record<string, CouponDefinition> = {
+  'OFFWEBPDF_PRO': {
+    tier: 'pro',
+    discount: 100,
+    name: 'Batch Pro Tier',
+    description: 'Increases client-side batch file limit from 10 to 100 files per run',
+    features: ['Batch processing up to 100 files (Merge, Compress, Bulk)', 'Local browser execution', 'Offline Service Worker caching'],
+  },
   'PDFXPERT_PRO': {
     tier: 'pro',
     discount: 100,
-    name: 'Lifetime Pro Pioneer',
-    description: '100% Discount - Full Lifetime Access to All Pro Tools',
-    features: ['Unlimited Bulk Processing (Up to 100 files)', 'Ultra 600 DPI Rendering Engine', 'Multi-language Neural OCR', 'High-Speed WebWorker Acceleration', 'Priority Offline Sandbox'],
+    name: 'Legacy Batch Pro Tier',
+    description: 'Increases client-side batch file limit from 10 to 100 files per run',
+    features: ['Batch processing up to 100 files (Merge, Compress, Bulk)', 'Local browser execution', 'Offline Service Worker caching'],
   },
   'LIFETIME2026': {
     tier: 'pro',
     discount: 100,
     name: 'Special Early Adopter 2026',
-    description: '100% Discount - Unlimited Pro Lifetime Access',
-    features: ['Unlimited Bulk Processing (Up to 100 files)', 'Ultra 600 DPI Rendering Engine', 'Multi-language Neural OCR', 'Zero Limits', 'Priority Offline Sandbox'],
+    description: 'Increases client-side batch file limit from 10 to 100 files per run',
+    features: ['Batch processing up to 100 files (Merge, Compress, Bulk)', 'Local browser execution', 'Offline Service Worker caching'],
   },
   'BULK_VIP': {
     tier: 'enterprise',
     discount: 100,
-    name: 'Enterprise Bulk Access',
-    description: '100% Discount - Enterprise Batch Processing & Audit Logging',
-    features: ['Enterprise Bulk Batch Processing (500+ files)', 'Cryptographic Audit Verification Log', 'Lossless Vector Preservation', 'Custom Watermark Removal Engine'],
+    name: 'Enterprise Batch Access',
+    description: 'Increases client-side batch file limit up to 500 files per run',
+    features: ['Batch processing up to 500 files (Merge, Compress, Bulk)', 'Real-time local Transparency Log', 'Lossless page copying in Merge PDF'],
   },
   'OFFLINE_HERO': {
     tier: 'pro',
     discount: 100,
     name: 'Privacy Advocate Special',
-    description: '100% Free Lifetime Pro for Privacy Supporters',
-    features: ['Full Pro Tool Suite', 'High-Speed WebWorkers', 'Bulk Processing', 'Ultra OCR'],
+    description: 'Increases client-side batch file limit from 10 to 100 files per run',
+    features: ['Batch processing up to 100 files', '100% local processing', 'Offline Service Worker caching'],
   },
   'LAUNCH50': {
     tier: 'pro',
-    discount: 50,
-    name: '50% Launch Discount',
-    description: '50% Off Lifetime Pro Membership',
-    features: ['Bulk Processing', 'Ultra OCR', 'Lossless Conversion'],
+    discount: 100,
+    name: 'Batch Pro Promo',
+    description: 'Increases client-side batch file limit from 10 to 100 files per run',
+    features: ['Batch processing up to 100 files', 'Local browser execution'],
   },
 };
 

@@ -15,7 +15,6 @@ import {
   BookOpen,
   ArrowRight,
   ShieldCheck,
-  Key,
 } from 'lucide-react';
 import ToolContainer from '../ToolContainer';
 import FileUploader from '../../components/FileUploader';
@@ -68,12 +67,6 @@ export default function AIPDFTool() {
     { question: string; answer: string }[]
   >([]);
 
-  // Optional User API key for deep LLM queries
-  const [customApiKey, setCustomApiKey] = useState<string>(() => {
-    return localStorage.getItem('pdfxpert_ai_key') || '';
-  });
-  const [showKeyInput, setShowKeyInput] = useState<boolean>(false);
-
   const handleFilesSelected = async (files: File[]) => {
     if (files.length === 0) return;
     const selectedFile = files[0];
@@ -90,14 +83,14 @@ export default function AIPDFTool() {
       const extracted = await extractTextFromPDF(selectedFile);
       setPdfText(extracted);
       setIsExtracting(false);
-      toast.success('Document text extracted locally & indexed for AI!');
+      toast.success('Document text extracted locally for keyword search!');
 
       // Set initial greeting
       setChatMessages([
         {
           id: 'welcome',
           sender: 'ai',
-          text: `Hello! I have loaded and indexed "${selectedFile.name}" (${(selectedFile.size / 1024).toFixed(1)} KB) directly in your browser memory. You can ask me any question, request a summary, or generate quiz questions!`,
+          text: `Loaded and indexed "${selectedFile.name}" (${(selectedFile.size / 1024).toFixed(1)} KB) locally in browser memory. Enter keywords or a question to search matching lines, or switch tabs to extract a sentence summary or study prompts.`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -108,7 +101,7 @@ export default function AIPDFTool() {
     }
   };
 
-  // Client-Side In-Browser NLP Extraction & Semantic Answer Synthesis
+  // Client-Side In-Browser Keyword Extraction & Sentence Matching
   const handleSendMessage = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!inputQuery.trim() || isGenerating) return;
@@ -128,7 +121,7 @@ export default function AIPDFTool() {
     setIsGenerating(true);
 
     setTimeout(() => {
-      // Offline in-browser intelligent semantic matcher
+      // Offline in-browser keyword matcher
       const queryLower = userMsg.toLowerCase();
       const lines = pdfText.split('\n').filter((l) => l.trim().length > 0);
 
@@ -217,15 +210,15 @@ export default function AIPDFTool() {
     if (!pdfText) return;
     setIsGenerating(true);
     setTimeout(() => {
-      // In-browser translation indicator
+      // Local text preview (no external translation API is called)
       setTranslatedText(
-        `[Translated to ${targetLang} (Client-Side Simulation)]:\n\n` +
+        `[Local Text Preview — Target Label: ${targetLang} (No external translation API called)]:\n\n` +
           pdfText.slice(0, 1200) +
-          `\n\n[... Remaining document text translated offline ...]`
+          (pdfText.length > 1200 ? `\n\n[... Remaining text truncated in local preview ...]` : '')
       );
       setIsGenerating(false);
-      toast.success(`Text ready in ${targetLang}!`);
-    }, 500);
+      toast.success(`Extracted local preview for ${targetLang}.`);
+    }, 300);
   };
 
   const handleGenerateQuestions = () => {
@@ -252,15 +245,15 @@ export default function AIPDFTool() {
 
   return (
     <ToolContainer
-      title="AI PDF Assistant & Smart Suite"
-      description="Chat with your PDF, summarize documents, translate text, and generate questions — 100% offline."
+      title="Local PDF Search & Text Analyzer"
+      description="Search PDF text by keyword, extract sentence summaries, generate study prompts, and preview extracted text locally in your browser."
     >
       {!file ? (
         <FileUploader
           accept=".pdf"
           multiple={false}
           onFilesSelected={handleFilesSelected}
-          description="Drop any PDF file here to start AI Chat & Analysis"
+          description="Drop a PDF file here for local keyword search & text extraction"
         />
       ) : (
         <div className="space-y-6 max-w-5xl mx-auto animate-fade-in">
@@ -275,14 +268,14 @@ export default function AIPDFTool() {
                   {file.name}
                 </h3>
                 <p className="text-xs text-slate-400">
-                  {(file.size / 1024).toFixed(1)} KB • In-Memory NLP Indexed
+                  {(file.size / 1024).toFixed(1)} KB • In-Memory Text Index
                 </p>
               </div>
             </div>
 
             <div className="flex items-center gap-2">
               <span className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 text-xs font-bold rounded-lg flex items-center gap-1">
-                <ShieldCheck className="w-3.5 h-3.5" /> 100% Client-Side AI
+                <ShieldCheck className="w-3.5 h-3.5" /> 100% Local Keyword Engine
               </span>
               <button
                 onClick={() => {
@@ -300,11 +293,11 @@ export default function AIPDFTool() {
           {/* Mode Switcher Tabs */}
           <div className="flex flex-wrap gap-2 p-1.5 bg-slate-100 dark:bg-slate-800/80 rounded-2xl border border-slate-200 dark:border-slate-700">
             {[
-              { id: 'chat', label: 'Chat with PDF', icon: MessageSquare },
-              { id: 'summarize', label: 'Summarizer', icon: FileText },
-              { id: 'questions', label: 'Question Generator', icon: HelpCircle },
-              { id: 'translate', label: 'Translate', icon: Languages },
-              { id: 'assistant', label: 'AI Assistant', icon: Sparkles },
+              { id: 'chat', label: 'Keyword Q&A', icon: MessageSquare },
+              { id: 'summarize', label: 'Sentence Summarizer', icon: FileText },
+              { id: 'questions', label: 'Study Prompts', icon: HelpCircle },
+              { id: 'translate', label: 'Text Preview', icon: Languages },
+              { id: 'assistant', label: 'Text Search Helper', icon: Sparkles },
             ].map((tab) => {
               const Icon = tab.icon;
               return (
@@ -453,10 +446,10 @@ export default function AIPDFTool() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    AI Question & Quiz Generator
+                    Local Study Prompt Extractor
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Automatically generate test questions, study flashcards, and answers.
+                    Extract key sentences into review prompts and study cards locally.
                   </p>
                 </div>
                 <button
@@ -506,10 +499,10 @@ export default function AIPDFTool() {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                    PDF Document Translator
+                    Extracted Text Preview (Offline Mode)
                   </h3>
                   <p className="text-xs text-slate-500">
-                    Translate extracted PDF contents across multiple languages.
+                    Local extraction preview only—no external translation API is called so zero document data leaves your device.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -536,7 +529,7 @@ export default function AIPDFTool() {
                     ) : (
                       <Languages className="w-3.5 h-3.5" />
                     )}
-                    Translate Now
+                    Preview Text
                   </button>
                 </div>
               </div>
@@ -547,7 +540,7 @@ export default function AIPDFTool() {
                 </div>
               ) : (
                 <div className="p-12 text-center border-2 border-dashed border-slate-200 dark:border-slate-700 rounded-2xl text-slate-400 text-sm">
-                  Select your target language and click "Translate Now" to translate the document.
+                  Select a label and click "Preview Text" to extract a local snippet (no external machine translation is performed).
                 </div>
               )}
             </div>

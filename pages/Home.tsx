@@ -20,6 +20,7 @@ import {
 import { TOOLS } from '../constants';
 import ToolCard from '../components/ToolCard';
 import { ToolCategory } from '../types';
+import { siteConfig } from '../utils/siteConfig';
 
 const Home: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -123,10 +124,10 @@ const Home: React.FC = () => {
               </Link>
               <Link
                 to="/tools/chat-pdf"
-                aria-label="Quick jump to AI Chat with PDF tool"
+                aria-label="Quick jump to Local PDF Search and Q&A tool"
                 className="px-3 py-1 rounded-full bg-slate-100 hover:bg-rose-50 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-700 hover:text-rose-600 dark:text-slate-300 dark:hover:text-rose-400 transition-colors"
               >
-                ⚡ AI Chat
+                ⚡ Keyword Q&amp;A
               </Link>
               <Link
                 to="/tools/scan"
@@ -231,10 +232,10 @@ const Home: React.FC = () => {
               Airplane-Mode Safe
             </span>
             <h2 className="text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
-              How PDFXpert Keeps You Safe
+              How {siteConfig.brandName} Keeps You Safe
             </h2>
             <p className="text-slate-500 text-sm mt-2">
-              Unlike other PDF websites that upload your confidential documents to unknown remote servers, PDFXpert runs entirely on your computer.
+              Unlike other PDF websites that upload your confidential documents to unknown remote servers, {siteConfig.brandName} runs entirely on your computer.
             </p>
           </div>
 
@@ -273,9 +274,9 @@ const Home: React.FC = () => {
           {/* Why PDFXpert vs Cloud Sites + Offline Verification */}
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="p-6 sm:p-8 rounded-3xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700/60 space-y-4">
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Why PDFXpert vs Cloud PDF Sites</h3>
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white">Why {siteConfig.brandName} vs Cloud PDF Sites</h3>
               <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                Traditional cloud PDF sites upload your unencrypted files to remote servers and enforce daily file limits. PDFXpert keeps documents inside local browser RAM—ideal for contracts, IDs, financial PDFs, and offline travel workflows.
+                Traditional cloud PDF sites upload your unencrypted files to remote servers and enforce daily file limits. {siteConfig.brandName} keeps documents inside local browser RAM—ideal for contracts, IDs, financial PDFs, and offline travel workflows.
               </p>
               <Link
                 to="/blog/ilovepdf-vs-smallpdf-vs-offline-alternatives"
@@ -315,13 +316,13 @@ const Home: React.FC = () => {
                 </p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="font-bold text-slate-900 dark:text-white">Can I use PDFXpert without Wi-Fi?</h4>
+                <h4 className="font-bold text-slate-900 dark:text-white">Can I use {siteConfig.brandName} without Wi-Fi?</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                  Yes. Once visited, PDFXpert caches its app shell via a Service Worker so core PDF tools continue working offline.
+                  Yes. Once visited, {siteConfig.brandName} caches its app shell via a Service Worker so core PDF tools continue working offline.
                 </p>
               </div>
               <div className="space-y-1.5">
-                <h4 className="font-bold text-slate-900 dark:text-white">How does AI PDF Chat stay private?</h4>
+                <h4 className="font-bold text-slate-900 dark:text-white">How does PDF Keyword Q&amp;A work?</h4>
                 <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                   It extracts text with PDF.js and runs local keyword-relevance matching inside your browser—no document text is sent to remote LLM APIs.
                 </p>

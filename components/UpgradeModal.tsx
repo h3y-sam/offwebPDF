@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { usePremium } from '../context/PremiumContext';
+import { siteConfig } from '../utils/siteConfig';
 import {
   Sparkles,
   ShieldCheck,
@@ -62,7 +63,7 @@ export default function UpgradeModal() {
 
           <div className="flex items-center gap-2 mb-2">
             <span className="px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-xs font-semibold uppercase tracking-wider flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> PDFXpert Pro Suite
+              <Sparkles className="w-3.5 h-3.5" /> {siteConfig.brandName} Pro Suite
             </span>
             {isPro && (
               <span className="px-3 py-1 bg-emerald-500 text-white rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
@@ -71,10 +72,10 @@ export default function UpgradeModal() {
             )}
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-            Unlock Unlimited Power & Bulk Processing
+            Expand Local Batch File Limits
           </h2>
           <p className="mt-2 text-sm sm:text-base text-rose-100 max-w-xl">
-            100% Client-Side privacy with enterprise speed. No file upload limits, multi-threaded WebWorkers, and neural OCR.
+            Single-file tools work free for everyone. Community Edition supports up to 10 files per batch; apply an offline coupon code to raise batch limits to 100 (Pro) or 500 (Enterprise) files.
           </p>
         </div>
 
@@ -122,13 +123,13 @@ export default function UpgradeModal() {
                       <Check className="w-4 h-4 text-emerald-500 shrink-0" /> 100% Offline Processing
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Up to 10 files per batch
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Up to 10 files per batch run
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Standard 150-300 DPI Export
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> All single-PDF tools included
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Basic OCR Text Extraction
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Self-hosted English Tesseract OCR
                     </li>
                   </ul>
                 </div>
@@ -136,41 +137,38 @@ export default function UpgradeModal() {
                 {/* Pro Tier */}
                 <div className="p-5 rounded-2xl border-2 border-rose-500 dark:border-rose-500 bg-rose-50/30 dark:bg-rose-950/20 relative shadow-sm">
                   <div className="absolute -top-3 right-4 px-2.5 py-0.5 bg-rose-600 text-white rounded-full text-xs font-bold uppercase tracking-wider">
-                    Recommended
+                    Batch Unlock
                   </div>
                   <div className="flex justify-between items-center mb-3">
                     <h3 className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-rose-500" /> Pro Lifetime
+                      <Sparkles className="w-4 h-4 text-rose-500" /> Pro Batch Tier
                     </h3>
                     <span className="text-xs font-semibold px-2 py-0.5 bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 rounded">
-                      Coupon Eligible
+                      Coupon Unlock
                     </span>
                   </div>
                   <div className="flex items-baseline gap-2 mb-4">
                     <span className="text-2xl font-black text-slate-900 dark:text-white">
-                      {isPro ? 'ACTIVATED' : '$49'}
+                      {isPro ? 'ACTIVATED' : 'Coupon'}
                     </span>
                     {!isPro && (
-                      <span className="text-xs text-slate-400 line-through font-medium">
-                        $99 (Free with Coupon)
+                      <span className="text-xs text-slate-500 font-medium">
+                        Use a community coupon below
                       </span>
                     )}
                   </div>
                   <ul className="space-y-2.5 text-sm text-slate-700 dark:text-slate-200">
                     <li className="flex items-center gap-2 font-medium">
-                      <Zap className="w-4 h-4 text-rose-500 shrink-0" /> <b>Unlimited Bulk Batch (100+ files)</b>
+                      <Zap className="w-4 h-4 text-rose-500 shrink-0" /> <b>Up to 100 files per batch (500 Enterprise)</b>
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Ultra 600 DPI & Lossless Vector
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Applies to Merge, Compress &amp; Bulk PDF
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Multi-Language Neural OCR
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> One-click ZIP batch export
                     </li>
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Turbo Multi-Core WebWorkers
-                    </li>
-                    <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Offline Audit & Zero-Retention Log
+                      <Check className="w-4 h-4 text-emerald-500 shrink-0" /> Real-time local Transparency Log
                     </li>
                   </ul>
                 </div>
@@ -226,7 +224,7 @@ export default function UpgradeModal() {
                       type="text"
                       value={couponInput}
                       onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
-                      placeholder="e.g. PDFXPERT_PRO"
+                      placeholder={`e.g. ${siteConfig.brandName.toUpperCase()}_PRO`}
                       className="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white font-mono uppercase tracking-wider text-sm focus:ring-2 focus:ring-rose-500 outline-none"
                     />
                   </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowLeft, ShieldCheck, Home, CheckCircle2, HelpCircle, BookOpen, ArrowRight } from 'lucide-react';
 import toolGuides from '../toolGuides.json';
+import { formatSiteText } from '../utils/siteConfig';
 
 interface ToolGuideData {
   intro: string;
@@ -98,7 +99,7 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
           {title}
         </h1>
         <p className="text-xs sm:text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
-          {guide ? guide.intro : description}
+          {guide ? formatSiteText(guide.intro) : description}
         </p>
       </div>
 
@@ -118,10 +119,10 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
         <section className={`${maxWidthClass} mx-auto mt-14 space-y-10 text-slate-700 dark:text-slate-300`}>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-4">
-              <h2 className="text-xl font-bold text-slate-900 dark:text-white">{guide.howToTitle}</h2>
+              <h2 className="text-xl font-bold text-slate-900 dark:text-white">{formatSiteText(guide.howToTitle)}</h2>
               <ol className="list-decimal pl-5 space-y-2.5 text-sm leading-relaxed">
                 {guide.steps.map((step, i) => (
-                  <li key={i}>{step}</li>
+                  <li key={i}>{formatSiteText(step)}</li>
                 ))}
               </ol>
             </div>
@@ -132,7 +133,7 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
                 {guide.useCases.map((uc, i) => (
                   <li key={i} className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                    <span>{uc}</span>
+                    <span>{formatSiteText(uc)}</span>
                   </li>
                 ))}
               </ul>
@@ -142,12 +143,12 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="bg-slate-100/80 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Limits, Browser Support &amp; Tips</h2>
-              <p className="text-sm leading-relaxed">{guide.limitsAndTips}</p>
+              <p className="text-sm leading-relaxed">{formatSiteText(guide.limitsAndTips)}</p>
             </div>
 
             <div className="bg-slate-100/80 dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 space-y-3">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">Why Offline vs Cloud PDF Tools</h2>
-              <p className="text-sm leading-relaxed">{guide.offlineVsCloud}</p>
+              <p className="text-sm leading-relaxed">{formatSiteText(guide.offlineVsCloud)}</p>
               <Link to="/how-it-works" className="inline-flex items-center gap-1 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
                 Verify zero uploads in DevTools <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -161,8 +162,8 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {guide.faqs.map((faq, i) => (
                 <div key={i} className="space-y-1.5">
-                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">{faq.q}</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{faq.a}</p>
+                  <h3 className="font-bold text-slate-900 dark:text-white text-sm">{formatSiteText(faq.q)}</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{formatSiteText(faq.a)}</p>
                 </div>
               ))}
             </div>
@@ -175,7 +176,7 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
                 {guide.relatedTools.map((rt) => (
                   <li key={rt.to}>
                     <Link to={rt.to} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
-                      → {rt.label}
+                      → {formatSiteText(rt.label)}
                     </Link>
                   </li>
                 ))}
@@ -190,7 +191,7 @@ const ToolContainer: React.FC<ToolContainerProps> = ({
                 {guide.relatedGuides.map((rg) => (
                   <li key={rg.to}>
                     <Link to={rg.to} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
-                      → {rg.label}
+                      → {formatSiteText(rg.label)}
                     </Link>
                   </li>
                 ))}

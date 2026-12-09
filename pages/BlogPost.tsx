@@ -3,6 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Clock, Calendar, ShieldCheck } from 'lucide-react';
 import blogPosts from '../blogPosts.json';
 import NotFound from './NotFound';
+import { formatSiteText } from '../utils/siteConfig';
 
 const BlogPost: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -25,7 +26,7 @@ const BlogPost: React.FC = () => {
           to={post.primaryTool.to}
           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-600 transition-colors"
         >
-          {post.primaryTool.label} <ArrowRight className="w-3.5 h-3.5" />
+          {formatSiteText(post.primaryTool.label)} <ArrowRight className="w-3.5 h-3.5" />
         </Link>
       </div>
 
@@ -44,10 +45,10 @@ const BlogPost: React.FC = () => {
           </div>
 
           <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight">
-            {post.h1}
+            {formatSiteText(post.h1)}
           </h1>
           <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            {post.description}
+            {formatSiteText(post.description)}
           </p>
         </header>
 
@@ -55,11 +56,11 @@ const BlogPost: React.FC = () => {
           {post.sections.map((section, idx) => (
             <section key={idx} className="space-y-3">
               <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                {section.heading}
+                {formatSiteText(section.heading)}
               </h2>
               {section.paragraphs.map((para, pIdx) => (
                 <p key={pIdx} className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                  {para}
+                  {formatSiteText(para)}
                 </p>
               ))}
             </section>
@@ -79,7 +80,7 @@ const BlogPost: React.FC = () => {
             to={post.primaryTool.to}
             className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 transition-colors"
           >
-            {post.primaryTool.label} <ArrowRight className="w-3.5 h-3.5" />
+            {formatSiteText(post.primaryTool.label)} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </section>
 
@@ -89,7 +90,7 @@ const BlogPost: React.FC = () => {
             {post.relatedLinks.map((link) => (
               <li key={link.to}>
                 <Link to={link.to} className="text-rose-600 dark:text-rose-400 font-semibold hover:underline">
-                  → {link.label}
+                  → {formatSiteText(link.label)}
                 </Link>
               </li>
             ))}

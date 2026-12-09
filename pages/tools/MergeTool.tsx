@@ -62,7 +62,7 @@ const MergeTool: React.FC = () => {
   const handleFilesSelected = (newFiles: File[]) => {
     if (files.length + newFiles.length > bulkLimit) {
       toast.error(
-        `Free tier allows up to ${bulkLimit} files. Upgrade to Pro for unlimited bulk merging!`,
+        `Community Edition allows up to ${bulkLimit} files per batch. Apply an offline Pro coupon to merge up to 100 files.`,
         { duration: 5000 }
       );
       if (!isPro) openUpgradeModal();
@@ -163,14 +163,14 @@ const MergeTool: React.FC = () => {
           <div className="flex items-center justify-between px-2">
             <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              {files.length} of {bulkLimit} files loaded ({isPro ? 'Pro Unlimited' : 'Free Tier'})
+              {files.length} of {bulkLimit} files loaded ({isPro ? `Pro (${bulkLimit} max)` : 'Community Tier'})
             </span>
             {!isPro && files.length >= 5 && (
               <button
                 onClick={openUpgradeModal}
                 className="text-xs text-rose-500 hover:text-rose-600 font-bold flex items-center gap-1 hover:underline"
               >
-                <Sparkles className="w-3.5 h-3.5" /> Unlock unlimited bulk merge with coupon
+                <Sparkles className="w-3.5 h-3.5" /> Raise batch limit to 100 with coupon
               </button>
             )}
           </div>

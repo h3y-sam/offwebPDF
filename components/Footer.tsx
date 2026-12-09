@@ -3,6 +3,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Heart, Globe } from 'lucide-react';
 import Logo from './Logo';
+import { siteConfig } from '../utils/siteConfig';
 
 const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
@@ -26,7 +27,7 @@ const Footer: React.FC = () => {
                 <Logo className="w-10 h-10" />
               </div>
               <span className="text-2xl font-bold text-white tracking-tight">
-                PDF<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">Xpert</span>
+                {siteConfig.brandPrefix}<span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">{siteConfig.brandSuffix}</span>
               </span>
             </Link>
             <p className="text-slate-400 leading-relaxed pr-6">
@@ -73,7 +74,7 @@ const Footer: React.FC = () => {
             <div>
               <h4 className="font-bold text-white mb-6">Company &amp; Trust</h4>
               <ul className="space-y-3 text-sm">
-                <FooterLink to="/about" text="About PDFXpert" />
+                <FooterLink to="/about" text={`About ${siteConfig.brandName}`} />
                 <FooterLink to="/how-it-works" text="How It Works" />
                 <FooterLink to="/blog" text="Guides & Blog" />
                 <FooterLink to="/privacy" text="Privacy Policy" />
@@ -114,8 +115,8 @@ const Footer: React.FC = () => {
                 { label: 'Compare PDF', to: '/tools/compare-pdf' },
                 { label: 'Delete Pages', to: '/tools/delete-pages' },
                 { label: 'Reorder Pages', to: '/tools/reorder-pages' },
-                { label: 'AI PDF Chat', to: '/tools/chat-pdf' },
-                { label: 'AI Summarizer', to: '/tools/summarize-pdf' },
+                { label: 'PDF Keyword Q&A', to: '/tools/chat-pdf' },
+                { label: 'Sentence Summarizer', to: '/tools/summarize-pdf' },
                 { label: 'Camera Scanner', to: '/tools/scan' },
                 { label: 'Form Builder', to: '/tools/form-builder' },
                 { label: 'Batch PDF', to: '/tools/bulk-pdf' },
@@ -130,7 +131,7 @@ const Footer: React.FC = () => {
                 <Link 
                   key={i} 
                   to={tag.to} 
-                  aria-label={`Open ${tag.label} tool on PDFXpert`}
+                  aria-label={`Open ${tag.label} tool on ${siteConfig.brandName}`}
                   className="bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-full transition-all duration-200 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 font-medium"
                 >
                   {tag.label}
@@ -139,25 +140,25 @@ const Footer: React.FC = () => {
            </div>
 
            <p className="text-xs text-slate-400 leading-relaxed max-w-5xl">
-             PDFXpert provides a comprehensive suite of PDF tools for all your document management needs. 
+             {siteConfig.brandName} provides a comprehensive suite of PDF tools for all your document management needs. 
              Whether you're looking to <strong className="text-slate-200">combine multiple PDFs</strong> into a single file, <strong className="text-slate-200">reduce file size</strong> for easy sharing, 
              or <strong className="text-slate-200">convert documents</strong> between formats like Word, Excel, and JPG, our platform offers a fast, free, and secure solution.
              Unlike other online PDF editors that upload your files to a server, we process files locally on your device using advanced WebAssembly technology, ensuring your sensitive data never leaves your computer.
-             Enjoy unlimited access to premium PDF features like OCR, redaction, and digital signing without registration or software installation.
+             Single-file PDF tools are free to use without sign-up or app-added watermarks. Batch tools such as Merge PDF, Compress PDF, and Batch Automation support up to 10 files per run on the Community Edition (or 100–500 files with an optional offline coupon code).
            </p>
         </div>
 
         {/* Bottom Bar */}
         <div className="border-t border-slate-900 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-slate-400">
           <div>
-            &copy; {currentYear} PDFXpert. All rights reserved.
+            &copy; {currentYear} {siteConfig.brandName}. All rights reserved.
           </div>
           
           <div className="flex items-center gap-2">
              <span>Made with</span>
              <Heart className="w-4 h-4 text-red-500 fill-current animate-pulse" />
              <span>by</span>
-             <span className="text-white font-medium hover:text-blue-400 transition-colors cursor-pointer" title="The developer">h3y.sam</span>
+             <Link to="/contact" className="text-white font-medium hover:text-blue-400 transition-colors" title="Contact the developer">{siteConfig.authorName}</Link>
           </div>
         </div>
       </div>

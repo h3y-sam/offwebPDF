@@ -42,16 +42,21 @@ const OCRTool: React.FC = () => {
       const pageCount = await getPageCount(file.file);
       let fullText = '';
 
-      for (let i = 1; i <= pageCount; i++) {
-        // Render PDF page to image
-        const dataUrl = await renderPageToImage(file.file, i);
-        
-        // Recognize text
-        const result = await Tesseract.recognize(dataUrl, 'eng', {
-            // logger: m => console.log(m) // Optional logging
-        });
-        
-        fullText += `--- Page ${i} ---\n${result.data.text}\n\n`;
+      // Initialize self-hosted Tesseract WASM & English traineddata once
+      const worker = await Tesseract.createWorker('eng', 1, {
+        workerPath: '/assets/tesseract/worker.min.js',
+        corePath: '/assets/tesseract',
+        langPath: '/assets/tesseract/lang',
+      });
+
+      try {
+        for (let i = 1; i <= pageCount; i++) {
+          const dataUrl = await renderPageToImage(file.file, i);
+          const result = await worker.recognize(dataUrl);
+          fullText += `--- Page ${i} ---\n${result.data.text}\n\n`;
+        }
+      } finally {
+        await worker.terminate();
       }
       
       setExtractedText(fullText);

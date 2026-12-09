@@ -3,8 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PDFXpert - 100% Free Offline PDF Tools | Merge, Compress, AI Chat & Edit PDF</title>
-    <meta name="description" content="Free, 100% offline in-browser PDF tools. Merge, split, compress, edit, convert, scan, and AI chat with PDFs directly on your device. Zero cloud uploads, no size limits." />
+    <title>PDFXpert - Free Offline PDF Tools &amp; AI PDF Editor</title>
+    <meta name="description" content="Free 100% offline PDF tools in your browser. Merge, split, compress, edit, convert, OCR, scan, and AI chat with PDFs privately with zero cloud uploads." />
     <meta name="keywords" content="pdf tools, merge pdf, compress pdf, split pdf, edit pdf, pdf to word, word to pdf, ocr pdf, chat with pdf, ai pdf assistant, offline pdf editor, free pdf converter" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="author" content="PDFXpert" />
@@ -14,15 +14,17 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://pdfxpert.pages.dev/" />
-    <meta property="og:title" content="PDFXpert - 100% Free Offline PDF Tools & AI Suite" />
-    <meta property="og:description" content="Merge, compress, convert, edit, and chat with PDFs with zero server uploads. 100% client-side private." />
+    <meta property="og:title" content="PDFXpert - Free Offline PDF Tools &amp; AI PDF Editor" />
+    <meta property="og:description" content="Free 100% offline PDF tools in your browser. Merge, split, compress, edit, convert, OCR, scan, and AI chat with PDFs privately with zero cloud uploads." />
+    <meta property="og:image" content="https://pdfxpert.pages.dev/og-image.png" />
     <meta property="og:site_name" content="PDFXpert" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://pdfxpert.pages.dev/" />
-    <meta name="twitter:title" content="PDFXpert - 100% Free Offline PDF Tools & AI Suite" />
-    <meta name="twitter:description" content="Merge, compress, convert, edit, and chat with PDFs with zero server uploads. 100% client-side private." />
+    <meta name="twitter:title" content="PDFXpert - Free Offline PDF Tools &amp; AI PDF Editor" />
+    <meta name="twitter:description" content="Free 100% offline PDF tools in your browser. Merge, split, compress, edit, convert, OCR, scan, and AI chat with PDFs privately with zero cloud uploads." />
+    <meta name="twitter:image" content="https://pdfxpert.pages.dev/og-image.png" />
 
     <!-- Schema.org JSON-LD Structured Data for Google Rich Snippets -->
     <script type="application/ld+json">
@@ -64,12 +66,12 @@
     <meta name="apple-mobile-web-app-title" content="PDFXpert" />
     <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%23F43F5E'/%3E%3Cpath d='M48 56c0-4.4 3.6-8 8-8h48l40 40v56c0 4.4-3.6 8-8 8H56c-4.4 0-8-3.6-8-8V56z' fill='white' fill-opacity='.2'/%3E%3Cpath d='M104 48v40h40l-40-40z' fill='white' fill-opacity='.4'/%3E%3Cpath d='M72 72l48 48M120 72L72 120' stroke='white' stroke-width='16' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-    <!-- SPA URL Path Normalizer -->
+    <!-- Legacy Hash URL Redirect to Clean BrowserRouter Paths -->
     <script>
       (function() {
-        var path = window.location.pathname;
-        if (path && path !== '/' && !path.startsWith('/index.html') && !window.location.hash) {
-          window.history.replaceState(null, '', '/#' + path + window.location.search);
+        var h = window.location.hash;
+        if (h && h.indexOf('#/') === 0) {
+          window.history.replaceState(null, '', h.slice(1));
         }
       })();
     </script>
@@ -192,7 +194,85 @@
     </style>
   </head>
   <body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300">
-    <div id="root"></div>
+    <!-- PRERENDER_ROOT_START -->
+    <div id="root">
+      <header class="max-w-7xl mx-auto px-4 py-5 flex items-center justify-between border-b border-slate-200">
+        <a href="/" class="text-xl font-bold text-slate-900">PDFXpert</a>
+        <nav aria-label="Primary Navigation" class="flex flex-wrap gap-4 text-sm font-semibold text-slate-700">
+          <a href="/tools">All PDF Tools</a>
+          <a href="/tools/merge">Merge PDF</a>
+          <a href="/tools/compress">Compress PDF</a>
+          <a href="/tools/edit-pdf">Edit PDF</a>
+          <a href="/tools/chat-pdf">AI PDF Chat</a>
+          <a href="/privacy">Privacy Policy</a>
+        </nav>
+      </header>
+      <main class="max-w-5xl mx-auto px-4 py-12 space-y-10">
+        <section class="text-center space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-600">100% Client-Side Private • Zero Cloud Uploads</p>
+          <h1 class="text-4xl font-black text-slate-900">All-In-One Offline PDF &amp; Document Suite Without Limits</h1>
+          <p class="text-base text-slate-700 max-w-2xl mx-auto">
+            PDFXpert gives you over 40 fast, free, and privacy-guaranteed PDF and document tools that execute directly inside your web browser using WebAssembly and local WebWorkers. Unlike traditional online PDF converters that upload confidential contracts, financial statements, and personal scans to remote servers, PDFXpert keeps every file inside local device RAM.
+          </p>
+          <p class="text-sm text-slate-600 max-w-2xl mx-auto">
+            Because processing runs locally in your browser, there are no server queues, no account sign-ups, and no artificial upload delays. Once loaded, the Progressive Web App works reliably even in offline or airplane mode so you can organize, compress, sign, redact, scan, and convert documents anywhere.
+          </p>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-bold text-slate-900">Popular PDF &amp; Document Tools</h2>
+          <p class="text-sm text-slate-600">
+            Jump directly to any specialized client-side workspace or browse the complete directory on the <a href="/tools" class="text-rose-600 underline">All Tools</a> page.
+          </p>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 text-sm">
+            <li><a href="/tools/merge" class="font-bold text-rose-600">Merge PDF</a> — Combine multiple PDF files into one organized document with custom page ordering and rotation.</li>
+            <li><a href="/tools/split" class="font-bold text-rose-600">Split PDF</a> — Extract selected pages or split multi-page PDFs into separate files in seconds.</li>
+            <li><a href="/tools/compress" class="font-bold text-rose-600">Compress PDF</a> — Reduce PDF file size locally with configurable quality controls for email and web sharing.</li>
+            <li><a href="/tools/edit-pdf" class="font-bold text-rose-600">Edit PDF</a> — Add text, images, annotations, shapes, and redactions directly in your browser.</li>
+            <li><a href="/tools/sign-pdf" class="font-bold text-rose-600">Sign PDF</a> — Draw, type, or upload handwritten electronic signatures and place them on contracts.</li>
+            <li><a href="/tools/ocr" class="font-bold text-rose-600">OCR PDF</a> — Extract searchable text from scanned documents and images using neural WebAssembly OCR.</li>
+            <li><a href="/tools/form-builder" class="font-bold text-rose-600">Fillable Form Builder</a> — Design interactive AcroForm PDFs with text boxes, checkboxes, dropdowns, and signature fields.</li>
+            <li><a href="/tools/bulk-pdf" class="font-bold text-rose-600">Batch PDF Automation</a> — Bulk compress, watermark, and rotate up to dozens of PDF files and export as a ZIP package.</li>
+            <li><a href="/tools/passport-photo-maker" class="font-bold text-rose-600">Passport Photo Sheet Maker</a> — Tile standard passport and visa photos onto printable A4 or 4x6 sheets with cut guides.</li>
+            <li><a href="/tools/chat-pdf" class="font-bold text-rose-600">AI PDF Chat</a> — Ask questions and explore long documents with local semantic search and Q&amp;A.</li>
+            <li><a href="/tools/ai-assistant" class="font-bold text-rose-600">AI PDF Assistant</a> — Analyze, study, and synthesize key takeaways across uploaded PDFs privately.</li>
+            <li><a href="/tools/summarize-pdf" class="font-bold text-rose-600">AI PDF Summarizer</a> — Generate concise summaries and bulleted highlights from lengthy reports.</li>
+            <li><a href="/tools/translate-pdf" class="font-bold text-rose-600">AI PDF Translator</a> — Extract and translate multilingual document passages inside your browser.</li>
+            <li><a href="/tools/scan" class="font-bold text-rose-600">Camera Document Scanner</a> — Capture paper documents via webcam or phone camera and save clean multi-page PDFs.</li>
+            <li><a href="/tools/pdf-reader" class="font-bold text-rose-600">PDF Reader</a> — Open, inspect, search, and read PDF documents offline with fast page thumbnails.</li>
+            <li><a href="/tools/pdf-converter" class="font-bold text-rose-600">Universal PDF Converter</a> — Convert between PDF, Word, Excel, PowerPoint, JPG, PNG, HTML, and plain text.</li>
+            <li><a href="/tools/pdf-to-word" class="font-bold text-rose-600">PDF to Word</a> — Export PDF documents into editable Word DOCX files locally.</li>
+            <li><a href="/tools/pdf-to-excel" class="font-bold text-rose-600">PDF to Excel</a> — Pull structured tables from PDFs into spreadsheet files without server uploads.</li>
+            <li><a href="/tools/pdf-to-ppt" class="font-bold text-rose-600">PDF to PowerPoint</a> — Turn PDF slides and handouts into presentation-ready decks.</li>
+            <li><a href="/tools/word-to-pdf" class="font-bold text-rose-600">Word to PDF</a> — Convert Word documents and rich text files into universal PDFs.</li>
+            <li><a href="/tools/excel-to-pdf" class="font-bold text-rose-600">Excel to PDF</a> — Format Excel spreadsheets and CSV sheets into clean printable PDF reports.</li>
+            <li><a href="/tools/img-to-pdf" class="font-bold text-rose-600">JPG &amp; Images to PDF</a> — Combine JPG, PNG, and WebP photos into a custom PDF document.</li>
+            <li><a href="/tools/pdf-to-img" class="font-bold text-rose-600">PDF to JPG &amp; PNG</a> — Render PDF pages as crisp high-resolution images or download as a ZIP.</li>
+            <li><a href="/tools/protect" class="font-bold text-rose-600">Protect PDF</a> — Encrypt sensitive PDFs with password security in your browser.</li>
+            <li><a href="/tools/unlock" class="font-bold text-rose-600">Unlock PDF</a> — Remove known password restrictions from authorized PDF files.</li>
+            <li><a href="/tools/watermark" class="font-bold text-rose-600">Watermark PDF</a> — Stamp customizable text or image watermarks across PDF pages.</li>
+            <li><a href="/tools/rotate" class="font-bold text-rose-600">Rotate PDF</a> — Permanently rotate individual or all PDF pages 90, 180, or 270 degrees.</li>
+            <li><a href="/tools/delete-pages" class="font-bold text-rose-600">Delete PDF Pages</a> — Remove blank or unwanted pages visually before saving.</li>
+            <li><a href="/tools/reorder-pages" class="font-bold text-rose-600">Organize &amp; Reorder PDF</a> — Drag and drop page thumbnails into the exact order you need.</li>
+            <li><a href="/tools/crop-pdf" class="font-bold text-rose-600">Crop PDF</a> — Trim margins and page viewports cleanly offline.</li>
+            <li><a href="/tools/compare-pdf" class="font-bold text-rose-600">Compare PDF</a> — Inspect two PDF versions side-by-side to catch text and layout changes.</li>
+            <li><a href="/tools/redact-pdf" class="font-bold text-rose-600">Redact PDF</a> — Mask sensitive names, numbers, and clauses before sharing externally.</li>
+            <li><a href="/tools/add-page-numbers" class="font-bold text-rose-600">Add Page Numbers</a> — Insert formatted page numbers across manuscripts and reports.</li>
+            <li><a href="/tools/edit-metadata" class="font-bold text-rose-600">Edit PDF Metadata</a> — Update document title, author, subject, and keywords locally.</li>
+            <li><a href="/tools/flatten-pdf" class="font-bold text-rose-600">Flatten PDF</a> — Lock form fields and annotations permanently onto the page layer.</li>
+            <li><a href="/tools/repair-pdf" class="font-bold text-rose-600">Repair PDF</a> — Recover readable content from damaged or malformed PDF documents.</li>
+          </ul>
+        </section>
+
+        <section class="space-y-3 border-t border-slate-200 pt-8">
+          <h2 class="text-xl font-bold text-slate-900">How PDFXpert Guarantees Client-Side Privacy</h2>
+          <p class="text-sm text-slate-600">
+            Every PDFXpert tool operates inside an isolated browser sandbox. When you select a document, bytes are read directly from your local filesystem into browser memory, processed by WebAssembly modules and WebWorkers, and exported as an instant local download. Read our <a href="/privacy" class="text-rose-600 underline">Privacy Policy</a> for full architectural details.
+          </p>
+        </section>
+      </main>
+    </div>
+    <!-- PRERENDER_ROOT_END -->
     <script type="module" src="/index.tsx"></script>
     <script>
       // Register Progressive Web App (PWA) Service Worker

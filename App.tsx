@@ -1,12 +1,14 @@
 
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Footer from './components/Footer';
 import Home from './pages/Home';
 import Tools from './pages/Tools';
+import Privacy from './pages/Privacy';
 import NotFound from './pages/NotFound';
 import ErrorBoundary from './components/ErrorBoundary';
+import seoRoutes from './seoRoutes.json';
 
 // Lazy-Loaded Tools for Optimal First Contentful Paint & Mobile Performance
 const MergeTool = lazy(() => import('./pages/tools/MergeTool'));
@@ -55,10 +57,55 @@ const LoadingSpinner = () => (
   </div>
 );
 
-const ScrollToTop = () => {
+const ALIAS_CANONICAL_MAP: Record<string, string> = {
+  '/tools/jpg-to-pdf': '/tools/img-to-pdf',
+  '/tools/png-to-pdf': '/tools/img-to-pdf',
+  '/tools/pdf-to-png': '/tools/pdf-to-img',
+  '/tools/extract-pages': '/tools/split',
+  '/tools/optimize-pdf': '/tools/compress',
+  '/tools/scan-to-pdf': '/tools/scan',
+  '/tools/pdf-scanner': '/tools/scan',
+  '/tools/create-form': '/tools/form-builder',
+  '/tools/fillable-form': '/tools/form-builder',
+  '/tools/form-filler': '/tools/edit-pdf',
+  '/tools/request-signatures': '/tools/sign-pdf',
+  '/tools/share-pdf': '/tools/edit-pdf',
+  '/tools/diff-pdf': '/tools/compare-pdf',
+  '/tools/question-generator': '/tools/ai-assistant',
+  '/tools/ai-quiz-generator': '/tools/ai-assistant',
+  '/tools/passport-photo': '/tools/passport-photo-maker',
+  '/tools/print-photo': '/tools/passport-photo-maker',
+  '/tools/batch-pdf': '/tools/bulk-pdf',
+  '/tools/bulk-compress': '/tools/bulk-pdf',
+  '/tools/bulk-watermark': '/tools/bulk-pdf',
+  '/tools/annotate-pdf': '/tools/pdf-reader',
+  '/tools/converter': '/tools/pdf-converter',
+};
+
+const ScrollToTopAndMeta = () => {
   const { pathname } = useLocation();
   React.useEffect(() => {
     window.scrollTo(0, 0);
+
+    const normalized = pathname.length > 1 && pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+    const lookupKey = ALIAS_CANONICAL_MAP[normalized] || normalized;
+    const meta = (seoRoutes as Record<string, { title: string; description: string; canonical: string }>)[lookupKey] || seoRoutes['/'];
+
+    document.title = meta.title;
+
+    const setMeta = (selector: string, attr: string, value: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+
+    setMeta('meta[name="description"]', 'content', meta.description);
+    setMeta('link[rel="canonical"]', 'href', meta.canonical);
+    setMeta('meta[property="og:title"]', 'content', meta.title);
+    setMeta('meta[property="og:description"]', 'content', meta.description);
+    setMeta('meta[property="og:url"]', 'content', meta.canonical);
+    setMeta('meta[name="twitter:title"]', 'content', meta.title);
+    setMeta('meta[name="twitter:description"]', 'content', meta.description);
+    setMeta('meta[name="twitter:url"]', 'content', meta.canonical);
   }, [pathname]);
   return null;
 };
@@ -79,9 +126,9 @@ const App: React.FC = () => {
   }, [darkMode]);
 
   return (
-    <HashRouter>
+    <BrowserRouter>
       <PremiumProvider>
-        <ScrollToTop />
+        <ScrollToTopAndMeta />
         <UpgradeModal />
         <InstallPwaBanner />
         <div className={`flex flex-col min-h-screen relative overflow-hidden transition-colors duration-300 ${darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
@@ -102,6 +149,7 @@ const App: React.FC = () => {
                 <Routes>
                   <Route path="/" element={<Home />} />
                   <Route path="/tools" element={<Tools />} />
+                  <Route path="/privacy" element={<Privacy />} />
                   
                   {/* Core Tools */}
                   <Route path="/tools/merge" element={<MergeTool />} />
@@ -130,7 +178,6 @@ const App: React.FC = () => {
                   <Route path="/tools/pdf-to-png" element={<PDFToImageTool />} />
                   <Route path="/tools/extract-pages" element={<SplitTool />} />
                   <Route path="/tools/optimize-pdf" element={<CompressTool />} />
-                  <Route path="/tools/scan-to-pdf" element={<ImageToPDFTool />} />
 
                   {/* New Functional Tools */}
                   <Route path="/tools/form-builder" element={<FormBuilderTool />} />
@@ -224,7 +271,7 @@ const App: React.FC = () => {
           />
         </div>
       </PremiumProvider>
-    </HashRouter>
+    </BrowserRouter>
   );
 };
 

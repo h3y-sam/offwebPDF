@@ -75,7 +75,7 @@ const Footer: React.FC = () => {
               <ul className="space-y-3 text-sm">
                 <FooterLink to="/" text="Home" />
                 <FooterLink to="/tools" text="All Tools" />
-                <FooterLink to="#" text="Privacy Policy" />
+                <FooterLink to="/privacy" text="Privacy Policy" />
               </ul>
             </div>
           </div>
@@ -90,21 +90,47 @@ const Footer: React.FC = () => {
            
             <div className="flex flex-wrap gap-x-3 gap-y-3 text-xs mb-8">
               {[
-                'Merge PDF', 'Split PDF', 'Compress PDF', 'Office to PDF', 'PDF to Word', 
-                'PDF to Excel', 'PDF to PPT', 'PDF to Image', 'Image to PDF', 'Unlock PDF', 
-                'Protect PDF', 'Rotate PDF', 'Crop PDF', 'Redact PDF', 'Sign PDF', 
-                'Watermark PDF', 'PDF OCR', 'PDF Repair', 'Flatten PDF', 'Resize PDF', 
-                'Extract Pages', 'Delete Pages', 'Reorder Pages', 'Free PDF Tools', 
-                'Offline PDF Converter', 'PDF Editor Online', 'Secure PDF Tools', 'PDF Metadata Editor',
-                'PDF to JSON', 'Scan to PDF', 'JPG to PDF Converter', 'PNG to PDF', 'PDF to DOCX'
+                { label: 'Merge PDF', to: '/tools/merge' },
+                { label: 'Split PDF', to: '/tools/split' },
+                { label: 'Compress PDF', to: '/tools/compress' },
+                { label: 'PDF to Word', to: '/tools/pdf-to-word' },
+                { label: 'PDF to Excel', to: '/tools/pdf-to-excel' },
+                { label: 'PDF to PPT', to: '/tools/pdf-to-ppt' },
+                { label: 'PDF to Image', to: '/tools/pdf-to-img' },
+                { label: 'Image to PDF', to: '/tools/img-to-pdf' },
+                { label: 'Unlock PDF', to: '/tools/unlock' },
+                { label: 'Protect PDF', to: '/tools/protect' },
+                { label: 'Rotate PDF', to: '/tools/rotate' },
+                { label: 'Crop PDF', to: '/tools/crop-pdf' },
+                { label: 'Redact PDF', to: '/tools/redact-pdf' },
+                { label: 'Sign PDF', to: '/tools/sign-pdf' },
+                { label: 'Watermark PDF', to: '/tools/watermark' },
+                { label: 'PDF OCR', to: '/tools/ocr' },
+                { label: 'PDF Repair', to: '/tools/repair-pdf' },
+                { label: 'Flatten PDF', to: '/tools/flatten-pdf' },
+                { label: 'Compare PDF', to: '/tools/compare-pdf' },
+                { label: 'Delete Pages', to: '/tools/delete-pages' },
+                { label: 'Reorder Pages', to: '/tools/reorder-pages' },
+                { label: 'AI PDF Chat', to: '/tools/chat-pdf' },
+                { label: 'AI Summarizer', to: '/tools/summarize-pdf' },
+                { label: 'Camera Scanner', to: '/tools/scan' },
+                { label: 'Form Builder', to: '/tools/form-builder' },
+                { label: 'Batch PDF', to: '/tools/bulk-pdf' },
+                { label: 'Passport Photo Maker', to: '/tools/passport-photo-maker' },
+                { label: 'PDF Metadata Editor', to: '/tools/edit-metadata' },
+                { label: 'Page Numbers', to: '/tools/add-page-numbers' },
+                { label: 'Word to PDF', to: '/tools/word-to-pdf' },
+                { label: 'Excel to PDF', to: '/tools/excel-to-pdf' },
+                { label: 'HTML to PDF', to: '/tools/html-to-pdf' },
+                { label: 'All PDF Tools', to: '/tools' }
               ].map((tag, i) => (
                 <Link 
                   key={i} 
-                  to="/tools" 
-                  aria-label={`Explore ${tag} tool on PDFXpert`}
+                  to={tag.to} 
+                  aria-label={`Open ${tag.label} tool on PDFXpert`}
                   className="bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-full transition-all duration-200 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 font-medium"
                 >
-                  {tag}
+                  {tag.label}
                 </Link>
               ))}
            </div>

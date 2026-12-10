@@ -10,8 +10,8 @@ const OWNER_PUBLIC_JWK: JsonWebKey = {
   key_ops: ['verify'],
   ext: true,
   kty: 'EC',
-  x: 'Qa9VbYGxOpUlmQ6fkBX9uFlP7Vu1Dl3y1ARvQkTZHdQ',
-  y: 'YMl43vkGrHPVKsjW5mgAOEx8W8d3gLezYGv1NsE9qCU',
+  x: 'vTGdZXHzOAgIOAJNd2Mb9qeq6J-qZKZcTZISKem92y0',
+  y: 'X92XdVg1qJ85AhZDj2mfqQUXvj5OAfcfYqYiz2Q2va0',
   crv: 'P-256',
 };
 

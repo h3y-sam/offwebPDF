@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
-import { spawn } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { createServer } from 'vite';
 
 const rootDir = process.cwd();
@@ -276,6 +276,9 @@ async function main() {
 
     // Part 4: Execute ALL real PDF logic in browser context (real pdf-lib, pdf.worker, canvas, RC4 encrypt, unlock, redaction!)
     console.log('4) Executing real PDF operations inside Chromium against services/pdfService.ts...');
+    const localOwnerToken = fs.existsSync(path.join(rootDir, '.secrets', 'owner-signing-key.jwk'))
+      ? execFileSync(process.execPath, ['scripts/license-cli.mjs', 'sign-owner', '--tier=enterprise', '--label=QA'], { encoding: 'utf8' }).trim()
+      : '';
     const pdfResults = await client.evalAsync(`(async () => {
       const { PDFDocument, StandardFonts, rgb } = await import('/node_modules/pdf-lib/dist/pdf-lib.esm.js');
       const svc = await import('/services/pdfService.ts');
@@ -434,14 +437,18 @@ async function main() {
       ]);
       if (!zipBlob || zipBlob.size < 100) throw new Error('generateZip failed');
 
-      // 17. Pro Activation in Browser via Owner Key
+      // 17. Pro Activation in Browser via Owner Key (read dynamically from local .secrets if present; always test invalid rejection)
       const prem = await import('/services/premiumService.ts');
-      const ownerToken = 'OWP1.eyJ0IjoiZW50ZXJwcmlzZSIsImlkIjoiT1dORVItWVhLRFdYR0UiLCJsYmwiOiJPd25lciBMYXB0b3AgKEZyZWUrUGFpZCkiLCJpYXQiOiIyMDI2LTEyLTA5In0.mG8LQcmxB_ScYDbpuGCBVqu7iH0duJkqG3goT2t8dUv2Scu1bL6gDxAHxI9GSDCcPHskIKBtUM_QVaUQC9BFPw';
-      const actRes = await prem.PremiumService.activateCode(ownerToken);
-      if (!actRes.success || actRes.license?.tier !== 'enterprise') {
-        throw new Error('Owner activation in browser failed: ' + JSON.stringify(actRes));
+      const invalidRes = await prem.PremiumService.activateCode('OWP1.eyJ0IjoiZW50ZXJwcmlzZSJ9.invalid');
+      if (invalidRes.success) throw new Error('Invalid owner signature was accepted!');
+      const ownerToken = ${JSON.stringify(localOwnerToken)};
+      if (ownerToken) {
+        const actRes = await prem.PremiumService.activateCode(ownerToken);
+        if (!actRes.success || actRes.license?.tier !== 'enterprise') {
+          throw new Error('Owner activation in browser failed: ' + JSON.stringify(actRes));
+        }
+        prem.PremiumService.resetLicense();
       }
-      prem.PremiumService.resetLicense();
 
       return { passedCount: 17, protectedSize: protectedBytes.length, unlockedSize: unlockedBytes.length, zipSize: zipBlob.size };
     })()`);

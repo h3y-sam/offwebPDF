@@ -82,11 +82,11 @@ const Home: React.FC = () => {
     <div className="flex flex-col w-full overflow-x-clip">
       {/* Hero Section */}
       <section className="relative pt-5 pb-8 sm:pt-10 sm:pb-12 lg:pt-14 lg:pb-16 px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
-        {/* Soft Background Glowing Blobs (lighter on mobile for smoother paint) */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none">
-          <div className="absolute top-[-10%] left-[-15%] w-64 h-64 sm:w-[480px] sm:h-[480px] bg-rose-500/10 dark:bg-rose-600/10 rounded-full blur-[80px] sm:blur-[120px]" />
-          <div className="absolute bottom-[-10%] right-[-15%] w-64 h-64 sm:w-[480px] sm:h-[480px] bg-orange-500/10 dark:bg-orange-600/10 rounded-full blur-[80px] sm:blur-[120px]" />
-        </div>
+        {/* Lightweight radial glow (zero CSS blur-filter repaint overhead on mobile) */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 z-0 pointer-events-none bg-[radial-gradient(ellipse_55%_45%_at_15%_10%,rgba(244,63,94,0.08),transparent),radial-gradient(ellipse_50%_45%_at_85%_85%,rgba(251,146,60,0.08),transparent)]"
+        />
 
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           {/* Badge */}
@@ -172,22 +172,22 @@ const Home: React.FC = () => {
             )}
 
             {/* Quick Action Shortcuts (horizontal swipe rail on mobile, centered wrap on desktop) */}
-            <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 mt-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar text-xs font-semibold text-slate-600 dark:text-slate-300">
-              <span className="text-slate-500 dark:text-slate-400 font-bold shrink-0">Quick:</span>
+            <div className="flex sm:flex-wrap items-center sm:justify-center gap-2 mt-3.5 -mx-4 px-4 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar text-xs font-semibold text-slate-700 dark:text-slate-300">
+              <span className="text-slate-600 dark:text-slate-400 font-bold shrink-0">Quick:</span>
               {[
-                { to: '/tools/merge', label: '⚡ Merge PDF', aria: 'Quick jump to Merge PDF tool' },
-                { to: '/tools/compress', label: '⚡ Compress', aria: 'Quick jump to Compress PDF tool' },
-                { to: '/tools/bulk-pdf', label: '⚡ Batch PDF', aria: 'Quick jump to Batch PDF Automation' },
-                { to: '/tools/edit-pdf', label: '⚡ Sign & Edit', aria: 'Quick jump to Sign and Edit PDF tool' },
-                { to: '/tools/scan', label: '⚡ Camera Scan', aria: 'Quick jump to Camera Document Scanner' },
-                { to: '/tools/chat-pdf', label: '⚡ Keyword Q&A', aria: 'Quick jump to Local PDF Search and Q&A tool' },
+                { to: '/tools/merge', label: 'Merge PDF' },
+                { to: '/tools/compress', label: 'Compress' },
+                { to: '/tools/bulk-pdf', label: 'Batch PDF' },
+                { to: '/tools/edit-pdf', label: 'Sign & Edit' },
+                { to: '/tools/scan', label: 'Camera Scan' },
+                { to: '/tools/chat-pdf', label: 'Keyword Q&A' },
               ].map((item) => (
                 <Link
                   key={item.to}
                   to={item.to}
-                  aria-label={item.aria}
-                  className="px-3.5 py-2 sm:py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 active:scale-95 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-700 hover:text-rose-600 dark:text-slate-200 dark:hover:text-rose-400 transition-all whitespace-nowrap shrink-0 touch-manipulation border border-slate-200/70 dark:border-slate-700/70"
+                  className="px-3.5 py-2 sm:py-1.5 rounded-full bg-slate-100 hover:bg-rose-50 active:scale-95 dark:bg-slate-800 dark:hover:bg-rose-950/40 text-slate-800 hover:text-rose-700 dark:text-slate-200 dark:hover:text-rose-300 transition-all whitespace-nowrap shrink-0 touch-manipulation border border-slate-200/80 dark:border-slate-700/70"
                 >
+                  <span aria-hidden="true">⚡ </span>
                   {item.label}
                 </Link>
               ))}
@@ -239,16 +239,16 @@ const Home: React.FC = () => {
                     onClick={() => setSelectedCategory(cat.id)}
                     className={`px-3 sm:px-3.5 py-2 sm:py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 touch-manipulation flex items-center gap-1.5 ${
                       selectedCategory === cat.id
-                        ? 'bg-rose-500 text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/60'
+                        ? 'bg-rose-700 text-white shadow-sm'
+                        : 'text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-700/60'
                     }`}
                   >
                     <span>{cat.label}</span>
                     <span
                       className={`text-[10px] px-1.5 py-0.5 rounded-full ${
                         selectedCategory === cat.id
-                          ? 'bg-white/20 text-white'
-                          : 'bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-400'
+                          ? 'bg-black/25 text-white'
+                          : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
                       }`}
                     >
                       {cat.count}
@@ -292,13 +292,13 @@ const Home: React.FC = () => {
       <section className="py-12 sm:py-16 bg-white dark:bg-slate-900 border-t border-slate-200/60 dark:border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
-            <span className="text-xs font-bold uppercase tracking-wider text-rose-500">
+            <span className="text-xs font-bold uppercase tracking-wider text-rose-700 dark:text-rose-400">
               Airplane-Mode Safe
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mt-1">
               How {siteConfig.brandName} Keeps You Safe
             </h2>
-            <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mt-2">
+            <p className="text-slate-600 dark:text-slate-300 text-xs sm:text-sm mt-2">
               Unlike other PDF websites that upload your confidential documents to remote servers, {siteConfig.brandName} runs entirely on your device.
             </p>
           </div>
@@ -352,7 +352,7 @@ const Home: React.FC = () => {
               </p>
               <Link
                 to="/blog/ilovepdf-vs-smallpdf-vs-offline-alternatives"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline py-1"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline py-1"
               >
                 Read Cloud vs Offline Privacy Comparison <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -367,7 +367,7 @@ const Home: React.FC = () => {
               </p>
               <Link
                 to="/how-it-works"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline py-1"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline py-1"
               >
                 See Step-by-Step DevTools Verification <ArrowRight className="w-3.5 h-3.5" />
               </Link>
@@ -380,7 +380,7 @@ const Home: React.FC = () => {
               <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
                 Frequently Asked Questions
               </h3>
-              <Link to="/blog" className="text-xs font-bold text-rose-600 dark:text-rose-400 hover:underline">
+              <Link to="/blog" className="text-xs font-bold text-rose-700 dark:text-rose-400 hover:underline">
                 Browse All PDF Guides &amp; Blog →
               </Link>
             </div>

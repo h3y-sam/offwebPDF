@@ -155,11 +155,11 @@ const App: React.FC = () => {
           {/* Header with Logo and Navigation */}
           <Header darkMode={darkMode} toggleDarkMode={() => setDarkMode(!darkMode)} />
 
-          {/* Background blobs */}
-          <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">
-            <div className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-blue-200/30 dark:bg-blue-900/10 rounded-full blur-3xl opacity-50 animate-pulse"></div>
-            <div className="absolute top-[20%] -right-[10%] w-[40%] h-[40%] bg-purple-200/30 dark:bg-purple-900/10 rounded-full blur-3xl opacity-50 animate-pulse delay-1000"></div>
-          </div>
+          {/* Lightweight radial background accent (avoids heavy mobile blur/animation repaints) */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none z-0 bg-[radial-gradient(ellipse_60%_40%_at_10%_0%,rgba(244,63,94,0.06),transparent),radial-gradient(ellipse_50%_40%_at_90%_20%,rgba(251,146,60,0.06),transparent)]"
+          />
           
           {/* Main Content with top padding to account for fixed header */}
           <main className="flex-grow z-10 pt-16 sm:pt-20">

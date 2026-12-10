@@ -131,7 +131,6 @@ const Footer: React.FC = () => {
                 <Link 
                   key={i} 
                   to={tag.to} 
-                  aria-label={`Open ${tag.label} tool on ${siteConfig.brandName}`}
                   className="bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white px-3 py-1.5 rounded-full transition-all duration-200 border border-slate-800 hover:border-slate-700 hover:-translate-y-0.5 font-medium"
                 >
                   {tag.label}

@@ -12,7 +12,6 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
   return (
     <Link
       to={tool.path}
-      aria-label={`${tool.title}: ${tool.description}`}
       className="group relative bg-white dark:bg-slate-800/90 p-3.5 sm:p-5 lg:p-6 rounded-2xl sm:rounded-3xl shadow-sm hover:shadow-xl hover:shadow-rose-500/10 border border-slate-200/80 dark:border-slate-700/60 hover:border-rose-300 dark:hover:border-rose-500/50 active:scale-[0.98] sm:hover:-translate-y-1 transition-all duration-200 flex flex-col h-full overflow-hidden touch-manipulation"
     >
       {/* Top row: Icon & Badges */}
@@ -45,7 +44,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
       </p>
 
       {/* Bottom CTA */}
-      <div className="flex items-center justify-between text-[11px] sm:text-xs font-bold text-rose-600 dark:text-rose-400 pt-2.5 sm:pt-3 border-t border-slate-100 dark:border-slate-700/60">
+      <div className="flex items-center justify-between text-[11px] sm:text-xs font-bold text-rose-700 dark:text-rose-400 pt-2.5 sm:pt-3 border-t border-slate-100 dark:border-slate-700/60">
         <span>Open Tool</span>
         <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
       </div>

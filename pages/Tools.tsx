@@ -70,8 +70,8 @@ const Tools: React.FC = () => {
             onClick={() => setActiveCategory('all')}
             className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 active:scale-95 touch-manipulation ${
               activeCategory === 'all'
-                ? 'bg-rose-500 text-white shadow-md shadow-rose-500/20'
-                : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-rose-300'
+                ? 'bg-rose-700 text-white shadow-md shadow-rose-500/20'
+                : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-rose-300'
             }`}
           >
             All Tools ({TOOLS.length})
@@ -83,8 +83,8 @@ const Tools: React.FC = () => {
               onClick={() => setActiveCategory(cat)}
               className={`px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap shrink-0 active:scale-95 touch-manipulation ${
                 activeCategory === cat
-                  ? 'bg-rose-500 text-white shadow-md shadow-rose-500/20'
-                  : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-rose-300'
+                  ? 'bg-rose-700 text-white shadow-md shadow-rose-500/20'
+                  : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-rose-300'
               }`}
             >
               {cat}

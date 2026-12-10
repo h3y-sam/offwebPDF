@@ -211,11 +211,24 @@ async function main() {
           clipped.push({ text: el.textContent.trim(), left: r.left, right: r.right });
         }
       }
-      return { docOverflow, scrollW: document.documentElement.scrollWidth, innerW: window.innerWidth, headerHeight: headerRect.height, clipped };
+      const navEl = header.querySelector('nav');
+      const actionsEl = header.querySelector(':scope > div > div > div:last-child');
+      const navOverlap =
+        navEl && actionsEl
+          ? navEl.getBoundingClientRect().right > actionsEl.getBoundingClientRect().left - 4
+          : false;
+      return {
+        docOverflow,
+        scrollW: document.documentElement.scrollWidth,
+        innerW: window.innerWidth,
+        headerHeight: headerRect.height,
+        clipped,
+        navOverlap,
+      };
     })()`);
 
-    if (layoutCheck.docOverflow || layoutCheck.clipped.length > 0) {
-      throw new Error(`Header/viewport overflow detected: ${JSON.stringify(layoutCheck)}`);
+    if (layoutCheck.docOverflow || layoutCheck.clipped.length > 0 || layoutCheck.navOverlap) {
+      throw new Error(`Header/viewport overflow or overlap detected: ${JSON.stringify(layoutCheck)}`);
     }
     console.log('   [PASS] Desktop 1280x800 header & viewport fit cleanly (0 clipped controls)');
 

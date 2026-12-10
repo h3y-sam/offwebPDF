@@ -9,6 +9,10 @@ interface State {
 }
 
 class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State> {
+  declare state: State;
+  declare props: { children: React.ReactNode };
+  declare setState: (state: Partial<State> | ((prevState: State) => Partial<State>)) => void;
+
   constructor(props: { children: React.ReactNode }) {
     super(props);
     this.state = { hasError: false, error: null };

@@ -2,6 +2,7 @@
 import { PDFDocument, rgb, degrees, StandardFonts, grayscale } from 'pdf-lib';
 import * as pdfjsLib from 'pdfjs-dist';
 import JSZip from 'jszip';
+import { encryptPDF } from '@pdfsmaller/pdf-encrypt-lite';
 
 // Configure self-hosted PDF.js worker
 pdfjsLib.GlobalWorkerOptions.workerSrc = `/assets/pdfjs/pdf.worker.min.mjs`;
@@ -168,28 +169,45 @@ export const textToPDF = async (text: string): Promise<Uint8Array> => {
  */
 export const getPageCount = async (file: File): Promise<number> => {
   const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-  return pdf.numPages;
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  try {
+    return pdf.numPages;
+  } finally {
+    await pdf.destroy();
+  }
 };
 
 /**
  * Renders a PDF page to a Data URL (image)
  */
-export const renderPageToImage = async (file: File, pageNumber: number, scale = 1.5): Promise<string> => {
+export const renderPageToImage = async (
+  file: File,
+  pageNumber: number,
+  scale = 1.5,
+  format: 'jpeg' | 'png' = 'jpeg'
+): Promise<string> => {
   const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-  const page = await pdf.getPage(pageNumber);
-  const viewport = page.getViewport({ scale });
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
   const canvas = document.createElement('canvas');
-  const context = canvas.getContext('2d');
-  
-  if (!context) throw new Error("Canvas context not available");
+  try {
+    const page = await pdf.getPage(pageNumber);
+    const viewport = page.getViewport({ scale });
+    const context = canvas.getContext('2d');
 
-  canvas.height = viewport.height;
-  canvas.width = viewport.width;
+    if (!context) throw new Error("Canvas context not available");
 
-  await page.render({ canvasContext: context, viewport: viewport }).promise;
-  return canvas.toDataURL('image/jpeg', 0.95);
+    canvas.height = viewport.height;
+    canvas.width = viewport.width;
+
+    await page.render({ canvasContext: context, viewport: viewport }).promise;
+    return format === 'png'
+      ? canvas.toDataURL('image/png')
+      : canvas.toDataURL('image/jpeg', 0.95);
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+    await pdf.destroy();
+  }
 };
 
 /**
@@ -349,15 +367,19 @@ function hexToRgb(hex: string) {
 
 export const extractTextFromPDF = async (file: File): Promise<string> => {
   const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
-  let fullText = '';
-  for (let i = 1; i <= pdf.numPages; i++) {
-    const page = await pdf.getPage(i);
-    const textContent = await page.getTextContent();
-    const pageText = textContent.items.map((item: any) => item.str).join(' ');
-    fullText += `--- Page ${i} ---\n${pageText}\n\n`;
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+  try {
+    let fullText = '';
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const textContent = await page.getTextContent();
+      const pageText = textContent.items.map((item: any) => item.str).join(' ');
+      fullText += `--- Page ${i} ---\n${pageText}\n\n`;
+    }
+    return fullText;
+  } finally {
+    await pdf.destroy();
   }
-  return fullText;
 };
 
 export const editMetadata = async (file: File, metadata: { title?: string, author?: string, subject?: string, keywords?: string[] }): Promise<Uint8Array> => {
@@ -414,52 +436,105 @@ export const compressPDF = async (
 ): Promise<Uint8Array> => {
   if (onProgress) onProgress(5, 'Loading PDF structure in memory...', `File: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`);
   const arrayBuffer = await file.arrayBuffer();
-  const pdf = await pdfjsLib.getDocument(arrayBuffer).promise;
+  const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
   const newPdf = await PDFDocument.create();
-  const numPages = pdf.numPages;
+  try {
+    const numPages = pdf.numPages;
 
-  for (let i = 1; i <= numPages; i++) {
-    if (onProgress) {
-      const pct = Math.round(10 + ((i - 1) / numPages) * 75);
-      onProgress(pct, `Re-sampling and optimizing page ${i} of ${numPages}...`, `Canvas rendering at ${Math.round(quality * 100)}% quality`);
+    for (let i = 1; i <= numPages; i++) {
+      if (onProgress) {
+        const pct = Math.round(10 + ((i - 1) / numPages) * 75);
+        onProgress(pct, `Re-sampling and optimizing page ${i} of ${numPages}...`, `Canvas rendering at ${Math.round(quality * 100)}% quality`);
+      }
+
+      const page = await pdf.getPage(i);
+      const viewport = page.getViewport({ scale: 1.0 });
+      const canvas = document.createElement('canvas');
+      const context = canvas.getContext('2d');
+      if (!context) continue;
+
+      try {
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: context, viewport: viewport }).promise;
+
+        const imgBytes = await canvasToJpegBuffer(canvas, quality);
+        const embeddedImage = await newPdf.embedJpg(imgBytes);
+        const newPage = newPdf.addPage([viewport.width, viewport.height]);
+        newPage.drawImage(embeddedImage, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
     }
 
-    const page = await pdf.getPage(i);
-    const viewport = page.getViewport({ scale: 1.0 });
-    const canvas = document.createElement('canvas');
-    const context = canvas.getContext('2d');
-    if (!context) continue;
-
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-    await page.render({ canvasContext: context, viewport: viewport }).promise;
-
-    const imgBytes = await canvasToJpegBuffer(canvas, quality);
-    const embeddedImage = await newPdf.embedJpg(imgBytes);
-    const newPage = newPdf.addPage([viewport.width, viewport.height]);
-    newPage.drawImage(embeddedImage, { x: 0, y: 0, width: viewport.width, height: viewport.height });
+    if (onProgress) onProgress(90, 'Re-encoding optimized PDF stream...', 'Flate compression & object deduplication');
+    const result = await newPdf.save();
+    if (onProgress) onProgress(100, 'Optimization complete', `Output size: ${(result.length / 1024).toFixed(1)} KB`);
+    return result;
+  } finally {
+    await pdf.destroy();
   }
-
-  if (onProgress) onProgress(90, 'Re-encoding optimized PDF stream...', 'Flate compression & object deduplication');
-  const result = await newPdf.save();
-  if (onProgress) onProgress(100, 'Optimization complete', `Output size: ${(result.length / 1024).toFixed(1)} KB`);
-  return result;
 };
 
 export const protectPDF = async (file: File, password: string): Promise<Uint8Array> => {
   const arrayBuffer = await file.arrayBuffer();
+  // Normalize with pdf-lib first so object streams/incremental edits are compatible with standard RC4 encryption
   const pdfDoc = await PDFDocument.load(arrayBuffer);
-  pdfDoc.encrypt({ userPassword: password, ownerPassword: password, permissions: {} });
-  return await pdfDoc.save();
+  const normalizedBytes = await pdfDoc.save({ useObjectStreams: false });
+  return await encryptPDF(normalizedBytes, password, {
+    ownerPassword: password,
+    allowPrinting: true,
+    allowCopying: false,
+    allowModifying: false,
+    allowAnnotating: false,
+    allowFillingForms: true,
+    allowExtraction: true,
+    allowAssembly: false,
+    allowHighQualityPrint: true,
+  });
 };
 
 export const unlockPDF = async (file: File, password: string): Promise<Uint8Array> => {
   const arrayBuffer = await file.arrayBuffer();
-  const pdfDoc = await PDFDocument.load(arrayBuffer, { password });
-  const newPdf = await PDFDocument.create();
-  const copiedPages = await newPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
-  copiedPages.forEach(page => newPdf.addPage(page));
-  return await newPdf.save();
+  const pdf = await pdfjsLib.getDocument({
+    data: new Uint8Array(arrayBuffer),
+    password,
+  }).promise;
+
+  try {
+    const unlockedDoc = await PDFDocument.create();
+    for (let i = 1; i <= pdf.numPages; i++) {
+      const page = await pdf.getPage(i);
+      const baseViewport = page.getViewport({ scale: 1.0 });
+      const renderViewport = page.getViewport({ scale: 2.0 });
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      if (!ctx) continue;
+
+      try {
+        canvas.width = Math.max(1, Math.round(renderViewport.width));
+        canvas.height = Math.max(1, Math.round(renderViewport.height));
+        await page.render({ canvasContext: ctx, viewport: renderViewport }).promise;
+
+        const imgBytes = await canvasToBuffer(canvas, 'image/jpeg', 0.94);
+        const embedded = await unlockedDoc.embedJpg(imgBytes);
+        const newPage = unlockedDoc.addPage([baseViewport.width, baseViewport.height]);
+        newPage.drawImage(embedded, {
+          x: 0,
+          y: 0,
+          width: baseViewport.width,
+          height: baseViewport.height,
+        });
+      } finally {
+        canvas.width = 0;
+        canvas.height = 0;
+      }
+    }
+    return await unlockedDoc.save();
+  } finally {
+    await pdf.destroy();
+  }
 };
 
 export const addPageNumbers = async (file: File): Promise<Uint8Array> => {

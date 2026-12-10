@@ -47,13 +47,11 @@ const OfficeToPDFTool: React.FC = () => {
       let text = '';
       const ext = file.name.split('.').pop()?.toLowerCase() || '';
 
-      // For HTML files, we can do a proper text extraction from markup
+      // For HTML files, parse safely via DOMParser (does not execute inline event handlers)
       if (ext === 'html' || ext === 'htm') {
         const rawHtml = await file.file.text();
-        // Strip HTML tags for basic text extraction
-        const div = document.createElement('div');
-        div.innerHTML = rawHtml;
-        text = div.innerText || div.textContent || rawHtml;
+        const parsed = new DOMParser().parseFromString(rawHtml, 'text/html');
+        text = parsed.body?.textContent || rawHtml;
       } else if (ext === 'csv') {
         // CSV: readable text format
         text = await file.file.text();

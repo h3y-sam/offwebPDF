@@ -261,6 +261,7 @@ function Dropdown({
   label,
   children,
 }: {
+  key?: React.Key;
   label: string;
   children: React.ReactNode;
 }) {
@@ -291,7 +292,7 @@ function Dropdown({
   );
 }
 
-function DropLink({ to, text }: { to: string; text: string }) {
+function DropLink({ to, text }: { key?: React.Key; to: string; text: string }) {
   return (
     <Link
       to={to}

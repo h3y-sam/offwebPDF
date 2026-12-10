@@ -45,7 +45,7 @@ const ProtectTool: React.FC = () => {
       [
         'Initialize offline cryptographic engine',
         'Parse document object catalog in memory',
-        'Derive AES-256 encryption keys & initialization vectors',
+        'Derive 128-bit RC4 encryption keys from password',
         'Encrypt stream objects and generate protected PDF',
       ],
       (updated) => setState((prev) => ({ ...prev, ...updated }))
@@ -58,7 +58,7 @@ const ProtectTool: React.FC = () => {
       tracker.setStep(1, 'Loading cross-reference tables');
       await new Promise((r) => setTimeout(r, 150));
 
-      tracker.setStep(2, 'Deriving AES encryption key from user password');
+      tracker.setStep(2, 'Deriving 128-bit encryption key from password');
       await new Promise((r) => setTimeout(r, 200));
 
       tracker.setStep(3, 'Encrypting page dictionaries and streams');
@@ -68,7 +68,7 @@ const ProtectTool: React.FC = () => {
       const url = URL.createObjectURL(blob);
       const outName = `protected_${file.name}`;
       
-      tracker.complete(url, outName, `Encrypted with AES standard`);
+      tracker.complete(url, outName, `Encrypted with 128-bit RC4 PDF security`);
       toast.success("PDF Protected successfully!");
     } catch (err: any) {
       console.error(err);
@@ -145,7 +145,7 @@ const ProtectTool: React.FC = () => {
               </button>
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" /> AES encryption applied directly in your browser without transmitting your password.
+              <ShieldCheck className="w-4 h-4 text-emerald-500" /> 128-bit RC4 PDF encryption applied directly in your browser without transmitting your password.
             </p>
           </div>
 
@@ -176,11 +176,17 @@ const ProtectTool: React.FC = () => {
           )}
 
           {state.resultUrl && (
-            <div className="mt-8 text-center animate-fade-in w-full max-w-4xl mx-auto">
-              <PDFPreview pdfUrl={state.resultUrl} />
-              <div className="p-6 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 inline-block mt-4">
-                <h3 className="text-xl font-bold text-emerald-800 dark:text-emerald-200 mb-2">Password Protection Active!</h3>
-                <p className="text-xs text-emerald-600 dark:text-emerald-400 mb-4">Your document is now secured with password encryption.</p>
+            <div className="mt-8 text-center animate-fade-in w-full max-w-xl mx-auto">
+              <div className="p-6 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800/60 space-y-4">
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+                  <Lock className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold text-emerald-800 dark:text-emerald-200 mb-1">Password Protection Active!</h3>
+                  <p className="text-xs text-emerald-700 dark:text-emerald-400">
+                    Your document is encrypted with 128-bit password security. Preview is locked until opened with your password.
+                  </p>
+                </div>
                 <a 
                   href={state.resultUrl} 
                   download={state.resultName || "protected.pdf"}

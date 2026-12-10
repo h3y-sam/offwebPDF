@@ -21,28 +21,44 @@ const PDFPreview: React.FC<PDFPreviewProps> = ({ pdfUrl }) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const renderTaskRef = useRef<any>(null);
 
-  // Load the PDF Document
+  // Load the PDF Document and clean up PDF.js worker memory on unmount/change
   useEffect(() => {
+    let active = true;
+    let loadedDoc: pdfjsLib.PDFDocumentProxy | null = null;
+
     const loadPdf = async () => {
       setLoading(true);
       setError(null);
       try {
         const loadingTask = pdfjsLib.getDocument(pdfUrl);
         const doc = await loadingTask.promise;
+        if (!active) {
+          await doc.destroy();
+          return;
+        }
+        loadedDoc = doc;
         setPdfDoc(doc);
         setNumPages(doc.numPages);
         setPageNum(1); // Reset to page 1 on new file
       } catch (err) {
+        if (!active) return;
         console.error("Error loading PDF preview:", err);
         setError("Could not load PDF preview. The file might be corrupted or password protected.");
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     if (pdfUrl) {
       loadPdf();
     }
+
+    return () => {
+      active = false;
+      if (loadedDoc) {
+        loadedDoc.destroy().catch(() => {});
+      }
+    };
   }, [pdfUrl]);
 
   // Render the specific page

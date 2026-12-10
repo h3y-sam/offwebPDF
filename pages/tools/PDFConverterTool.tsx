@@ -78,11 +78,21 @@ export default function PDFConverterTool() {
       let outputName = file.name.replace(/\.[^/.]+$/, '') + selected.ext;
 
       if (targetFormat === 'jpg' || targetFormat === 'png') {
-        const dataUrl = await renderPageToImage(file.file, 1, 2.0);
+        const dataUrl = await renderPageToImage(
+          file.file,
+          1,
+          2.0,
+          targetFormat === 'png' ? 'png' : 'jpeg'
+        );
         const res = await fetch(dataUrl);
         blob = await res.blob();
       } else if (targetFormat === 'html') {
-        const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${file.name}</title></head><body style="font-family: sans-serif; padding: 40px; line-height: 1.6;"><pre style="white-space: pre-wrap;">${rawText}</pre></body></html>`;
+        const safeText = rawText
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+        const safeTitle = file.name.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const htmlDoc = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>${safeTitle}</title></head><body style="font-family: sans-serif; padding: 40px; line-height: 1.6;"><pre style="white-space: pre-wrap;">${safeText}</pre></body></html>`;
         blob = new Blob([htmlDoc], { type: 'text/html' });
       } else {
         blob = new Blob([rawText], { type: selected.mime });

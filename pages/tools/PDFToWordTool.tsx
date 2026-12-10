@@ -56,11 +56,15 @@ const PDFToWordTool: React.FC = () => {
       for (const file of files) {
         const text = await extractTextFromPDF(file.file);
         
-        // Simple "Word" document as HTML which Word can open
+        // Simple "Word" document as HTML which Word can open (escape extracted PDF text safely)
+        const safeText = text
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
         const docContent = `
           <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
           <head><meta charset='utf-8'><title>Export HTML to Word Document with JavaScript</title></head>
-          <body>${text.replace(/\n/g, '<br/>')}</body></html>
+          <body>${safeText.replace(/\n/g, '<br/>')}</body></html>
         `;
         
         const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });

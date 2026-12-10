@@ -73,7 +73,7 @@ export default function ProcessTransparencyModal({
                 {title}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                {state.currentStep || 'Working on your file in memory...'}
+                {state.stage || 'Working on your file in memory...'}
               </p>
             </div>
 
@@ -138,7 +138,7 @@ export default function ProcessTransparencyModal({
                   if (state.resultUrl) {
                     const a = document.createElement('a');
                     a.href = state.resultUrl;
-                    a.download = state.resultFileName || 'document.pdf';
+                    a.download = state.resultName || 'document.pdf';
                     a.click();
                   }
                 })}

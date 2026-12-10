@@ -59,19 +59,22 @@ const PDFToOfficeTool: React.FC = () => {
       const text = await extractTextFromPDF(file.file);
       let content = '';
 
+      const escapeHtmlText = (raw: string) =>
+        raw.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
       if (targetFormat === 'csv') {
           // Naive CSV conversion: treat lines as rows, tabs/double-spaces as columns
           content = text.split('\n').map(line => line.replace(/\s{2,}/g, ',')).join('\n');
       } else if (targetFormat === 'json') {
           content = JSON.stringify({ filename: file.name, textContent: text }, null, 2);
       } else if (targetFormat === 'html') {
-          content = `<html><body><pre>${text}</pre></body></html>`;
+          content = `<html><body><pre>${escapeHtmlText(text)}</pre></body></html>`;
       } else if (targetFormat === 'ppt') {
           // Simple HTML-based PPT export
-          content = `<html><body><div class="slide"><h1>${file.name}</h1><p>${text.replace(/\n\n/g, '</div><div class="slide"><p>').replace(/\n/g, '<br/>')}</p></div></body></html>`;
+          content = `<html><body><div class="slide"><h1>${escapeHtmlText(file.name)}</h1><p>${escapeHtmlText(text).replace(/\n\n/g, '</div><div class="slide"><p>').replace(/\n/g, '<br/>')}</p></div></body></html>`;
       } else {
           // Word (Doc)
-          content = `<html><body><pre>${text}</pre></body></html>`;
+          content = `<html><body><pre>${escapeHtmlText(text)}</pre></body></html>`;
       }
       
       const blob = new Blob([content], { type: mimeType });

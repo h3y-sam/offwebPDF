@@ -124,7 +124,7 @@ export default function ScannerTool() {
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
-    Array.from(files).forEach((f) => {
+    (Array.from(files) as File[]).forEach((f) => {
       const reader = new FileReader();
       reader.onload = (event) => {
         if (event.target?.result) {

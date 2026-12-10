@@ -182,11 +182,11 @@ async function main() {
     console.log('   Navigating to', BASE_URL);
     await client.send('Page.navigate', { url: `${BASE_URL}/` });
 
-    // Wait for initial React render
+    // Wait for initial React mount (wait for React-rendered search bar, not static prerender shell)
     await client.evalAsync(`new Promise((resolve, reject) => {
       const deadline = Date.now() + 15000;
       const tick = () => {
-        if (document.querySelector('main h1') && document.querySelector('header')) return resolve(true);
+        if (document.querySelector('input[aria-label="Search PDF tools"]') && document.querySelector('header')) return resolve(true);
         if (Date.now() > deadline) return reject(new Error('Initial React mount timeout'));
         setTimeout(tick, 100);
       };
@@ -213,6 +213,53 @@ async function main() {
       throw new Error(`Header/viewport overflow detected: ${JSON.stringify(layoutCheck)}`);
     }
     console.log('   [PASS] Desktop 1280x800 header & viewport fit cleanly (0 clipped controls)');
+
+    // Check Mobile 375x812 Home UI layout & interactive elements (search tray, category pill, FAQ accordion)
+    await client.send('Emulation.setDeviceMetricsOverride', {
+      width: 375,
+      height: 812,
+      deviceScaleFactor: 2,
+      mobile: true,
+    });
+    const mobileCheck = await client.evalAsync(`(async () => {
+      const scrollW = document.documentElement.scrollWidth;
+      const innerW = window.innerWidth;
+      const header = document.querySelector('header');
+      const clipped = [];
+      for (const el of header.querySelectorAll('a, button')) {
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (r.right > innerW + 1 || r.left < -1) clipped.push(el.textContent.trim());
+      }
+      const searchInput = document.querySelector('input[aria-label="Search PDF tools"]');
+      if (!searchInput) throw new Error('Missing mobile search input');
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;
+      setter.call(searchInput, 'merge');
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+      await new Promise(r => setTimeout(r, 80));
+      const hasTray = document.body.innerText.includes('View all');
+      setter.call(searchInput, '');
+      searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+
+      const faqBtn = document.querySelector('button[aria-expanded]');
+      const expandedBefore = faqBtn?.getAttribute('aria-expanded');
+      faqBtn?.click();
+      await new Promise(r => setTimeout(r, 50));
+      const expandedAfter = faqBtn?.getAttribute('aria-expanded');
+      return { scrollW, innerW, clipped, hasTray, expandedBefore, expandedAfter };
+    })()`);
+    if (mobileCheck.scrollW > mobileCheck.innerW || mobileCheck.clipped.length > 0 || !mobileCheck.hasTray || mobileCheck.expandedBefore === mobileCheck.expandedAfter) {
+      throw new Error(`Mobile 375x812 UI check failed: ${JSON.stringify(mobileCheck)}`);
+    }
+    console.log('   [PASS] Mobile 375x812 layout, instant search tray, and FAQ accordion passed (0 overflow)');
+
+    // Restore desktop viewport for full route sweep
+    await client.send('Emulation.setDeviceMetricsOverride', {
+      width: 1280,
+      height: 800,
+      deviceScaleFactor: 1,
+      mobile: false,
+    });
 
     // Route accessibility sweep across ALL App routes
     const routes = collectAllRoutes();

@@ -182,16 +182,21 @@ async function main() {
     console.log('   Navigating to', BASE_URL);
     await client.send('Page.navigate', { url: `${BASE_URL}/` });
 
-    // Wait for initial React mount (wait for React-rendered search bar, not static prerender shell)
-    await client.evalAsync(`new Promise((resolve, reject) => {
-      const deadline = Date.now() + 15000;
-      const tick = () => {
-        if (document.querySelector('input[aria-label="Search PDF tools"]') && document.querySelector('header')) return resolve(true);
-        if (Date.now() > deadline) return reject(new Error('Initial React mount timeout'));
-        setTimeout(tick, 100);
-      };
-      tick();
-    })`);
+    // Wait for initial React mount (wait for React-rendered search bar, allowing cold Vite CSS compile)
+    try {
+      await client.evalAsync(`new Promise((resolve, reject) => {
+        const deadline = Date.now() + 30000;
+        const tick = () => {
+          if (document.querySelector('input[aria-label="Search PDF tools"]') && document.querySelector('header')) return resolve(true);
+          if (Date.now() > deadline) return reject(new Error('Initial React mount timeout: ' + document.body.innerText.slice(0, 200)));
+          setTimeout(tick, 100);
+        };
+        tick();
+      })`);
+    } catch (e) {
+      const errs = client.events.filter((ev) => ev.method === 'Runtime.exceptionThrown').map((ev) => ev.params?.exceptionDetails?.exception?.description || ev.params?.exceptionDetails?.text);
+      throw new Error(`${e.message} | exceptions: ${JSON.stringify(errs)}`);
+    }
 
     // Check Header UI layout at 1280x800 (zero right-edge clipping)
     const layoutCheck = await client.evalAsync(`(() => {
@@ -574,12 +579,14 @@ async function main() {
       const badDist = [];
       for (const f of htmlFiles) {
         const html = fs.readFileSync(f, 'utf8');
-        if (/YOURDOMAIN|YOUR_EMAIL|YOUR_LINKEDIN/.test(html) || !/<h1\b/i.test(html)) {
+        if (/YOURDOMAIN|YOUR_EMAIL|YOUR_LINKEDIN|cdn\.tailwindcss\.com/.test(html) || !/<h1\b/i.test(html)) {
           badDist.push(path.relative(distDir, f));
         }
       }
       if (badDist.length > 0) throw new Error(`Invalid dist HTML files: ${badDist.join(', ')}`);
-      console.log(`6) [PASS] Verified ${htmlFiles.length} prerendered dist/**/*.html files (0 placeholders, valid H1)`);
+      const cssFiles = fs.readdirSync(path.join(distDir, 'assets')).filter((f) => f.endsWith('.css'));
+      if (cssFiles.length === 0) throw new Error('Expected compiled Tailwind CSS file in dist/assets/');
+      console.log(`6) [PASS] Verified ${htmlFiles.length} prerendered dist/**/*.html files + compiled CSS (${cssFiles.join(', ')})`);
     }
 
     console.log('\nALL AUTOMATED TESTS PASSED!');

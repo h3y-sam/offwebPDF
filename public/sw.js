@@ -1,5 +1,5 @@
-// OffwebPDF Service Worker v6
-const CACHE_NAME = 'offwebpdf-v6';
+// OffwebPDF Service Worker v7
+const CACHE_NAME = 'offwebpdf-v7';
 const OFFLINE_FALLBACK = '/index.html';
 
 const ASSETS_TO_PRECACHE = [

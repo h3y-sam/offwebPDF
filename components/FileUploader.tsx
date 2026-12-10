@@ -93,7 +93,7 @@ const FileUploader: React.FC<FileUploaderProps> = ({
           ${
             isDragging
               ? 'border-rose-500 bg-rose-50/60 dark:bg-rose-950/30 scale-[1.01]'
-              : 'border-slate-300 dark:border-slate-700 hover:border-rose-400 dark:hover:border-rose-500/70 hover:bg-rose-50/20 dark:hover:bg-slate-750'
+              : 'border-slate-300 dark:border-slate-700 hover:border-rose-400 dark:hover:border-rose-500/70 hover:bg-rose-50/20 dark:hover:bg-slate-800'
           }
         `}
       >
@@ -112,15 +112,20 @@ const FileUploader: React.FC<FileUploaderProps> = ({
           <h3 className="text-base sm:text-lg md:text-xl font-bold text-slate-800 dark:text-white mb-1">
             {title}
           </h3>
-          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mb-3 sm:mb-4 leading-relaxed">
+          <p className="text-slate-500 dark:text-slate-400 text-xs sm:text-sm mb-4 leading-relaxed">
             {computedDescription}
           </p>
 
+          <span className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-rose-500/20 mb-4 group-hover:shadow-lg group-hover:scale-[1.02] transition-all">
+            <Plus className="w-4 h-4" />
+            {multiple ? 'Select Files' : 'Select File'}
+          </span>
+
           <div className="flex flex-wrap items-center justify-center gap-2">
-            <span className="px-3 py-1 bg-slate-100 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300 text-[11px] font-bold rounded-lg uppercase tracking-wider">
+            <span className="px-2.5 py-1 bg-slate-100 dark:bg-slate-700/80 text-slate-600 dark:text-slate-300 text-[10px] sm:text-[11px] font-bold rounded-lg uppercase tracking-wider">
               {displayLabel}
             </span>
-            <span className="px-3 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold rounded-lg flex items-center gap-1">
+            <span className="px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[10px] sm:text-[11px] font-bold rounded-lg flex items-center gap-1">
               <ShieldCheck className="w-3.5 h-3.5" /> 100% Offline
             </span>
           </div>
@@ -159,9 +164,11 @@ const FileUploader: React.FC<FileUploaderProps> = ({
             </div>
             {onRemoveFile && (
               <button
+                type="button"
                 onClick={() => onRemoveFile(file.id)}
-                className="p-1.5 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg transition-colors"
+                className="p-2 text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 active:scale-90 rounded-xl transition-all touch-manipulation"
                 title="Remove file"
+                aria-label={`Remove ${file.name}`}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -171,15 +178,15 @@ const FileUploader: React.FC<FileUploaderProps> = ({
 
         {/* Add more button */}
         {multiple && (
-          <div className="relative group cursor-pointer border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl flex items-center justify-center p-3.5 hover:border-rose-400 hover:bg-rose-50/30 dark:hover:bg-slate-750 transition-colors min-h-[56px]">
-            <Plus className="w-4 h-4 text-slate-400 group-hover:text-rose-500 mr-2" />
-            <span className="text-xs font-bold text-slate-600 dark:text-slate-400 group-hover:text-rose-600 dark:group-hover:text-rose-400">
+          <div className="relative group cursor-pointer border-2 border-dashed border-slate-300 dark:border-slate-700 rounded-2xl flex items-center justify-center p-3.5 hover:border-rose-400 hover:bg-rose-50/30 dark:hover:bg-slate-800 active:scale-[0.98] transition-all min-h-[60px] touch-manipulation">
+            <Plus className="w-4 h-4 text-rose-500 mr-2" />
+            <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-rose-600 dark:group-hover:text-rose-400">
               Add More Files
             </span>
             <input
               type="file"
               className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
-              accept={accept}
+              accept={computedAccept}
               multiple={multiple}
               onChange={handleFileInput}
             />

@@ -55,7 +55,7 @@ const Home: React.FC = () => {
   return (
     <div className="flex flex-col w-full overflow-hidden">
       {/* Hero Section */}
-      <section className="relative pt-12 pb-20 lg:pt-20 lg:pb-28 px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
+      <section className="relative pt-8 pb-12 lg:pt-14 lg:pb-16 px-4 sm:px-6 lg:px-8 w-full overflow-hidden">
         {/* Soft Background Glowing Blobs */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full z-0 pointer-events-none">
           <div className="absolute top-[-10%] left-[-10%] w-[550px] h-[550px] bg-rose-500/10 dark:bg-rose-600/10 rounded-full blur-[120px] animate-pulse" />
@@ -73,26 +73,26 @@ const Home: React.FC = () => {
           </div>
 
           {/* Heading */}
-          <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white mb-6 leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-black tracking-tight text-slate-900 dark:text-white mb-5 leading-[1.12]">
             Free Offline PDF Tools: <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-rose-600 to-orange-500">
               Merge, Compress, Edit &amp; Sign PDFs in Your Browser
             </span>
           </h1>
 
-          <p className="text-base sm:text-xl text-slate-700 dark:text-slate-200 max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+          <p className="text-base sm:text-lg text-slate-700 dark:text-slate-200 max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
             Private, no-upload document tools powered by local browser WebAssembly. Work on contracts, tax forms, and passport photos without sending files to cloud servers.
           </p>
 
           {/* Live Search & Quick Launch Bar */}
-          <div className="max-w-2xl mx-auto mb-8">
+          <div className="max-w-2xl mx-auto mb-6">
             <div className="relative flex items-center shadow-xl shadow-slate-200/50 dark:shadow-none rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
               <Search className="w-5 h-5 absolute left-4 text-slate-500 dark:text-slate-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search tools (e.g., merge, compress, AI chat, scanner, sign, word)..."
+                placeholder="Search tools (e.g., merge, compress, keyword search, scanner, sign, word)..."
                 className="w-full pl-12 pr-4 py-4 bg-transparent text-slate-900 dark:text-white text-sm sm:text-base outline-none font-medium placeholder:text-slate-500 dark:placeholder:text-slate-400"
               />
               {searchQuery && (

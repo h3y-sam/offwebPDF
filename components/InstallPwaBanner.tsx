@@ -83,7 +83,7 @@ const InstallPwaBanner: React.FC = () => {
   return (
     <aside 
       aria-label="App Installation" 
-      className="fixed bottom-6 right-6 z-50 max-w-sm w-full animate-slide-up"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:bottom-6 sm:right-6 z-50 sm:max-w-sm sm:w-full animate-slide-up"
     >
       <div className="bg-slate-900/95 backdrop-blur-md text-white p-5 rounded-3xl border border-slate-700/80 shadow-2xl shadow-rose-950/40 relative overflow-hidden">
         {/* Decorative background glow */}

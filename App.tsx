@@ -162,7 +162,7 @@ const App: React.FC = () => {
           </div>
           
           {/* Main Content with top padding to account for fixed header */}
-          <main className="flex-grow z-10 pt-20">
+          <main className="flex-grow z-10 pt-16 sm:pt-20">
             <ErrorBoundary>
               <Suspense fallback={<LoadingSpinner />}>
                 <Routes>

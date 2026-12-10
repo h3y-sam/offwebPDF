@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   KeyRound,
   Plus,
@@ -10,9 +10,13 @@ import {
   LogOut,
   Sparkles,
   Users,
+  Eye,
+  EyeOff,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { siteConfig } from '../utils/siteConfig';
+
+const ADMIN_SAVED_KEY = 'offwebpdf_owner_saved_secret';
 
 interface LicenseRecord {
   code: string;
@@ -27,6 +31,8 @@ interface LicenseRecord {
 
 const OwnerAdmin: React.FC = () => {
   const [adminSecret, setAdminSecret] = useState('');
+  const [rememberDevice, setRememberDevice] = useState(true);
+  const [showSecret, setShowSecret] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [loading, setLoading] = useState(false);
   const [licenses, setLicenses] = useState<LicenseRecord[]>([]);
@@ -39,7 +45,7 @@ const OwnerAdmin: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<'all' | 'unused' | 'active' | 'revoked'>('all');
   const [copiedCode, setCopiedCode] = useState<string | null>(null);
 
-  const fetchLicenses = async (secretToUse: string) => {
+  const fetchLicenses = async (secretToUse: string, silent = false) => {
     setLoading(true);
     try {
       const res = await fetch('/api/licenses/admin/list', {
@@ -52,7 +58,8 @@ const OwnerAdmin: React.FC = () => {
       };
 
       if (!res.ok || !data.success) {
-        toast.error(data.message || 'Authentication failed.');
+        if (!silent) toast.error(data.message || 'Authentication failed.');
+        if (res.status === 401) localStorage.removeItem(ADMIN_SAVED_KEY);
         setIsUnlocked(false);
         return false;
       }
@@ -61,18 +68,42 @@ const OwnerAdmin: React.FC = () => {
       setIsUnlocked(true);
       return true;
     } catch {
-      toast.error('Unable to reach /api/licenses/admin/list.');
+      if (!silent) toast.error('Unable to reach /api/licenses/admin/list.');
       return false;
     } finally {
       setLoading(false);
     }
   };
 
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(ADMIN_SAVED_KEY);
+      if (saved && saved.trim()) {
+        setAdminSecret(saved.trim());
+        fetchLicenses(saved.trim(), true);
+      }
+    } catch {
+      // ignore storage error
+    }
+  }, []);
+
   const handleUnlock = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!adminSecret.trim()) return;
-    const ok = await fetchLicenses(adminSecret.trim());
-    if (ok) toast.success('Owner Key Studio unlocked.');
+    const cleaned = adminSecret.trim();
+    if (!cleaned) return;
+    const ok = await fetchLicenses(cleaned);
+    if (ok) {
+      try {
+        if (rememberDevice) {
+          localStorage.setItem(ADMIN_SAVED_KEY, cleaned);
+        } else {
+          localStorage.removeItem(ADMIN_SAVED_KEY);
+        }
+      } catch {
+        // ignore storage error
+      }
+      toast.success('Owner Key Studio unlocked.');
+    }
   };
 
   const handleGenerate = async (e: React.FormEvent) => {
@@ -189,6 +220,7 @@ const OwnerAdmin: React.FC = () => {
             </button>
             <button
               onClick={() => {
+                localStorage.removeItem(ADMIN_SAVED_KEY);
                 setIsUnlocked(false);
                 setAdminSecret('');
                 setLicenses([]);
@@ -196,7 +228,7 @@ const OwnerAdmin: React.FC = () => {
               }}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-xs font-bold"
             >
-              <LogOut className="w-3.5 h-3.5" /> Lock
+              <LogOut className="w-3.5 h-3.5" /> Lock &amp; Forget
             </button>
           </div>
         )}
@@ -205,6 +237,16 @@ const OwnerAdmin: React.FC = () => {
       {!isUnlocked ? (
         <div className="max-w-md mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl">
           <form onSubmit={handleUnlock} className="space-y-4">
+            <input
+              type="text"
+              name="username"
+              value={`${siteConfig.brandName.toLowerCase()}-owner`}
+              autoComplete="username"
+              readOnly
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+            />
             <div className="w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-950/60 text-rose-500 flex items-center justify-center mb-2">
               <ShieldAlert className="w-6 h-6" />
             </div>
@@ -212,21 +254,43 @@ const OwnerAdmin: React.FC = () => {
               Enter Owner Admin Secret
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-              Verified directly against <code className="font-mono">ADMIN_SECRET</code> on Cloudflare Pages (or <code className="font-mono">.secrets/admin-secret.txt</code> in local dev). Never stored on the server client bundle.
+              Enter the <code className="font-mono">ADMIN_SECRET</code> password you configured in Cloudflare Pages (or <code className="font-mono">.secrets/admin-secret.txt</code> in local dev). Your browser password manager can save it automatically.
             </p>
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
-                Admin Secret
+              <label htmlFor="admin-secret-input" className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                Admin Password / Secret
               </label>
-              <input
-                type="password"
-                value={adminSecret}
-                onChange={(e) => setAdminSecret(e.target.value)}
-                placeholder="Paste your ADMIN_SECRET..."
-                className="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono focus:ring-2 focus:ring-rose-500 outline-none"
-                required
-              />
+              <div className="relative">
+                <input
+                  id="admin-secret-input"
+                  name="password"
+                  type={showSecret ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={adminSecret}
+                  onChange={(e) => setAdminSecret(e.target.value)}
+                  placeholder="Enter your ADMIN_SECRET..."
+                  className="w-full px-4 py-3 pr-11 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-mono focus:ring-2 focus:ring-rose-500 outline-none"
+                  required
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowSecret((v) => !v)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
+                  aria-label={showSecret ? 'Hide secret' : 'Show secret'}
+                >
+                  {showSecret ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
+            <label className="flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={rememberDevice}
+                onChange={(e) => setRememberDevice(e.target.checked)}
+                className="rounded border-slate-300 text-rose-500 focus:ring-rose-500"
+              />
+              <span>Keep unlocked on this browser (saved locally)</span>
+            </label>
             <button
               type="submit"
               disabled={loading || !adminSecret.trim()}

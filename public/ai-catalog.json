@@ -3,62 +3,62 @@
   "name": "OffwebPDF Browser Document Tool Catalog",
   "description": "Discoverable browser tools for client-side document manipulation, local keyword search, and PDF conversions.",
   "version": "1.0.0",
-  "homepage": "https://YOURDOMAIN",
+  "homepage": "https://offwebpdf.pages.dev",
   "tools": [
     {
       "id": "merge-pdf",
       "name": "Merge PDF",
       "description": "Merges up to 10 PDFs free per batch (100+ with coupon) locally in browser RAM.",
-      "url": "https://YOURDOMAIN/tools/merge",
+      "url": "https://offwebpdf.pages.dev/tools/merge",
       "category": "organize"
     },
     {
       "id": "compress-pdf",
       "name": "Compress PDF",
       "description": "Compresses PDF documents locally using configurable raster quality presets.",
-      "url": "https://YOURDOMAIN/tools/compress",
+      "url": "https://offwebpdf.pages.dev/tools/compress",
       "category": "optimize"
     },
     {
       "id": "pdf-keyword-search",
       "name": "PDF Keyword Q&A & Search",
       "description": "Deterministic local keyword search and sentence extraction over PDF documents.",
-      "url": "https://YOURDOMAIN/tools/chat-pdf",
+      "url": "https://offwebpdf.pages.dev/tools/chat-pdf",
       "category": "text"
     },
     {
       "id": "pdf-scanner",
       "name": "PDF Camera Scanner",
       "description": "Webcam and photo capture into standardized multi-page PDF documents.",
-      "url": "https://YOURDOMAIN/tools/scan",
+      "url": "https://offwebpdf.pages.dev/tools/scan",
       "category": "scan"
     },
     {
       "id": "pdf-converter",
       "name": "Universal PDF Converter",
       "description": "Converts PDF to Word, Excel, PPT, JPG, PNG, HTML, or plain text.",
-      "url": "https://YOURDOMAIN/tools/pdf-converter",
+      "url": "https://offwebpdf.pages.dev/tools/pdf-converter",
       "category": "convert"
     },
     {
       "id": "passport-photo-maker",
       "name": "Passport Photo Sheet Maker",
       "description": "Tiles passport & visa photos onto A4 / 4x6 sheets with cutting guides and 1-click studio printing.",
-      "url": "https://YOURDOMAIN/tools/passport-photo-maker",
+      "url": "https://offwebpdf.pages.dev/tools/passport-photo-maker",
       "category": "print"
     },
     {
       "id": "bulk-pdf",
       "name": "Batch PDF Automation",
       "description": "Batch compress, watermark, rotate up to 10 PDFs free (100+ with coupon) into ZIP archive.",
-      "url": "https://YOURDOMAIN/tools/bulk-pdf",
+      "url": "https://offwebpdf.pages.dev/tools/bulk-pdf",
       "category": "automation"
     },
     {
       "id": "form-builder",
       "name": "Fillable Form Builder",
       "description": "Create official interactive AcroForm PDF forms with text fields, checkboxes, dropdowns, and signatures.",
-      "url": "https://YOURDOMAIN/tools/form-builder",
+      "url": "https://offwebpdf.pages.dev/tools/form-builder",
       "category": "edit"
     }
   ]

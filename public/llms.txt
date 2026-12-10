@@ -4,21 +4,21 @@
 
 ## Core Features & Tool Endpoints
 
-- [Merge PDF](https://YOURDOMAIN/tools/merge): Combine up to 10 PDFs free per batch (100+ with coupon) with custom page rotation and re-ordering.
-- [Compress PDF](https://YOURDOMAIN/tools/compress): Optimize and compress PDF documents in memory with selectable quality presets.
-- [Split PDF](https://YOURDOMAIN/tools/split): Extract specific pages or split documents into multiple PDF ranges.
-- [PDF Keyword Q&A](https://YOURDOMAIN/tools/chat-pdf): In-browser keyword search, matching line extraction, and basic sentence summaries.
-- [PDF Sentence Summarizer](https://YOURDOMAIN/tools/summarize-pdf): Extract key bulleted sentences from PDF documents locally.
-- [PDF Scanner](https://YOURDOMAIN/tools/scan): Capture document photos via webcam or camera with enhancement filters and compile to PDF.
-- [PDF OCR](https://YOURDOMAIN/tools/ocr): Extract searchable text from scanned documents using self-hosted Tesseract WebAssembly OCR.
-- [PDF Converter](https://YOURDOMAIN/tools/pdf-converter): Convert PDFs to Word, Excel, PowerPoint, JPG, PNG, HTML, or plain text.
-- [Protect PDF](https://YOURDOMAIN/tools/protect): Encrypt PDF files with client-side password protection.
-- [Unlock PDF](https://YOURDOMAIN/tools/unlock): Remove password protection from authorized PDF files.
-- [Watermark PDF](https://YOURDOMAIN/tools/watermark): Apply customizable text or image watermarks with opacity and rotation controls.
-- [Passport Photo Sheet Maker](https://YOURDOMAIN/tools/passport-photo-maker): Tile passport and visa photos onto A4 / 4x6 sheets with cutting guides and 1-click printing.
-- [Batch PDF Automation](https://YOURDOMAIN/tools/bulk-pdf): Process up to 10 PDFs free per batch (100–500 with coupon) and export as a ZIP package.
-- [Fillable PDF Form Builder](https://YOURDOMAIN/tools/form-builder): Create interactive AcroForm PDFs by placing text boxes, checkboxes, dropdowns, dates, and signature areas.
-- [Redact PDF](https://YOURDOMAIN/tools/redact-pdf): Black out sensitive info and rasterize masked pages by default so text cannot be copied or searched.
+- [Merge PDF](https://offwebpdf.pages.dev/tools/merge): Combine up to 10 PDFs free per batch (100+ with coupon) with custom page rotation and re-ordering.
+- [Compress PDF](https://offwebpdf.pages.dev/tools/compress): Optimize and compress PDF documents in memory with selectable quality presets.
+- [Split PDF](https://offwebpdf.pages.dev/tools/split): Extract specific pages or split documents into multiple PDF ranges.
+- [PDF Keyword Q&A](https://offwebpdf.pages.dev/tools/chat-pdf): In-browser keyword search, matching line extraction, and basic sentence summaries.
+- [PDF Sentence Summarizer](https://offwebpdf.pages.dev/tools/summarize-pdf): Extract key bulleted sentences from PDF documents locally.
+- [PDF Scanner](https://offwebpdf.pages.dev/tools/scan): Capture document photos via webcam or camera with enhancement filters and compile to PDF.
+- [PDF OCR](https://offwebpdf.pages.dev/tools/ocr): Extract searchable text from scanned documents using self-hosted Tesseract WebAssembly OCR.
+- [PDF Converter](https://offwebpdf.pages.dev/tools/pdf-converter): Convert PDFs to Word, Excel, PowerPoint, JPG, PNG, HTML, or plain text.
+- [Protect PDF](https://offwebpdf.pages.dev/tools/protect): Encrypt PDF files with client-side password protection.
+- [Unlock PDF](https://offwebpdf.pages.dev/tools/unlock): Remove password protection from authorized PDF files.
+- [Watermark PDF](https://offwebpdf.pages.dev/tools/watermark): Apply customizable text or image watermarks with opacity and rotation controls.
+- [Passport Photo Sheet Maker](https://offwebpdf.pages.dev/tools/passport-photo-maker): Tile passport and visa photos onto A4 / 4x6 sheets with cutting guides and 1-click printing.
+- [Batch PDF Automation](https://offwebpdf.pages.dev/tools/bulk-pdf): Process up to 10 PDFs free per batch (100–500 with coupon) and export as a ZIP package.
+- [Fillable PDF Form Builder](https://offwebpdf.pages.dev/tools/form-builder): Create interactive AcroForm PDFs by placing text boxes, checkboxes, dropdowns, dates, and signature areas.
+- [Redact PDF](https://offwebpdf.pages.dev/tools/redact-pdf): Black out sensitive info and rasterize masked pages by default so text cannot be copied or searched.
 
 ## Security & Architecture
 
